@@ -5,9 +5,15 @@ on:
     branches: [main, master]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * *"
 
 permissions:
   contents: write
+
+concurrency:
+  group: build-schedule-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -24,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Test schedule
+        run: python -m unittest discover -s tests -v
+
       - name: Check meeting filenames (PRs)
         if: github.event_name == 'pull_request'
         run: python scripts/build.py --check-names
@@ -32,8 +41,11 @@ jobs:
         if: github.event_name != 'pull_request'
         run: python scripts/build.py --fix-names
 
-      - name: Commit generated schedule and renames (main/master only)
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+      - name: Commit generated schedule and renames
+        if: >-
+          (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')) ||
+          ((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
+          github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

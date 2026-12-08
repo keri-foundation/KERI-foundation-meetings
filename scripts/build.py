@@ -69,6 +69,7 @@ class Meeting:
     meeting_id: str = ""
     body: str = ""
     slug: str = ""
+    is_previous: bool = False
 
     @property
     def series_class(self) -> str:
@@ -355,6 +356,7 @@ def load_all(today: date | None = None) -> tuple[dict, list[Meeting]]:
     meetings.sort(key=lambda m: m.sort_key)
     for m in meetings:
         m.status = resolve_status(m, today)
+        m.is_previous = m.status == "past" or m.date < today
     return page, meetings
 
 
@@ -374,8 +376,8 @@ def build_schedule_md(page: dict, meetings: list[Meeting]) -> str:
         lines.append(para)
         lines.append("")
 
-    upcoming = [m for m in meetings if m.status in {"upcoming", "cancelled", "note"}]
-    past = [m for m in meetings if m.status == "past"]
+    upcoming = [m for m in meetings if not m.is_previous]
+    past = [m for m in meetings if m.is_previous]
 
     lines.append("## Upcoming meetings")
     lines.append("")
@@ -411,8 +413,11 @@ def build_schedule_md(page: dict, meetings: list[Meeting]) -> str:
     for m in reversed(past):
         lines.append(f"### {past_date_label(m.date)}")
         lines.append("")
+        label = "Cancelled" if m.status == "cancelled" else "Meeting"
+        lines.append(f"- **{label}:** {m.title}")
         if m.topic:
-            lines.append(f"- **Topic:** {m.topic}")
+            topic = f"[{m.topic}]({m.topic_url})" if m.topic_url else m.topic
+            lines.append(f"- **Topic:** {topic}")
         if m.speakers:
             lines.append(f"- **Speakers:** {speakers_text(m)}")
         if m.organisation:
@@ -421,6 +426,8 @@ def build_schedule_md(page: dict, meetings: list[Meeting]) -> str:
             lines.append(f"- **Recording:** {m.recording_url}")
         if m.image.get("src"):
             lines.append(f"- **Image:** {m.image['src']}")
+        if m.notes:
+            lines.append(f"- **Notes:** {m.notes}")
         lines.append("")
 
     lines.append("---")
@@ -499,6 +506,8 @@ def render_past_card(m: Meeting) -> str:
             "        </figure>",
         ]
     lines.append('        <div class="kfmca-card-body">')
+    title = f"Cancelled: {m.title}" if m.status == "cancelled" else m.title
+    lines.append(f"          <p><strong>{esc(title)}</strong></p>")
     lines.append("          <dl>")
     if m.speakers:
         lines.append("            <dt>Speakers</dt>")
@@ -508,7 +517,12 @@ def render_past_card(m: Meeting) -> str:
         lines.append(f"            <dd>{esc(m.organisation)}</dd>")
     if m.topic:
         lines.append("            <dt>Topic</dt>")
-        lines.append(f"            <dd>{esc(m.topic)}</dd>")
+        topic = (
+            f'<a href="{esc(m.topic_url)}">{esc(m.topic)}</a>'
+            if m.topic_url
+            else esc(m.topic)
+        )
+        lines.append(f"            <dd>{topic}</dd>")
     if m.recording_url:
         lines.append("            <dt>Recording</dt>")
         lines.append(
@@ -516,6 +530,9 @@ def render_past_card(m: Meeting) -> str:
             f'<a href="{esc(m.recording_url)}" target="_blank" '
             'rel="noreferrer noopener">See GitHub</a></dd>'
         )
+    if m.notes:
+        lines.append("            <dt>Notes</dt>")
+        lines.append(f"            <dd>{esc(m.notes)}</dd>")
     lines.append("          </dl>")
     lines.append("        </div>")
     lines.append("      </article>")
@@ -631,8 +648,8 @@ STYLE = """<style>
 
 
 def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
-    upcoming = [m for m in meetings if m.status in {"upcoming", "cancelled", "note"}]
-    past = [m for m in meetings if m.status == "past"]
+    upcoming = [m for m in meetings if not m.is_previous]
+    past = [m for m in meetings if m.is_previous]
 
     parts = [STYLE.strip(), "", '<div class="kfmca">']
     for para in page.get("intro") or []:

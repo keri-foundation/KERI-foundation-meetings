@@ -1,0 +1,71 @@
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import build
+
+
+class ScheduleArchiveTests(unittest.TestCase):
+    def test_past_dates_are_archived_without_losing_cancelled_status(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            meetings_dir = root / "meetings"
+            meetings_dir.mkdir()
+            page_yaml = root / "page.yaml"
+            page_yaml.write_text("default_timezone: America/Denver\n", encoding="utf-8")
+            for name, meeting_date, status in (
+                ("past", "2026-12-07", "upcoming"),
+                ("cancelled", "2026-12-07", "cancelled"),
+                ("note", "2026-12-07", "note"),
+                ("today", "2026-12-08", "upcoming"),
+                ("current-cancellation", "2026-12-08", "cancelled"),
+                ("future", "2026-12-09", "cancelled"),
+                ("manually-past", "2026-12-09", "past"),
+            ):
+                (meetings_dir / f"{name}.md").write_text(
+                    f"""---
+series: other
+title: {name} meeting
+date: "{meeting_date}"
+start: "09:00"
+end: "10:00"
+timezone: America/Denver
+status: {status}
+notes: Details for {name}
+topic: Topic for {name}
+topic_url: https://example.com/{name}
+---
+""",
+                    encoding="utf-8",
+                )
+            with patch.object(build, "MEETINGS_DIR", meetings_dir), patch.object(
+                build, "PAGE_YAML", page_yaml
+            ):
+                page, meetings = build.load_all(today=date(2026, 12, 8))
+
+            self.assertEqual(
+                next(m.status for m in meetings if m.title == "cancelled meeting"),
+                "cancelled",
+            )
+            for output, divider in (
+                (build.build_schedule_md(page, meetings), "## Previous meetings"),
+                (build.build_schedule_html(page, meetings), '<h2 id="previous-meetings">'),
+            ):
+                upcoming, previous = output.split(divider, 1)
+                for title in (
+                    "past meeting", "cancelled meeting", "note meeting", "manually-past meeting"
+                ):
+                    self.assertNotIn(title, upcoming)
+                    self.assertIn(title, previous)
+                for title in ("today meeting", "current-cancellation meeting", "future meeting"):
+                    self.assertIn(title, upcoming)
+                    self.assertNotIn(title, previous)
+                self.assertIn("Cancelled", previous)
+                self.assertIn("Details for cancelled", previous)
+                self.assertIn("https://example.com/past", previous)
+
+
+if __name__ == "__main__":
+    unittest.main()

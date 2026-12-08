@@ -317,6 +317,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### November 24th, 2026
 
+- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
 - **Topic:** OpenIDConnect and remove seed phrases
 - **Speakers:** Jaime Caso and Roberto Morano
 - **Organisation:** Veridian
@@ -324,6 +325,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### July 7th, 2026
 
+- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
 - **Topic:** DID done right: did:webs
 - **Speakers:** Kent Bull
 - **Organisation:** GLEIF
@@ -331,12 +333,14 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### June 9th, 2026
 
+- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
 - **Topic:** Proper application of verifiable credentials.
 - **Speakers:** Sam Smith
 - **Image:** https://keri.foundation/wp-content/uploads/2026/08/image-1024x576.png
 
 ### May 12th, 2026
 
+- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
 - **Topic:** From Protocol to Practice, leveraging vLEI
 - **Speakers:** Esteban Garcia
 - **Organisation:** GLEIF
@@ -344,6 +348,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### March 17th, 2026
 
+- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
 - **Topic:** KERI Auth browser identity wallet
 - **Speakers:** Ed Eykholt
 - **Organisation:** KERI Auth
@@ -352,6 +357,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### February 17th, 2026
 
+- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
 - **Topic:** Building KERI services with Claude code and AWS
 - **Speakers:** Joseph Hunsaker
 - **Organisation:** Anthropic / Claude Code
@@ -360,6 +366,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### January 20th, 2026
 
+- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
 - **Topic:** Digital Signatures in XBRL Reports
 - **Speakers:** Paul Warren
 - **Organisation:** XBRL International
@@ -368,6 +375,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### November 25th, 2025
 
+- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
 - **Topic:** Veridian’s SEDI Reference Implementation
 - **Speakers:** Thomas Mayfield and Fergal O’Connor
 - **Organisation:** Cardano Foundation
@@ -376,6 +384,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### October 28th, 2025
 
+- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
 - **Topic:** How to bridge worlds?
 - **Speakers:** Robert Mitwicki and Georg Greve
 - **Organisation:** DKMS Alliance
