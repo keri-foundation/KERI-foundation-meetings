@@ -1,0 +1,16 @@
+# Page-level copy and join links for schedule.html / SCHEDULE.md
+title: Market & Community Zoom Meetups
+
+intro:
+  - "We invite you to join the Market & Community Advisory (KFMCA) meeting, scheduled once every four weeks on Tuesdays."
+  - "In this one-hour meeting, we will discuss various business verticals and application areas for both KERI and vLEI. These meetings are led by an expert guest speaker."
+
+read_more:
+  - "The management of the Foundation consists of Karla McKenna (Market & Community), Samuel Smith (Chief Technical), and Henk van Cann (Founding Chairman). We have at least one management team member present at the KERI Foundation Market & Community Advisory Meeting."
+  - "Winter and Spring 2026 schedule: Wednesdays, 9–10 MT, 11–12 ET, 17–18 CET."
+
+calendar_url: https://calendar.google.com/calendar/u/0?cid=OTI4MDNiMTQxMzE1ZGYxYjhhNGRmODI4YWZiMWIxZGM4NjdlZTM3ODk4ZTkzMDc1ZThmZDE3MmY5YmEwMGJlNkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t
+zoom_url: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
+
+# Default timezone for meetings that omit `timezone`
+default_timezone: America/Denver
