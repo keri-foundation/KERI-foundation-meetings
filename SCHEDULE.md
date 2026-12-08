@@ -16,7 +16,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Time (CET) | 17:00 |
+| Central Europe (CET) | 17:00 |
 | Duration | 30 minutes |
 
 
@@ -28,7 +28,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9:30 AM |
 | Eastern Time | 11:30 AM |
-| Central European Time (CET) | 17:30 |
+| Central Europe (CET) | 17:30 |
 | Duration | 30 minutes |
 
 
@@ -40,7 +40,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 1 PM |
 | Eastern Time | 3 PM |
-| Central European Time (CET) | 21:00 |
+| Central Europe (CET) | 21:00 |
 | Duration | 1 hour |
 
 - Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
@@ -55,7 +55,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Time (CET) | 17:00 |
+| Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
 
@@ -67,7 +67,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Time (CET) | 17:00 |
+| Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
 
@@ -83,7 +83,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Time (CET) | 17:00 |
+| Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
 
@@ -97,7 +97,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Time (CET) | 17:00 |
+| Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
 - Topic: [URNs based on KERI – Carly Huitema](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-2027)
@@ -110,7 +110,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Time (CET) | 17:00 |
+| Central Europe (CET) | 17:00 |
 | Duration | 30 minutes |
 
 
@@ -122,7 +122,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9:30 AM |
 | Eastern Time | 11:30 AM |
-| Central European Time (CET) | 17:30 |
+| Central Europe (CET) | 17:30 |
 | Duration | 30 minutes |
 
 
@@ -134,7 +134,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Time (CET) | 17:00 |
+| Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
 - Topic: [KERISuite Knowledge Base – Mark Scott](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Feb-9-2027)
@@ -147,7 +147,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Time (CET) | 17:00 |
+| Central Europe (CET) | 17:00 |
 | Duration | 30 minutes |
 
 
@@ -159,7 +159,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9:30 AM |
 | Eastern Time | 11:30 AM |
-| Central European Time (CET) | 17:30 |
+| Central Europe (CET) | 17:30 |
 | Duration | 30 minutes |
 
 
@@ -171,7 +171,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Time (CET) | 17:00 |
+| Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
 - Topic: [TBD](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-March-9-2027)
@@ -184,7 +184,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Time (CET) | 16:00 |
+| Central Europe (CET) | 16:00 |
 | Duration | 30 minutes |
 
 - Notes: Beware: Summertime in the US, not yet in Europe
@@ -197,7 +197,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9:30 AM |
 | Eastern Time | 11:30 AM |
-| Central European Time (CET) | 16:30 |
+| Central Europe (CET) | 16:30 |
 | Duration | 30 minutes |
 
 
@@ -209,7 +209,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Summer Time (CEST) | 17:00 |
+| Central Europe (CEST) | 17:00 |
 | Duration | 1 hour |
 
 - Topic: TBD
@@ -223,7 +223,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Summer Time (CEST) | 17:00 |
+| Central Europe (CEST) | 17:00 |
 | Duration | 30 minutes |
 
 
@@ -235,7 +235,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9:30 AM |
 | Eastern Time | 11:30 AM |
-| Central European Summer Time (CEST) | 17:30 |
+| Central Europe (CEST) | 17:30 |
 | Duration | 30 minutes |
 
 
@@ -247,7 +247,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Summer Time (CEST) | 17:00 |
+| Central Europe (CEST) | 17:00 |
 | Duration | 1 hour |
 
 - Topic: TBD
@@ -260,7 +260,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Summer Time (CEST) | 17:00 |
+| Central Europe (CEST) | 17:00 |
 | Duration | 30 minutes |
 
 
@@ -272,7 +272,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9:30 AM |
 | Eastern Time | 11:30 AM |
-| Central European Summer Time (CEST) | 17:30 |
+| Central Europe (CEST) | 17:30 |
 | Duration | 30 minutes |
 
 
@@ -284,7 +284,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Summer Time (CEST) | 17:00 |
+| Central Europe (CEST) | 17:00 |
 | Duration | 1 hour |
 
 - Topic: TBD
@@ -297,7 +297,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9 AM |
 | Eastern Time | 11 AM |
-| Central European Summer Time (CEST) | 17:00 |
+| Central Europe (CEST) | 17:00 |
 | Duration | 30 minutes |
 
 
@@ -309,7 +309,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | --- | --- |
 | Mountain Time | 9:30 AM |
 | Eastern Time | 11:30 AM |
-| Central European Summer Time (CEST) | 17:30 |
+| Central Europe (CEST) | 17:30 |
 | Duration | 30 minutes |
 
 

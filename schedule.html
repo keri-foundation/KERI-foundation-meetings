@@ -10,14 +10,28 @@
     --kfmca-setup-bg: #e8f0fa;
     --kfmca-setup-border: #c5d4ea;
   }
-  .kfmca .kfmca-ctas { display: grid; gap: 0.5rem; margin: 1.5rem 0; }
-  .kfmca .kfmca-ctas p {
-    margin: 0; padding: 0.85rem 1rem; border: 1px solid var(--kfmca-border);
-    border-radius: var(--kfmca-radius); background: var(--kfmca-bg); text-align: center;
+  .kfmca > p {
+    margin: 0.55rem 0;
+    line-height: 1.45;
   }
-  .kfmca .kfmca-grid { display: grid; gap: var(--kfmca-gap); margin: 1rem 0 2rem; }
+  .kfmca h2 {
+    margin: 1.35rem 0 0.35rem;
+    line-height: 1.2;
+  }
+  .kfmca h3 {
+    margin: 0.85rem 0 0.3rem;
+    line-height: 1.2;
+    font-size: 1.05rem;
+  }
+  .kfmca .kfmca-ctas { display: grid; gap: 0.4rem; margin: 1rem 0 0.25rem; }
+  .kfmca .kfmca-ctas p {
+    margin: 0; padding: 0.55rem 0.8rem; border: 1px solid var(--kfmca-border);
+    border-radius: var(--kfmca-radius); background: var(--kfmca-bg); text-align: center;
+    line-height: 1.35;
+  }
+  .kfmca .kfmca-grid { display: grid; gap: 0.65rem; margin: 0.35rem 0 1.25rem; }
   .kfmca .kfmca-card {
-    margin: 0; padding: 1rem 1.1rem; border: 1px solid var(--kfmca-border);
+    margin: 0; padding: 0.7rem 0.85rem; border: 1px solid var(--kfmca-border);
     border-radius: var(--kfmca-radius); background: #fff;
   }
   .kfmca .kfmca-card--kfmca {
@@ -28,45 +42,64 @@
   }
   .kfmca .kfmca-card--past { padding: 0; overflow: hidden; }
   .kfmca .kfmca-card h3, .kfmca .kfmca-card h4 {
-    margin: 0 0 0.5rem; font-size: 1.05rem; line-height: 1.3;
+    margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 600;
   }
-  .kfmca .kfmca-card--past h3 { padding: 1rem 1.1rem 0; }
-  .kfmca .kfmca-card p { margin: 0.35rem 0 0; }
+  .kfmca .kfmca-card h4 { color: var(--kfmca-muted); font-size: 0.92rem; font-weight: 600; }
+  .kfmca .kfmca-card--past h3 { padding: 0.7rem 0.85rem 0; }
+  .kfmca .kfmca-card p { margin: 0.2rem 0 0; line-height: 1.35; }
   .kfmca .kfmca-card figure { margin: 0; }
   .kfmca .kfmca-card img { display: block; width: 100%; height: auto; }
-  .kfmca .kfmca-card-body { padding: 0.85rem 1.1rem 1.1rem; }
+  .kfmca .kfmca-card-body { padding: 0.55rem 0.85rem 0.75rem; }
   .kfmca .kfmca-times {
-    width: 100%;
-    max-width: 28rem;
-    margin: 0.65rem 0 0;
-    border-collapse: collapse;
+    display: grid;
+    gap: 0.05rem;
+    width: max-content;
+    max-width: 100%;
+    margin: 0.35rem 0 0;
+  }
+  .kfmca .kfmca-time {
+    display: grid;
+    grid-template-columns: 11.25rem auto;
+    column-gap: 0.85rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 0;
+    line-height: 1.25;
     font-size: 0.95rem;
   }
-  .kfmca .kfmca-times th,
-  .kfmca .kfmca-times td {
-    padding: 0.28rem 0.55rem;
-    border-bottom: 1px solid var(--kfmca-border);
-    text-align: left;
-    vertical-align: top;
+  .kfmca .kfmca-zone,
+  .kfmca .kfmca-when {
+    margin: 0;
+    padding: 0;
+    line-height: 1.25;
   }
-  .kfmca .kfmca-times th {
-    width: 60%;
+  .kfmca .kfmca-zone { color: var(--kfmca-muted); font-weight: 600; }
+  .kfmca .kfmca-when { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kfmca .kfmca-duration {
+    margin: 0.28rem 0 0;
+    padding: 0;
     color: var(--kfmca-muted);
-    font-weight: 600;
+    font-size: 0.82rem;
+    line-height: 1.3;
   }
-  .kfmca .kfmca-times tr:last-child th,
-  .kfmca .kfmca-times tr:last-child td { border-bottom: 0; }
   .kfmca .kfmca-card dl {
-    display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.35rem 0.75rem; margin: 0.75rem 0 0;
+    display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.15rem 0.65rem; margin: 0.35rem 0 0;
+    line-height: 1.3;
   }
-  .kfmca .kfmca-card dt { margin: 0; color: var(--kfmca-muted); font-weight: 600; }
-  .kfmca .kfmca-card dd { margin: 0; }
+  .kfmca .kfmca-card dt,
+  .kfmca .kfmca-card dd {
+    margin: 0; padding: 0; line-height: 1.3;
+  }
+  .kfmca .kfmca-card dt { color: var(--kfmca-muted); font-weight: 600; }
+  @media (max-width: 520px) {
+    .kfmca .kfmca-time { grid-template-columns: 1fr auto; column-gap: 0.6rem; }
+  }
   @media (min-width: 720px) {
     .kfmca .kfmca-card--past {
-      display: grid; grid-template-columns: minmax(220px, 38%) 1fr; align-items: start;
+      display: grid; grid-template-columns: minmax(200px, 34%) 1fr; align-items: start;
     }
-    .kfmca .kfmca-card--past h3 { grid-column: 1 / -1; padding: 1rem 1.1rem 0.25rem; }
-    .kfmca .kfmca-card--past figure { padding: 0 0 1.1rem 1.1rem; }
+    .kfmca .kfmca-card--past h3 { grid-column: 1 / -1; padding: 0.7rem 0.85rem 0.15rem; }
+    .kfmca .kfmca-card--past figure { padding: 0 0 0.75rem 0.85rem; }
     .kfmca .kfmca-card--past .kfmca-card-body { padding-top: 0; }
   }
 </style>
@@ -98,76 +131,61 @@
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2026-12-08">Tuesday, Dec 8, 2026</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2026-12-08">Tuesday, Dec 8, 2026</time></h4>
         <p><strong>Internal management meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:30</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:30</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card">
         <h4><time datetime="2026-12-08">Tuesday, Dec 8, 2026</time></h4>
         <p><strong>KERI Suite (KSWG) Monthly NAEU</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>1 PM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>3 PM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>21:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>1 hour</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">1 PM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">3 PM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">21:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">1 hour</p>
         <p>
           <a href="https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d">Join via Linux Foundation Zoom</a><br>
           Meeting ID: 99405083548<br>
@@ -178,51 +196,41 @@
       <article class="kfmca-card">
         <h4><time datetime="2026-12-15">Tuesday, Dec 15, 2026</time></h4>
         <p><strong>Implementers call</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>1 hour</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">1 hour</p>
       </article>
 
       <article class="kfmca-card">
         <h4><time datetime="2026-12-22">Tuesday, Dec 22, 2026</time></h4>
         <p><strong>did:webs and dossier meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>1 hour</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">1 hour</p>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
@@ -233,26 +241,21 @@
       <article class="kfmca-card">
         <h4><time datetime="2026-12-29">Tuesday, Dec 29, 2026</time></h4>
         <p><strong>Implementers call</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>1 hour</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">1 hour</p>
       </article>
 
     </div>
@@ -262,26 +265,21 @@
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-01-12">Tuesday, Jan 12, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>1 hour</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">1 hour</p>
         <p>
           Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-2027">URNs based on KERI – Carly Huitema</a>
         </p>
@@ -290,76 +288,61 @@
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-01-26">Tuesday, Jan 26, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-01-26">Tuesday, Jan 26, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:30</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:30</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-02-09">Tuesday, Feb 9, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>1 hour</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">1 hour</p>
         <p>
           Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Feb-9-2027">KERISuite Knowledge Base – Mark Scott</a>
         </p>
@@ -368,76 +351,61 @@
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-02-23">Tuesday, Feb 23, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-02-23">Tuesday, Feb 23, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:30</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:30</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-03-09">Tuesday, Mar 9, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>1 hour</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">1 hour</p>
         <p>
           Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-March-9-2027">TBD</a>
         </p>
@@ -446,26 +414,21 @@
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-03-23">Tuesday, Mar 23, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>16:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">16:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
         <p>
           <em>Beware: Summertime in the US, not yet in Europe</em>
         </p>
@@ -474,51 +437,41 @@
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-03-23">Tuesday, Mar 23, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Time (CET)</th>
-              <td>16:30</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CET)</span>
+            <span class="kfmca-when">16:30</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-04-06">Tuesday, Apr 6, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Summer Time (CEST)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>1 hour</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CEST)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">1 hour</p>
         <p>
           Topic: TBD<br>
           <em>Back to normal, European continent now also in Summertime</em>
@@ -528,76 +481,61 @@
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-04-20">Tuesday, Apr 20, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Summer Time (CEST)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CEST)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-04-20">Tuesday, Apr 20, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Summer Time (CEST)</th>
-              <td>17:30</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CEST)</span>
+            <span class="kfmca-when">17:30</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-05-04">Tuesday, May 4, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Summer Time (CEST)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>1 hour</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CEST)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">1 hour</p>
         <p>
           Topic: TBD
         </p>
@@ -606,76 +544,61 @@
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-05-18">Tuesday, May 18, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Summer Time (CEST)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CEST)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-05-18">Tuesday, May 18, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Summer Time (CEST)</th>
-              <td>17:30</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CEST)</span>
+            <span class="kfmca-when">17:30</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-06-01">Tuesday, Jun 1, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Summer Time (CEST)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>1 hour</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CEST)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">1 hour</p>
         <p>
           Topic: TBD
         </p>
@@ -684,51 +607,41 @@
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-06-15">Tuesday, Jun 15, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Summer Time (CEST)</th>
-              <td>17:00</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CEST)</span>
+            <span class="kfmca-when">17:00</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-06-15">Tuesday, Jun 15, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
-        <table class="kfmca-times">
-          <tbody>
-            <tr>
-              <th scope="row">Mountain Time</th>
-              <td>9:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Eastern Time</th>
-              <td>11:30 AM</td>
-            </tr>
-            <tr>
-              <th scope="row">Central European Summer Time (CEST)</th>
-              <td>17:30</td>
-            </tr>
-            <tr>
-              <th scope="row">Duration</th>
-              <td>30 minutes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="kfmca-times">
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Mountain Time</span>
+            <span class="kfmca-when">9:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Eastern Time</span>
+            <span class="kfmca-when">11:30 AM</span>
+          </div>
+          <div class="kfmca-time">
+            <span class="kfmca-zone">Central Europe (CEST)</span>
+            <span class="kfmca-when">17:30</span>
+          </div>
+        </div>
+        <p class="kfmca-duration">30 minutes</p>
       </article>
 
     </div>

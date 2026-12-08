@@ -266,9 +266,9 @@ def _hour24(dt: datetime) -> str:
 def europe_zone_label(dt: datetime) -> str:
     tzname = dt.tzname() or "CET"
     if "CEST" in tzname or tzname in {"CEST", "+02"}:
-        return "Central European Summer Time (CEST)"
+        return "Central Europe (CEST)"
     if "CET" in tzname or tzname in {"CET", "+01"}:
-        return "Central European Time (CET)"
+        return "Central Europe (CET)"
     return tzname
 
 
@@ -300,21 +300,16 @@ def render_time_table_md(meeting: Meeting) -> list[str]:
 
 def render_time_table_html(meeting: Meeting) -> str:
     rows = time_rows(meeting)
-    parts = [
-        '        <table class="kfmca-times">',
-        "          <tbody>",
-    ]
+    parts = ['        <div class="kfmca-times">']
     for zone, when in rows:
-        parts.append("            <tr>")
-        parts.append(f"              <th scope=\"row\">{esc(zone)}</th>")
-        parts.append(f"              <td>{esc(when)}</td>")
-        parts.append("            </tr>")
-    parts.append("            <tr>")
-    parts.append('              <th scope="row">Duration</th>')
-    parts.append(f"              <td>{esc(duration_label(meeting.start, meeting.end))}</td>")
-    parts.append("            </tr>")
-    parts.append("          </tbody>")
-    parts.append("        </table>")
+        parts.append('          <div class="kfmca-time">')
+        parts.append(f'            <span class="kfmca-zone">{esc(zone)}</span>')
+        parts.append(f'            <span class="kfmca-when">{esc(when)}</span>')
+        parts.append("          </div>")
+    parts.append("        </div>")
+    parts.append(
+        f'        <p class="kfmca-duration">{esc(duration_label(meeting.start, meeting.end))}</p>'
+    )
     return "\n".join(parts)
 
 
@@ -539,14 +534,28 @@ STYLE = """<style>
     --kfmca-setup-bg: #e8f0fa;
     --kfmca-setup-border: #c5d4ea;
   }
-  .kfmca .kfmca-ctas { display: grid; gap: 0.5rem; margin: 1.5rem 0; }
-  .kfmca .kfmca-ctas p {
-    margin: 0; padding: 0.85rem 1rem; border: 1px solid var(--kfmca-border);
-    border-radius: var(--kfmca-radius); background: var(--kfmca-bg); text-align: center;
+  .kfmca > p {
+    margin: 0.55rem 0;
+    line-height: 1.45;
   }
-  .kfmca .kfmca-grid { display: grid; gap: var(--kfmca-gap); margin: 1rem 0 2rem; }
+  .kfmca h2 {
+    margin: 1.35rem 0 0.35rem;
+    line-height: 1.2;
+  }
+  .kfmca h3 {
+    margin: 0.85rem 0 0.3rem;
+    line-height: 1.2;
+    font-size: 1.05rem;
+  }
+  .kfmca .kfmca-ctas { display: grid; gap: 0.4rem; margin: 1rem 0 0.25rem; }
+  .kfmca .kfmca-ctas p {
+    margin: 0; padding: 0.55rem 0.8rem; border: 1px solid var(--kfmca-border);
+    border-radius: var(--kfmca-radius); background: var(--kfmca-bg); text-align: center;
+    line-height: 1.35;
+  }
+  .kfmca .kfmca-grid { display: grid; gap: 0.65rem; margin: 0.35rem 0 1.25rem; }
   .kfmca .kfmca-card {
-    margin: 0; padding: 1rem 1.1rem; border: 1px solid var(--kfmca-border);
+    margin: 0; padding: 0.7rem 0.85rem; border: 1px solid var(--kfmca-border);
     border-radius: var(--kfmca-radius); background: #fff;
   }
   .kfmca .kfmca-card--kfmca {
@@ -557,45 +566,64 @@ STYLE = """<style>
   }
   .kfmca .kfmca-card--past { padding: 0; overflow: hidden; }
   .kfmca .kfmca-card h3, .kfmca .kfmca-card h4 {
-    margin: 0 0 0.5rem; font-size: 1.05rem; line-height: 1.3;
+    margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 600;
   }
-  .kfmca .kfmca-card--past h3 { padding: 1rem 1.1rem 0; }
-  .kfmca .kfmca-card p { margin: 0.35rem 0 0; }
+  .kfmca .kfmca-card h4 { color: var(--kfmca-muted); font-size: 0.92rem; font-weight: 600; }
+  .kfmca .kfmca-card--past h3 { padding: 0.7rem 0.85rem 0; }
+  .kfmca .kfmca-card p { margin: 0.2rem 0 0; line-height: 1.35; }
   .kfmca .kfmca-card figure { margin: 0; }
   .kfmca .kfmca-card img { display: block; width: 100%; height: auto; }
-  .kfmca .kfmca-card-body { padding: 0.85rem 1.1rem 1.1rem; }
+  .kfmca .kfmca-card-body { padding: 0.55rem 0.85rem 0.75rem; }
   .kfmca .kfmca-times {
-    width: 100%;
-    max-width: 28rem;
-    margin: 0.65rem 0 0;
-    border-collapse: collapse;
+    display: grid;
+    gap: 0.05rem;
+    width: max-content;
+    max-width: 100%;
+    margin: 0.35rem 0 0;
+  }
+  .kfmca .kfmca-time {
+    display: grid;
+    grid-template-columns: 11.25rem auto;
+    column-gap: 0.85rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 0;
+    line-height: 1.25;
     font-size: 0.95rem;
   }
-  .kfmca .kfmca-times th,
-  .kfmca .kfmca-times td {
-    padding: 0.28rem 0.55rem;
-    border-bottom: 1px solid var(--kfmca-border);
-    text-align: left;
-    vertical-align: top;
+  .kfmca .kfmca-zone,
+  .kfmca .kfmca-when {
+    margin: 0;
+    padding: 0;
+    line-height: 1.25;
   }
-  .kfmca .kfmca-times th {
-    width: 60%;
+  .kfmca .kfmca-zone { color: var(--kfmca-muted); font-weight: 600; }
+  .kfmca .kfmca-when { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kfmca .kfmca-duration {
+    margin: 0.28rem 0 0;
+    padding: 0;
     color: var(--kfmca-muted);
-    font-weight: 600;
+    font-size: 0.82rem;
+    line-height: 1.3;
   }
-  .kfmca .kfmca-times tr:last-child th,
-  .kfmca .kfmca-times tr:last-child td { border-bottom: 0; }
   .kfmca .kfmca-card dl {
-    display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.35rem 0.75rem; margin: 0.75rem 0 0;
+    display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.15rem 0.65rem; margin: 0.35rem 0 0;
+    line-height: 1.3;
   }
-  .kfmca .kfmca-card dt { margin: 0; color: var(--kfmca-muted); font-weight: 600; }
-  .kfmca .kfmca-card dd { margin: 0; }
+  .kfmca .kfmca-card dt,
+  .kfmca .kfmca-card dd {
+    margin: 0; padding: 0; line-height: 1.3;
+  }
+  .kfmca .kfmca-card dt { color: var(--kfmca-muted); font-weight: 600; }
+  @media (max-width: 520px) {
+    .kfmca .kfmca-time { grid-template-columns: 1fr auto; column-gap: 0.6rem; }
+  }
   @media (min-width: 720px) {
     .kfmca .kfmca-card--past {
-      display: grid; grid-template-columns: minmax(220px, 38%) 1fr; align-items: start;
+      display: grid; grid-template-columns: minmax(200px, 34%) 1fr; align-items: start;
     }
-    .kfmca .kfmca-card--past h3 { grid-column: 1 / -1; padding: 1rem 1.1rem 0.25rem; }
-    .kfmca .kfmca-card--past figure { padding: 0 0 1.1rem 1.1rem; }
+    .kfmca .kfmca-card--past h3 { grid-column: 1 / -1; padding: 0.7rem 0.85rem 0.15rem; }
+    .kfmca .kfmca-card--past figure { padding: 0 0 0.75rem 0.85rem; }
     .kfmca .kfmca-card--past .kfmca-card-body { padding-top: 0; }
   }
 </style>
