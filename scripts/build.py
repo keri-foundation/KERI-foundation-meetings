@@ -249,45 +249,73 @@ def duration_label(start: time, end: time) -> str:
     return f"{hours}h {rem}m"
 
 
-def format_local(dt: datetime, style: str) -> str:
-    if style == "mt":
-        hour = dt.strftime("%-I").lstrip() if sys.platform != "win32" else dt.strftime("%I").lstrip("0")
-        ampm = dt.strftime("%p").replace("AM", "AM").replace("PM", "PM")
-        # Prefer "9 AM" / "9:30 AM"
-        if dt.minute == 0:
-            return f"{hour} AM Mountain Time" if ampm == "AM" else f"{hour} PM Mountain Time"
-        return f"{hour}:{dt.strftime('%M')} {ampm} Mountain Time"
-    if style == "et":
-        hour = dt.strftime("%-I").lstrip() if sys.platform != "win32" else dt.strftime("%I").lstrip("0")
-        ampm = dt.strftime("%p")
-        if dt.minute == 0:
-            return f"{hour} AM Eastern Time" if ampm == "AM" else f"{hour} PM Eastern Time"
-        return f"{hour}:{dt.strftime('%M')} {ampm} Eastern Time"
-    if style == "eu":
-        # 17 hrs CEST / CET
-        tzname = dt.tzname() or "CET"
-        # zoneinfo uses CEST/CET; normalize display to "17 hrs CEST"
-        label = "CEST" if "CEST" in tzname or tzname in {"CEST", "+02"} else (
-            "CET" if "CET" in tzname or tzname in {"CET", "+01"} else tzname
-        )
-        if dt.minute == 0:
-            return f"{dt.hour} hrs {label}"
-        return f"{dt.hour}:{dt.strftime('%M')} hrs {label}"
-    raise ValueError(style)
+def _hour12(dt: datetime) -> str:
+    hour = dt.strftime("%-I").lstrip() if sys.platform != "win32" else dt.strftime("%I").lstrip("0")
+    ampm = dt.strftime("%p")
+    if dt.minute == 0:
+        return f"{hour} {ampm}"
+    return f"{hour}:{dt.strftime('%M')} {ampm}"
 
 
-def time_line(meeting: Meeting) -> str:
+def _hour24(dt: datetime) -> str:
+    if dt.minute == 0:
+        return f"{dt.hour}:00"
+    return f"{dt.hour}:{dt.strftime('%M')}"
+
+
+def europe_zone_label(dt: datetime) -> str:
+    tzname = dt.tzname() or "CET"
+    if "CEST" in tzname or tzname in {"CEST", "+02"}:
+        return "Central European Summer Time (CEST)"
+    if "CET" in tzname or tzname in {"CET", "+01"}:
+        return "Central European Time (CET)"
+    return tzname
+
+
+def time_rows(meeting: Meeting) -> list[tuple[str, str]]:
+    """Timezone display name → local start time for that zone."""
     tz = ZoneInfo(meeting.timezone)
     start_local = datetime.combine(meeting.date, meeting.start, tzinfo=tz)
     mt = start_local.astimezone(ZoneInfo("America/Denver"))
     et = start_local.astimezone(ZoneInfo("America/New_York"))
     eu = start_local.astimezone(ZoneInfo("Europe/Amsterdam"))
-    parts = [
-        format_local(mt, "mt"),
-        format_local(et, "et"),
-        format_local(eu, "eu"),
+    return [
+        ("Mountain Time", _hour12(mt)),
+        ("Eastern Time", _hour12(et)),
+        (europe_zone_label(eu), _hour24(eu)),
     ]
-    return f"{', '.join(parts)} – {duration_label(meeting.start, meeting.end)}"
+
+
+def render_time_table_md(meeting: Meeting) -> list[str]:
+    rows = time_rows(meeting)
+    lines = [
+        "| Time zone | Time |",
+        "| --- | --- |",
+    ]
+    for zone, when in rows:
+        lines.append(f"| {zone} | {when} |")
+    lines.append(f"| Duration | {duration_label(meeting.start, meeting.end)} |")
+    return lines
+
+
+def render_time_table_html(meeting: Meeting) -> str:
+    rows = time_rows(meeting)
+    parts = [
+        '        <table class="kfmca-times">',
+        "          <tbody>",
+    ]
+    for zone, when in rows:
+        parts.append("            <tr>")
+        parts.append(f"              <th scope=\"row\">{esc(zone)}</th>")
+        parts.append(f"              <td>{esc(when)}</td>")
+        parts.append("            </tr>")
+    parts.append("            <tr>")
+    parts.append('              <th scope="row">Duration</th>')
+    parts.append(f"              <td>{esc(duration_label(meeting.start, meeting.end))}</td>")
+    parts.append("            </tr>")
+    parts.append("          </tbody>")
+    parts.append("        </table>")
+    return "\n".join(parts)
 
 
 def weekday_long(d: date) -> str:
@@ -369,7 +397,9 @@ def build_schedule_md(page: dict, meetings: list[Meeting]) -> str:
                 lines.append(f"- **Cancelled:** {m.title}" + (f" — {m.notes}" if m.notes else ""))
             else:
                 lines.append(f"- **{m.title}** (`{m.series}`)")
-                lines.append(f"- Time: {time_line(m)}")
+                lines.append("")
+                lines.extend(render_time_table_md(m))
+                lines.append("")
                 if m.topic:
                     topic = f"[{m.topic}]({m.topic_url})" if m.topic_url else m.topic
                     lines.append(f"- Topic: {topic}")
@@ -421,33 +451,23 @@ def render_upcoming_card(m: Meeting) -> str:
         bits.append("      </article>")
         return "\n".join(bits)
 
-    detailed = m.series in {"kfmca", "setup", "management", "kswg"} or bool(
-        m.topic or m.join_url or m.notes
-    )
-    if not detailed:
-        bits.append(f"        <p>{esc(m.title)}</p>")
-        bits.append("      </article>")
-        return "\n".join(bits)
-
-    body_parts: list[str] = []
-    if m.series in {"kfmca", "setup", "management"}:
-        body_parts.append(f"{esc(time_line(m))}<br>")
-    elif m.series == "kswg":
-        body_parts.append(f"{esc(time_line(m))}<br>")
-    body_parts.append(f"<strong>{esc(m.title)}</strong>")
+    bits.append(f"        <p><strong>{esc(m.title)}</strong></p>")
+    bits.append(render_time_table_html(m))
+    meta_parts: list[str] = []
     if m.topic:
         if m.topic_url:
-            body_parts.append(f'<br>Topic: <a href="{esc(m.topic_url)}">{esc(m.topic)}</a>')
+            meta_parts.append(f'Topic: <a href="{esc(m.topic_url)}">{esc(m.topic)}</a>')
         else:
-            body_parts.append(f"<br>Topic: {esc(m.topic)}")
+            meta_parts.append(f"Topic: {esc(m.topic)}")
     if m.join_url:
         label = "Join via Linux Foundation Zoom" if "linuxfoundation" in m.join_url else "Join via Zoom"
-        body_parts.append(f'<br><a href="{esc(m.join_url)}">{esc(label)}</a>')
+        meta_parts.append(f'<a href="{esc(m.join_url)}">{esc(label)}</a>')
     if m.meeting_id:
-        body_parts.append(f"<br>Meeting ID: {esc(m.meeting_id)}")
+        meta_parts.append(f"Meeting ID: {esc(m.meeting_id)}")
     if m.notes:
-        body_parts.append(f"<br><em>{esc(m.notes)}</em>")
-    bits.append("        <p>\n          " + "\n          ".join(body_parts) + "\n        </p>")
+        meta_parts.append(f"<em>{esc(m.notes)}</em>")
+    if meta_parts:
+        bits.append("        <p>\n          " + "<br>\n          ".join(meta_parts) + "\n        </p>")
     bits.append("      </article>")
     return "\n".join(bits)
 
@@ -544,6 +564,27 @@ STYLE = """<style>
   .kfmca .kfmca-card figure { margin: 0; }
   .kfmca .kfmca-card img { display: block; width: 100%; height: auto; }
   .kfmca .kfmca-card-body { padding: 0.85rem 1.1rem 1.1rem; }
+  .kfmca .kfmca-times {
+    width: 100%;
+    max-width: 28rem;
+    margin: 0.65rem 0 0;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .kfmca .kfmca-times th,
+  .kfmca .kfmca-times td {
+    padding: 0.28rem 0.55rem;
+    border-bottom: 1px solid var(--kfmca-border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .kfmca .kfmca-times th {
+    width: 60%;
+    color: var(--kfmca-muted);
+    font-weight: 600;
+  }
+  .kfmca .kfmca-times tr:last-child th,
+  .kfmca .kfmca-times tr:last-child td { border-bottom: 0; }
   .kfmca .kfmca-card dl {
     display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.35rem 0.75rem; margin: 0.75rem 0 0;
   }

@@ -35,6 +35,27 @@
   .kfmca .kfmca-card figure { margin: 0; }
   .kfmca .kfmca-card img { display: block; width: 100%; height: auto; }
   .kfmca .kfmca-card-body { padding: 0.85rem 1.1rem 1.1rem; }
+  .kfmca .kfmca-times {
+    width: 100%;
+    max-width: 28rem;
+    margin: 0.65rem 0 0;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .kfmca .kfmca-times th,
+  .kfmca .kfmca-times td {
+    padding: 0.28rem 0.55rem;
+    border-bottom: 1px solid var(--kfmca-border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .kfmca .kfmca-times th {
+    width: 60%;
+    color: var(--kfmca-muted);
+    font-weight: 600;
+  }
+  .kfmca .kfmca-times tr:last-child th,
+  .kfmca .kfmca-times tr:last-child td { border-bottom: 0; }
   .kfmca .kfmca-card dl {
     display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.35rem 0.75rem; margin: 0.75rem 0 0;
   }
@@ -76,39 +97,132 @@
     <div class="kfmca-grid">
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2026-12-08">Tuesday, Dec 8, 2026</time></h4>
-        <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 30 minutes<br>
-          <strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong>
-        </p>
+        <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2026-12-08">Tuesday, Dec 8, 2026</time></h4>
-        <p>
-          9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CET – 30 minutes<br>
-          <strong>Internal management meeting</strong>
-        </p>
+        <p><strong>Internal management meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:30</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card">
         <h4><time datetime="2026-12-08">Tuesday, Dec 8, 2026</time></h4>
+        <p><strong>KERI Suite (KSWG) Monthly NAEU</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>1 PM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>3 PM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>21:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>1 hour</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
-          1 PM Mountain Time, 3 PM Eastern Time, 21 hrs CET – 1 hour<br>
-          <strong>KERI Suite (KSWG) Monthly NAEU</strong>
-          <br><a href="https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d">Join via Linux Foundation Zoom</a>
-          <br>Meeting ID: 99405083548
-          <br><em>Monthly meeting on second Tuesday every 1 month(s)</em>
+          <a href="https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d">Join via Linux Foundation Zoom</a><br>
+          Meeting ID: 99405083548<br>
+          <em>Monthly meeting on second Tuesday every 1 month(s)</em>
         </p>
       </article>
 
       <article class="kfmca-card">
         <h4><time datetime="2026-12-15">Tuesday, Dec 15, 2026</time></h4>
-        <p>Implementers call</p>
+        <p><strong>Implementers call</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>1 hour</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card">
         <h4><time datetime="2026-12-22">Tuesday, Dec 22, 2026</time></h4>
-        <p>did:webs and dossier meeting</p>
+        <p><strong>did:webs and dossier meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>1 hour</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
@@ -118,7 +232,27 @@
 
       <article class="kfmca-card">
         <h4><time datetime="2026-12-29">Tuesday, Dec 29, 2026</time></h4>
-        <p>Implementers call</p>
+        <p><strong>Implementers call</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>1 hour</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
     </div>
@@ -127,154 +261,474 @@
     <div class="kfmca-grid">
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-01-12">Tuesday, Jan 12, 2027</time></h4>
+        <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>1 hour</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 1 hour<br>
-          <strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong>
-          <br>Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-2027">URNs based on KERI – Carly Huitema</a>
+          Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-2027">URNs based on KERI – Carly Huitema</a>
         </p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-01-26">Tuesday, Jan 26, 2027</time></h4>
-        <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 30 minutes<br>
-          <strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong>
-        </p>
+        <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-01-26">Tuesday, Jan 26, 2027</time></h4>
-        <p>
-          9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CET – 30 minutes<br>
-          <strong>Internal management meeting</strong>
-        </p>
+        <p><strong>Internal management meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:30</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-02-09">Tuesday, Feb 9, 2027</time></h4>
+        <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>1 hour</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 1 hour<br>
-          <strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong>
-          <br>Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Feb-9-2027">KERISuite Knowledge Base – Mark Scott</a>
+          Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Feb-9-2027">KERISuite Knowledge Base – Mark Scott</a>
         </p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-02-23">Tuesday, Feb 23, 2027</time></h4>
-        <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 30 minutes<br>
-          <strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong>
-        </p>
+        <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-02-23">Tuesday, Feb 23, 2027</time></h4>
-        <p>
-          9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CET – 30 minutes<br>
-          <strong>Internal management meeting</strong>
-        </p>
+        <p><strong>Internal management meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:30</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-03-09">Tuesday, Mar 9, 2027</time></h4>
+        <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>1 hour</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 1 hour<br>
-          <strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong>
-          <br>Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-March-9-2027">TBD</a>
+          Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-March-9-2027">TBD</a>
         </p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-03-23">Tuesday, Mar 23, 2027</time></h4>
+        <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>16:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 16 hrs CET – 30 minutes<br>
-          <strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong>
-          <br><em>Beware: Summertime in the US, not yet in Europe</em>
+          <em>Beware: Summertime in the US, not yet in Europe</em>
         </p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-03-23">Tuesday, Mar 23, 2027</time></h4>
-        <p>
-          9:30 AM Mountain Time, 11:30 AM Eastern Time, 16:30 hrs CET – 30 minutes<br>
-          <strong>Internal management meeting</strong>
-        </p>
+        <p><strong>Internal management meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Time (CET)</th>
+              <td>16:30</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-04-06">Tuesday, Apr 6, 2027</time></h4>
+        <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Summer Time (CEST)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>1 hour</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 1 hour<br>
-          <strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong>
-          <br>Topic: TBD
-          <br><em>Back to normal, European continent now also in Summertime</em>
+          Topic: TBD<br>
+          <em>Back to normal, European continent now also in Summertime</em>
         </p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-04-20">Tuesday, Apr 20, 2027</time></h4>
-        <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 30 minutes<br>
-          <strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong>
-        </p>
+        <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Summer Time (CEST)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-04-20">Tuesday, Apr 20, 2027</time></h4>
-        <p>
-          9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CEST – 30 minutes<br>
-          <strong>Internal management meeting</strong>
-        </p>
+        <p><strong>Internal management meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Summer Time (CEST)</th>
+              <td>17:30</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-05-04">Tuesday, May 4, 2027</time></h4>
+        <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Summer Time (CEST)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>1 hour</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 1 hour<br>
-          <strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong>
-          <br>Topic: TBD
+          Topic: TBD
         </p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-05-18">Tuesday, May 18, 2027</time></h4>
-        <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 30 minutes<br>
-          <strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong>
-        </p>
+        <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Summer Time (CEST)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-05-18">Tuesday, May 18, 2027</time></h4>
-        <p>
-          9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CEST – 30 minutes<br>
-          <strong>Internal management meeting</strong>
-        </p>
+        <p><strong>Internal management meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Summer Time (CEST)</th>
+              <td>17:30</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--kfmca">
         <h4><time datetime="2027-06-01">Tuesday, Jun 1, 2027</time></h4>
+        <p><strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Summer Time (CEST)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>1 hour</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 1 hour<br>
-          <strong>KERI Foundation Market &amp; Community Advisory Zoom Meeting</strong>
-          <br>Topic: TBD
+          Topic: TBD
         </p>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-06-15">Tuesday, Jun 15, 2027</time></h4>
-        <p>
-          9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 30 minutes<br>
-          <strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong>
-        </p>
+        <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Summer Time (CEST)</th>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
       <article class="kfmca-card kfmca-card--setup">
         <h4><time datetime="2027-06-15">Tuesday, Jun 15, 2027</time></h4>
-        <p>
-          9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CEST – 30 minutes<br>
-          <strong>Internal management meeting</strong>
-        </p>
+        <p><strong>Internal management meeting</strong></p>
+        <table class="kfmca-times">
+          <tbody>
+            <tr>
+              <th scope="row">Mountain Time</th>
+              <td>9:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Eastern Time</th>
+              <td>11:30 AM</td>
+            </tr>
+            <tr>
+              <th scope="row">Central European Summer Time (CEST)</th>
+              <td>17:30</td>
+            </tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>30 minutes</td>
+            </tr>
+          </tbody>
+        </table>
       </article>
 
     </div>

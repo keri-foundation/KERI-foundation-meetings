@@ -11,17 +11,38 @@ In this one-hour meeting, we will discuss various business verticals and applica
 #### Tuesday, Dec 8, 2026
 
 - **KERI Foundation Setup & Conferences Internal Meeting** (`setup`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Time (CET) | 17:00 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, Dec 8, 2026
 
 - **Internal management meeting** (`management`)
-- Time: 9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CET – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9:30 AM |
+| Eastern Time | 11:30 AM |
+| Central European Time (CET) | 17:30 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, Dec 8, 2026
 
 - **KERI Suite (KSWG) Monthly NAEU** (`kswg`)
-- Time: 1 PM Mountain Time, 3 PM Eastern Time, 21 hrs CET – 1 hour
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 1 PM |
+| Eastern Time | 3 PM |
+| Central European Time (CET) | 21:00 |
+| Duration | 1 hour |
+
 - Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
 - Meeting ID: 99405083548
 - Notes: Monthly meeting on second Tuesday every 1 month(s)
@@ -29,12 +50,26 @@ In this one-hour meeting, we will discuss various business verticals and applica
 #### Tuesday, Dec 15, 2026
 
 - **Implementers call** (`implementers`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 1 hour
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Time (CET) | 17:00 |
+| Duration | 1 hour |
+
 
 #### Tuesday, Dec 22, 2026
 
 - **did:webs and dossier meeting** (`didwebs`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 1 hour
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Time (CET) | 17:00 |
+| Duration | 1 hour |
+
 
 #### Tuesday, Dec 22, 2026
 
@@ -43,107 +78,240 @@ In this one-hour meeting, we will discuss various business verticals and applica
 #### Tuesday, Dec 29, 2026
 
 - **Implementers call** (`implementers`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 1 hour
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Time (CET) | 17:00 |
+| Duration | 1 hour |
+
 
 ### Agenda 2027
 
 #### Tuesday, Jan 12, 2027
 
 - **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 1 hour
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Time (CET) | 17:00 |
+| Duration | 1 hour |
+
 - Topic: [URNs based on KERI – Carly Huitema](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-2027)
 
 #### Tuesday, Jan 26, 2027
 
 - **KERI Foundation Setup & Conferences Internal Meeting** (`setup`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Time (CET) | 17:00 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, Jan 26, 2027
 
 - **Internal management meeting** (`management`)
-- Time: 9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CET – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9:30 AM |
+| Eastern Time | 11:30 AM |
+| Central European Time (CET) | 17:30 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, Feb 9, 2027
 
 - **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 1 hour
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Time (CET) | 17:00 |
+| Duration | 1 hour |
+
 - Topic: [KERISuite Knowledge Base – Mark Scott](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Feb-9-2027)
 
 #### Tuesday, Feb 23, 2027
 
 - **KERI Foundation Setup & Conferences Internal Meeting** (`setup`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Time (CET) | 17:00 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, Feb 23, 2027
 
 - **Internal management meeting** (`management`)
-- Time: 9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CET – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9:30 AM |
+| Eastern Time | 11:30 AM |
+| Central European Time (CET) | 17:30 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, Mar 9, 2027
 
 - **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CET – 1 hour
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Time (CET) | 17:00 |
+| Duration | 1 hour |
+
 - Topic: [TBD](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-March-9-2027)
 
 #### Tuesday, Mar 23, 2027
 
 - **KERI Foundation Setup & Conferences Internal Meeting** (`setup`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 16 hrs CET – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Time (CET) | 16:00 |
+| Duration | 30 minutes |
+
 - Notes: Beware: Summertime in the US, not yet in Europe
 
 #### Tuesday, Mar 23, 2027
 
 - **Internal management meeting** (`management`)
-- Time: 9:30 AM Mountain Time, 11:30 AM Eastern Time, 16:30 hrs CET – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9:30 AM |
+| Eastern Time | 11:30 AM |
+| Central European Time (CET) | 16:30 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, Apr 6, 2027
 
 - **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 1 hour
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Summer Time (CEST) | 17:00 |
+| Duration | 1 hour |
+
 - Topic: TBD
 - Notes: Back to normal, European continent now also in Summertime
 
 #### Tuesday, Apr 20, 2027
 
 - **KERI Foundation Setup & Conferences Internal Meeting** (`setup`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Summer Time (CEST) | 17:00 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, Apr 20, 2027
 
 - **Internal management meeting** (`management`)
-- Time: 9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CEST – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9:30 AM |
+| Eastern Time | 11:30 AM |
+| Central European Summer Time (CEST) | 17:30 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, May 4, 2027
 
 - **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 1 hour
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Summer Time (CEST) | 17:00 |
+| Duration | 1 hour |
+
 - Topic: TBD
 
 #### Tuesday, May 18, 2027
 
 - **KERI Foundation Setup & Conferences Internal Meeting** (`setup`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Summer Time (CEST) | 17:00 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, May 18, 2027
 
 - **Internal management meeting** (`management`)
-- Time: 9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CEST – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9:30 AM |
+| Eastern Time | 11:30 AM |
+| Central European Summer Time (CEST) | 17:30 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, Jun 1, 2027
 
 - **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 1 hour
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Summer Time (CEST) | 17:00 |
+| Duration | 1 hour |
+
 - Topic: TBD
 
 #### Tuesday, Jun 15, 2027
 
 - **KERI Foundation Setup & Conferences Internal Meeting** (`setup`)
-- Time: 9 AM Mountain Time, 11 AM Eastern Time, 17 hrs CEST – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central European Summer Time (CEST) | 17:00 |
+| Duration | 30 minutes |
+
 
 #### Tuesday, Jun 15, 2027
 
 - **Internal management meeting** (`management`)
-- Time: 9:30 AM Mountain Time, 11:30 AM Eastern Time, 17:30 hrs CEST – 30 minutes
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9:30 AM |
+| Eastern Time | 11:30 AM |
+| Central European Summer Time (CEST) | 17:30 |
+| Duration | 30 minutes |
+
 
 ## Previous meetings
 
