@@ -39,10 +39,13 @@ See [`meetings/TEMPLATE.md`](meetings/TEMPLATE.md). Required:
 | `series` | `kfmca`, `setup`, `management`, `kswg`, `implementers`, `didwebs`, `other` |
 | `title` | Display title |
 | `date` | `"YYYY-MM-DD"` (always double-quoted) |
-| `start` / `end` | `"HH:MM"` (always double-quoted; Mountain Time by default) |
+| `start` / `end` | `"HH:MM"` wall clock in `timezone` (always double-quoted) |
+| `timezone` | IANA name, e.g. `"America/Denver"` or `"America/New_York"` (required) |
 | `status` | `upcoming`, `past`, `cancelled`, `note` |
 
-Optional: `slug`, `timezone`, `topic`, `topic_url`, `speakers`, `organisation`, `recording_url`, `image`, `notes`, `join_url`, `meeting_id`.
+`start`/`end` are local to `timezone`. The build converts them to Mountain, Eastern, and Europe/Amsterdam for display. KFMCA and setup meetings usually use `"America/Denver"` because that is how the foundation publishes the public schedule; other series (e.g. KSWG) set their own zone explicitly.
+
+Optional: `slug`, `topic`, `topic_url`, `speakers`, `organisation`, `recording_url`, `image`, `notes`, `join_url`, `meeting_id`.
 
 Past KFMCA cards use `speakers`, `organisation`, `topic`, `recording_url`, and `image`.
 

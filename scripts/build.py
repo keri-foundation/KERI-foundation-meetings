@@ -44,7 +44,7 @@ SERIES_CLASS = {
     "management": "kfmca-card--setup",
 }
 
-REQUIRED_FIELDS = ("series", "title", "date", "start", "end", "status")
+REQUIRED_FIELDS = ("series", "title", "date", "start", "end", "timezone", "status")
 VALID_STATUS = {"upcoming", "past", "cancelled", "note"}
 
 
@@ -139,7 +139,7 @@ def resolve_slug(path: Path, data: dict, series: str) -> str:
     return slug
 
 
-def load_meeting(path: Path, default_tz: str) -> Meeting:
+def load_meeting(path: Path) -> Meeting:
     text = path.read_text(encoding="utf-8")
     fm = FRONT_MATTER_RE.match(text)
     if not fm:
@@ -173,7 +173,7 @@ def load_meeting(path: Path, default_tz: str) -> Meeting:
         date=meeting_date,
         start=start,
         end=end,
-        timezone=str(data.get("timezone") or default_tz).strip(),
+        timezone=str(data["timezone"]).strip(),
         status=status,
         topic=str(data.get("topic") or "").strip(),
         topic_url=str(data.get("topic_url") or "").strip(),
@@ -323,7 +323,7 @@ def load_all(today: date | None = None) -> tuple[dict, list[Meeting]]:
         if path.name.upper().startswith("TEMPLATE"):
             continue
         try:
-            meetings.append(load_meeting(path, default_tz))
+            meetings.append(load_meeting(path))
         except Exception as exc:  # noqa: BLE001 - collect all file errors
             errors.append(str(exc))
     if errors:

@@ -3,13 +3,13 @@
 series: kfmca          # kfmca | setup | management | kswg | implementers | didwebs | other
 title: KERI Foundation Market & Community Advisory Zoom Meeting
 date: "2027-01-12"
-start: "09:00"
+start: "09:00"         # local wall time in `timezone` below
 end: "10:00"
+timezone: "America/Denver"   # IANA tz; required (KFMCA/setup usually Denver; KSWG often New_York)
 status: upcoming       # upcoming | past | cancelled | note
 slug: kfmca            # optional; defaults to series (or current filename slug)
 
 # Optional
-timezone: America/Denver
 topic: Example topic
 topic_url: https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-2027
 speakers:
