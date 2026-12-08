@@ -7,12 +7,14 @@ Source of truth for KERI Foundation meeting schedules. Each meeting is one Markd
 ```
 meetings/                 # one file per meeting (strict format)
 page.yaml                 # page intro, calendar/zoom links
-scripts/build.py          # generates SCHEDULE.md + schedule.html
+scripts/build.py          # syncs filenames + generates SCHEDULE.md / schedule.html
 SCHEDULE.md               # generated aggregate (do not edit by hand)
 schedule.html             # generated HTML fragment for the website
 ```
 
-## Meeting filenames
+## Front matter is the source of truth
+
+Edit `date`, `start`, `end`, and optional `slug` in the YAML front matter only. Filenames are derived:
 
 ```
 YYYY-MM-DD-HHMM-HHMM-slug.md
@@ -20,21 +22,27 @@ YYYY-MM-DD-HHMM-HHMM-slug.md
 
 Example: `2027-01-12-0900-1000-kfmca.md`
 
-Files sort chronologically by name. The date and start/end times in the filename must match the YAML front matter.
+After changing those fields, sync the filename:
 
-## Front matter
+```bash
+python scripts/build.py --fix-names
+```
 
-See [`meetings/TEMPLATE.md`](meetings/TEMPLATE.md). Required fields:
+Without `--fix-names`, the build fails if a filename is out of sync and prints the expected rename.
+
+## Front matter fields
+
+See [`meetings/TEMPLATE.md`](meetings/TEMPLATE.md). Required:
 
 | Field | Values |
 | --- | --- |
 | `series` | `kfmca`, `setup`, `management`, `kswg`, `implementers`, `didwebs`, `other` |
 | `title` | Display title |
 | `date` | `YYYY-MM-DD` |
-| `start` / `end` | `HH:MM` (Mountain Time by default) |
+| `start` / `end` | `"HH:MM"` (Mountain Time by default; quote them) |
 | `status` | `upcoming`, `past`, `cancelled`, `note` |
 
-Optional: `timezone`, `topic`, `topic_url`, `speakers`, `organisation`, `recording_url`, `image`, `notes`, `join_url`, `meeting_id`.
+Optional: `slug`, `timezone`, `topic`, `topic_url`, `speakers`, `organisation`, `recording_url`, `image`, `notes`, `join_url`, `meeting_id`.
 
 Past KFMCA cards use `speakers`, `organisation`, `topic`, `recording_url`, and `image`.
 
@@ -42,12 +50,16 @@ Past KFMCA cards use `speakers`, `organisation`, `topic`, `recording_url`, and `
 
 ```bash
 pip install -r requirements.txt
-python scripts/build.py
+python scripts/build.py --fix-names   # rename if needed, then build
+python scripts/build.py                 # check names + build
+python scripts/build.py --check-names --skip-build
 ```
 
 ## GitHub Action
 
-On every push to `main`/`master`, `.github/workflows/build-schedule.yml` rebuilds `SCHEDULE.md` and `schedule.html` and commits them if they changed.
+On push to `main`/`master`, the workflow runs `--fix-names`, rebuilds the schedule, and commits renamed meeting files plus `SCHEDULE.md` / `schedule.html` when needed.
+
+Pull requests only `--check-names` (no auto-rename commit).
 
 ## Consuming from keri.foundation
 

@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Build SCHEDULE.md and schedule.html from meetings/*.md + page.yaml."""
+"""Build SCHEDULE.md and schedule.html from meetings/*.md + page.yaml.
+
+Front matter is the source of truth for date/start/end. Filenames are derived:
+
+    YYYY-MM-DD-HHMM-HHMM-slug.md
+
+Use --fix-names to rename files to match front matter, or --check-names to
+fail if any filename is out of sync.
+"""
 
 from __future__ import annotations
 
@@ -8,7 +16,7 @@ import html
 import re
 import sys
 from dataclasses import dataclass, field
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -27,6 +35,7 @@ OUT_HTML = ROOT / "schedule.html"
 FILENAME_RE = re.compile(
     r"^(?P<date>\d{4}-\d{2}-\d{2})-(?P<start>\d{4})-(?P<end>\d{4})-(?P<slug>[a-z0-9-]+)\.md$"
 )
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONT_MATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*(?:\n(.*))?$", re.S)
 
 SERIES_CLASS = {
@@ -69,8 +78,26 @@ class Meeting:
     def sort_key(self) -> tuple:
         return (self.date.isoformat(), self.start.isoformat(), self.slug)
 
+    @property
+    def expected_filename(self) -> str:
+        return (
+            f"{self.date.isoformat()}-"
+            f"{self.start.strftime('%H%M')}-"
+            f"{self.end.strftime('%H%M')}-"
+            f"{self.slug}.md"
+        )
 
-def parse_hhmm(value: str, label: str) -> time:
+
+def parse_hhmm(value, label: str) -> time:
+    if isinstance(value, time):
+        return value.replace(second=0, microsecond=0)
+    if isinstance(value, datetime):
+        return value.time().replace(second=0, microsecond=0)
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        # YAML 1.1 may parse HH:MM as sexagesimal minutes
+        total = int(value)
+        if 0 <= total < 24 * 60:
+            return time(total // 60, total % 60)
     raw = str(value).strip()
     if re.fullmatch(r"\d{4}", raw):
         return time(int(raw[:2]), int(raw[2:]))
@@ -78,6 +105,14 @@ def parse_hhmm(value: str, label: str) -> time:
         h, m = raw.split(":")
         return time(int(h), int(m))
     raise ValueError(f"Invalid {label}: {value!r} (use HH:MM or HHMM)")
+
+
+def parse_date(value, label: str = "date") -> date:
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    return date.fromisoformat(str(value).strip())
 
 
 def parse_speakers(value) -> list[str]:
@@ -88,13 +123,23 @@ def parse_speakers(value) -> list[str]:
     return [s.strip() for s in re.split(r"\s*(?:,| and )\s*", str(value)) if s.strip()]
 
 
-def load_meeting(path: Path, default_tz: str) -> Meeting:
-    match = FILENAME_RE.match(path.name)
-    if not match:
+def resolve_slug(path: Path, data: dict, series: str) -> str:
+    if data.get("slug"):
+        slug = str(data["slug"]).strip().lower()
+    else:
+        match = FILENAME_RE.match(path.name)
+        if match:
+            slug = match.group("slug")
+        else:
+            slug = series
+    if not SLUG_RE.match(slug):
         raise ValueError(
-            f"{path.name}: filename must be YYYY-MM-DD-HHMM-HHMM-slug.md"
+            f"{path.name}: slug {slug!r} must be lowercase alphanumeric with hyphens"
         )
+    return slug
 
+
+def load_meeting(path: Path, default_tz: str) -> Meeting:
     text = path.read_text(encoding="utf-8")
     fm = FRONT_MATTER_RE.match(text)
     if not fm:
@@ -111,22 +156,11 @@ def load_meeting(path: Path, default_tz: str) -> Meeting:
     if status not in VALID_STATUS:
         raise ValueError(f"{path.name}: status must be one of {sorted(VALID_STATUS)}")
 
-    meeting_date = date.fromisoformat(str(data["date"]))
-    file_date = date.fromisoformat(match.group("date"))
-    if meeting_date != file_date:
-        raise ValueError(
-            f"{path.name}: front matter date {meeting_date} != filename date {file_date}"
-        )
-
+    series = str(data["series"]).strip().lower()
+    meeting_date = parse_date(data["date"])
     start = parse_hhmm(data["start"], "start")
     end = parse_hhmm(data["end"], "end")
-    file_start = parse_hhmm(match.group("start"), "filename start")
-    file_end = parse_hhmm(match.group("end"), "filename end")
-    if start != file_start or end != file_end:
-        raise ValueError(
-            f"{path.name}: start/end must match filename times "
-            f"({match.group('start')}-{match.group('end')})"
-        )
+    slug = resolve_slug(path, data, series)
 
     image = data.get("image") or {}
     if image and not isinstance(image, dict):
@@ -134,7 +168,7 @@ def load_meeting(path: Path, default_tz: str) -> Meeting:
 
     return Meeting(
         path=path,
-        series=str(data["series"]).strip().lower(),
+        series=series,
         title=str(data["title"]).strip(),
         date=meeting_date,
         start=start,
@@ -151,8 +185,53 @@ def load_meeting(path: Path, default_tz: str) -> Meeting:
         join_url=str(data.get("join_url") or "").strip(),
         meeting_id=str(data.get("meeting_id") or "").strip(),
         body=body,
-        slug=match.group("slug"),
+        slug=slug,
     )
+
+
+def filename_mismatches(meetings: list[Meeting]) -> list[tuple[Meeting, str]]:
+    return [(m, m.expected_filename) for m in meetings if m.path.name != m.expected_filename]
+
+
+def sync_filenames(meetings: list[Meeting], *, fix: bool) -> list[str]:
+    """Rename meeting files to match front matter, or report mismatches."""
+    mismatches = filename_mismatches(meetings)
+    if not mismatches:
+        return []
+
+    messages: list[str] = []
+    if not fix:
+        for meeting, expected in mismatches:
+            messages.append(f"{meeting.path.name} → rename to {expected}")
+        raise SystemExit(
+            "Meeting filenames out of sync with front matter:\n- "
+            + "\n- ".join(messages)
+            + "\n\nRun: python scripts/build.py --fix-names"
+        )
+
+    # Two-phase rename avoids clobbering when swapping names
+    temps: list[tuple[Path, Path, Path]] = []
+    for meeting, expected in mismatches:
+        dest = meeting.path.with_name(expected)
+        if dest.exists() and dest.resolve() != meeting.path.resolve():
+            raise SystemExit(
+                f"Cannot rename {meeting.path.name} → {expected}: target already exists"
+            )
+        temp = meeting.path.with_name(f".{meeting.path.name}.renaming")
+        meeting.path.rename(temp)
+        temps.append((temp, dest, meeting.path))
+
+    for temp, dest, _old in temps:
+        temp.rename(dest)
+        messages.append(f"renamed {_old.name} → {dest.name}")
+
+    # Refresh paths on meeting objects
+    by_expected = {m.expected_filename: m for m, _ in mismatches}
+    for meeting in meetings:
+        if meeting.expected_filename in by_expected:
+            meeting.path = MEETINGS_DIR / meeting.expected_filename
+
+    return messages
 
 
 def duration_label(start: time, end: time) -> str:
@@ -558,12 +637,44 @@ def main() -> None:
         "--today",
         help="Override 'today' as YYYY-MM-DD (for deterministic builds/tests)",
     )
+    names = parser.add_mutually_exclusive_group()
+    names.add_argument(
+        "--fix-names",
+        action="store_true",
+        help="Rename meeting files so they match front-matter date/start/end/slug",
+    )
+    names.add_argument(
+        "--check-names",
+        action="store_true",
+        help="Fail if any meeting filename does not match front matter (default)",
+    )
+    parser.add_argument(
+        "--skip-build",
+        action="store_true",
+        help="Only sync/check filenames; do not write SCHEDULE.md / schedule.html",
+    )
     args = parser.parse_args()
     today = date.fromisoformat(args.today) if args.today else None
     page, meetings = load_all(today=today)
+
+    # Default behavior is check-names (fail with rename hints)
+    renames = sync_filenames(meetings, fix=args.fix_names)
+    for line in renames:
+        print(line)
+
+    if args.skip_build:
+        return
+
+    # Reload after renames so paths and sorting stay consistent
+    if renames:
+        page, meetings = load_all(today=today)
+
     OUT_MD.write_text(build_schedule_md(page, meetings), encoding="utf-8")
     OUT_HTML.write_text(build_schedule_html(page, meetings), encoding="utf-8")
-    print(f"Wrote {OUT_MD.relative_to(ROOT)} and {OUT_HTML.relative_to(ROOT)} ({len(meetings)} meetings)")
+    print(
+        f"Wrote {OUT_MD.relative_to(ROOT)} and {OUT_HTML.relative_to(ROOT)} "
+        f"({len(meetings)} meetings)"
+    )
 
 
 if __name__ == "__main__":

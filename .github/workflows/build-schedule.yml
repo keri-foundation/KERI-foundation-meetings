@@ -24,15 +24,20 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Build SCHEDULE.md and schedule.html
-        run: python scripts/build.py
+      - name: Check meeting filenames (PRs)
+        if: github.event_name == 'pull_request'
+        run: python scripts/build.py --check-names
 
-      - name: Commit generated schedule (main/master only)
+      - name: Fix names and build schedule
+        if: github.event_name != 'pull_request'
+        run: python scripts/build.py --fix-names
+
+      - name: Commit generated schedule and renames (main/master only)
         if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add SCHEDULE.md schedule.html
+          git add meetings SCHEDULE.md schedule.html
           if git diff --staged --quiet; then
             echo "No schedule changes"
             exit 0
