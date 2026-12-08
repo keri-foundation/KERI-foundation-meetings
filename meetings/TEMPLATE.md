@@ -2,8 +2,8 @@
 # Required — date/start/end here are the source of truth; the filename is derived
 series: kfmca          # kfmca | setup | management | kswg | implementers | didwebs | other
 title: KERI Foundation Market & Community Advisory Zoom Meeting
-date: 2027-01-12
-start: "09:00"         # prefer quoted HH:MM
+date: "2027-01-12"
+start: "09:00"
 end: "10:00"
 status: upcoming       # upcoming | past | cancelled | note
 slug: kfmca            # optional; defaults to series (or current filename slug)

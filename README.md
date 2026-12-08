@@ -38,8 +38,8 @@ See [`meetings/TEMPLATE.md`](meetings/TEMPLATE.md). Required:
 | --- | --- |
 | `series` | `kfmca`, `setup`, `management`, `kswg`, `implementers`, `didwebs`, `other` |
 | `title` | Display title |
-| `date` | `YYYY-MM-DD` |
-| `start` / `end` | `"HH:MM"` (Mountain Time by default; quote them) |
+| `date` | `"YYYY-MM-DD"` (always double-quoted) |
+| `start` / `end` | `"HH:MM"` (always double-quoted; Mountain Time by default) |
 | `status` | `upcoming`, `past`, `cancelled`, `note` |
 
 Optional: `slug`, `timezone`, `topic`, `topic_url`, `speakers`, `organisation`, `recording_url`, `image`, `notes`, `join_url`, `meeting_id`.
