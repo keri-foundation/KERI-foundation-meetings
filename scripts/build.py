@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build SCHEDULE.md and schedule.html from meetings/*.md + page.yaml.
+"""Build SCHEDULE.md and schedule.html from meetings/**/*.md + page.yaml.
 
 Front matter is the source of truth for date/start/end. Filenames are derived:
 
@@ -227,10 +227,8 @@ def sync_filenames(meetings: list[Meeting], *, fix: bool) -> list[str]:
         messages.append(f"renamed {_old.name} → {dest.name}")
 
     # Refresh paths on meeting objects
-    by_expected = {m.expected_filename: m for m, _ in mismatches}
-    for meeting in meetings:
-        if meeting.expected_filename in by_expected:
-            meeting.path = MEETINGS_DIR / meeting.expected_filename
+    for meeting, expected in mismatches:
+        meeting.path = meeting.path.with_name(expected)
 
     return messages
 
@@ -343,7 +341,7 @@ def load_all(today: date | None = None) -> tuple[dict, list[Meeting]]:
 
     meetings: list[Meeting] = []
     errors: list[str] = []
-    for path in sorted(MEETINGS_DIR.glob("*.md")):
+    for path in sorted(MEETINGS_DIR.rglob("*.md")):
         if path.name.upper().startswith("TEMPLATE"):
             continue
         try:

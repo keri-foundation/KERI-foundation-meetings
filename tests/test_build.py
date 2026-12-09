@@ -67,5 +67,39 @@ topic_url: https://example.com/{name}
                 self.assertIn("https://example.com/past", previous)
 
 
+class MeetingDirectoryTests(unittest.TestCase):
+    def test_nested_meetings_are_loaded_and_renamed_in_place(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            meetings_dir = root / "meetings"
+            year_dir = meetings_dir / "2027"
+            year_dir.mkdir(parents=True)
+            page_yaml = root / "page.yaml"
+            page_yaml.write_text("default_timezone: America/Denver\n", encoding="utf-8")
+            (year_dir / "draft.md").write_text(
+                """---
+series: other
+title: Nested meeting
+date: "2027-01-12"
+start: "09:00"
+end: "10:00"
+timezone: America/Denver
+status: upcoming
+slug: nested
+---
+""",
+                encoding="utf-8",
+            )
+            with patch.object(build, "MEETINGS_DIR", meetings_dir), patch.object(
+                build, "PAGE_YAML", page_yaml
+            ):
+                _, meetings = build.load_all(today=date(2026, 12, 8))
+                build.sync_filenames(meetings, fix=True)
+
+            expected_path = year_dir / "2027-01-12-0900-1000-nested.md"
+            self.assertTrue(expected_path.is_file())
+            self.assertEqual(meetings[0].path, expected_path)
+
+
 if __name__ == "__main__":
     unittest.main()

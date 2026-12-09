@@ -5,7 +5,8 @@ Source of truth for KERI Foundation meeting schedules. Each meeting is one Markd
 ## Layout
 
 ```
-meetings/                 # one file per meeting (strict format)
+meetings/YYYY/            # meeting files grouped by year (strict format)
+meetings/TEMPLATE.md      # template for new meetings
 page.yaml                 # page intro, calendar/zoom links
 scripts/build.py          # syncs filenames + generates SCHEDULE.md / schedule.html
 SCHEDULE.md               # generated aggregate (do not edit by hand)
@@ -29,6 +30,7 @@ python scripts/build.py --fix-names
 ```
 
 Without `--fix-names`, the build fails if a filename is out of sync and prints the expected rename.
+Keep each meeting in the subdirectory matching its `date` year; filename fixes preserve that directory.
 
 ## Front matter fields
 
