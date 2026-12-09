@@ -8,45 +8,6 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### Agenda 2026
 
-#### Tuesday, Dec 8, 2026
-
-- **KERI Foundation Setup & Conferences Internal Meeting** (`setup`)
-
-| Time zone | Time |
-| --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CET) | 17:00 |
-| Duration | 30 minutes |
-
-
-#### Tuesday, Dec 8, 2026
-
-- **Internal management meeting** (`management`)
-
-| Time zone | Time |
-| --- | --- |
-| Mountain Time | 9:30 AM |
-| Eastern Time | 11:30 AM |
-| Central Europe (CET) | 17:30 |
-| Duration | 30 minutes |
-
-
-#### Tuesday, Dec 8, 2026
-
-- **KERI Suite (KSWG) Monthly NAEU** (`kswg`)
-
-| Time zone | Time |
-| --- | --- |
-| Mountain Time | 1 PM |
-| Eastern Time | 3 PM |
-| Central Europe (CET) | 21:00 |
-| Duration | 1 hour |
-
-- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
-- Meeting ID: 99405083548
-- Notes: Monthly meeting on second Tuesday every 1 month(s)
-
 #### Tuesday, Dec 15, 2026
 
 - **Implementers call** (`implementers`)
@@ -315,9 +276,56 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ## Previous meetings
 
+### December 8th, 2026
+
+- **Meeting:** KERI Suite (KSWG) Monthly NAEU
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 1 PM |
+| Eastern Time | 3 PM |
+| Central Europe (CET) | 21:00 |
+| Duration | 1 hour |
+
+- **Join:** https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+- **Meeting ID:** 99405083548
+- **Notes:** Monthly meeting on second Tuesday every 1 month(s)
+
+### December 8th, 2026
+
+- **Meeting:** Internal management meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9:30 AM |
+| Eastern Time | 11:30 AM |
+| Central Europe (CET) | 17:30 |
+| Duration | 30 minutes |
+
+
+### December 8th, 2026
+
+- **Meeting:** KERI Foundation Setup & Conferences Internal Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 30 minutes |
+
+
 ### November 24th, 2026
 
 - **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
 - **Topic:** OpenIDConnect and remove seed phrases
 - **Speakers:** Jaime Caso and Roberto Morano
 - **Organisation:** Veridian
@@ -326,6 +334,14 @@ In this one-hour meeting, we will discuss various business verticals and applica
 ### July 7th, 2026
 
 - **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
+| Duration | 1 hour |
+
 - **Topic:** DID done right: did:webs
 - **Speakers:** Kent Bull
 - **Organisation:** GLEIF
@@ -334,6 +350,14 @@ In this one-hour meeting, we will discuss various business verticals and applica
 ### June 9th, 2026
 
 - **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
+| Duration | 1 hour |
+
 - **Topic:** Proper application of verifiable credentials.
 - **Speakers:** Sam Smith
 - **Image:** https://keri.foundation/wp-content/uploads/2026/08/image-1024x576.png
@@ -341,6 +365,14 @@ In this one-hour meeting, we will discuss various business verticals and applica
 ### May 12th, 2026
 
 - **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
+| Duration | 1 hour |
+
 - **Topic:** From Protocol to Practice, leveraging vLEI
 - **Speakers:** Esteban Garcia
 - **Organisation:** GLEIF
@@ -349,6 +381,14 @@ In this one-hour meeting, we will discuss various business verticals and applica
 ### March 17th, 2026
 
 - **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 16:00 |
+| Duration | 1 hour |
+
 - **Topic:** KERI Auth browser identity wallet
 - **Speakers:** Ed Eykholt
 - **Organisation:** KERI Auth
@@ -358,6 +398,14 @@ In this one-hour meeting, we will discuss various business verticals and applica
 ### February 17th, 2026
 
 - **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
 - **Topic:** Building KERI services with Claude code and AWS
 - **Speakers:** Joseph Hunsaker
 - **Organisation:** Anthropic / Claude Code
@@ -367,6 +415,14 @@ In this one-hour meeting, we will discuss various business verticals and applica
 ### January 20th, 2026
 
 - **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
 - **Topic:** Digital Signatures in XBRL Reports
 - **Speakers:** Paul Warren
 - **Organisation:** XBRL International
@@ -376,6 +432,14 @@ In this one-hour meeting, we will discuss various business verticals and applica
 ### November 25th, 2025
 
 - **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
 - **Topic:** Veridian’s SEDI Reference Implementation
 - **Speakers:** Thomas Mayfield and Fergal O’Connor
 - **Organisation:** Cardano Foundation
@@ -385,6 +449,14 @@ In this one-hour meeting, we will discuss various business verticals and applica
 ### October 28th, 2025
 
 - **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 16:00 |
+| Duration | 1 hour |
+
 - **Topic:** How to bridge worlds?
 - **Speakers:** Robert Mitwicki and Georg Greve
 - **Organisation:** DKMS Alliance

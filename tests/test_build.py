@@ -8,6 +8,52 @@ from scripts import build
 
 
 class ScheduleArchiveTests(unittest.TestCase):
+    def test_archiving_preserves_meeting_details(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            meetings_dir = root / "meetings"
+            meetings_dir.mkdir()
+            page_yaml = root / "page.yaml"
+            page_yaml.write_text("default_timezone: America/Denver\n", encoding="utf-8")
+            (meetings_dir / "meeting.md").write_text(
+                """---
+series: kswg
+title: Working group
+date: "2026-12-08"
+start: "15:00"
+end: "16:00"
+timezone: America/New_York
+status: upcoming
+topic: A topic
+topic_url: https://example.com/topic
+notes: Meeting notes
+join_url: https://example.com/join?a=1&b=2
+meeting_id: "12345"
+---
+""",
+                encoding="utf-8",
+            )
+            with patch.object(build, "MEETINGS_DIR", meetings_dir), patch.object(
+                build, "PAGE_YAML", page_yaml
+            ):
+                page, upcoming = build.load_all(today=date(2026, 12, 8))
+                _, past = build.load_all(today=date(2026, 12, 9))
+
+            for renderer in (build.build_schedule_md, build.build_schedule_html):
+                before = renderer(page, upcoming)
+                after = renderer(page, past)
+                for detail in (
+                    "Working group", "Mountain Time", "1 PM", "Eastern Time",
+                    "3 PM", "Central Europe (CET)", "21:00", "1 hour",
+                    "A topic", "https://example.com/topic", "Meeting notes",
+                    "https://example.com/join?a=1", "12345",
+                ):
+                    with self.subTest(renderer=renderer.__name__, detail=detail):
+                        self.assertIn(detail, before)
+                        self.assertIn(detail, after)
+            self.assertIn("https://example.com/join?a=1&amp;b=2", build.build_schedule_html(page, past))
+            self.assertIn("kfmca-card--no-image", build.build_schedule_html(page, past))
+
     def test_past_dates_are_archived_without_losing_cancelled_status(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

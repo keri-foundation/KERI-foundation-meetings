@@ -413,9 +413,16 @@ def build_schedule_md(page: dict, meetings: list[Meeting]) -> str:
         lines.append("")
         label = "Cancelled" if m.status == "cancelled" else "Meeting"
         lines.append(f"- **{label}:** {m.title}")
+        lines.append("")
+        lines.extend(render_time_table_md(m))
+        lines.append("")
         if m.topic:
             topic = f"[{m.topic}]({m.topic_url})" if m.topic_url else m.topic
             lines.append(f"- **Topic:** {topic}")
+        if m.join_url:
+            lines.append(f"- **Join:** {m.join_url}")
+        if m.meeting_id:
+            lines.append(f"- **Meeting ID:** {m.meeting_id}")
         if m.speakers:
             lines.append(f"- **Speakers:** {speakers_text(m)}")
         if m.organisation:
@@ -476,6 +483,8 @@ def render_past_card(m: Meeting) -> str:
     classes = ["kfmca-card", "kfmca-card--past"]
     if m.series_class:
         classes.append(m.series_class)
+    if not m.image.get("src"):
+        classes.append("kfmca-card--no-image")
     label = past_date_label(m.date)
     if m.recording_url:
         heading = (
@@ -506,6 +515,7 @@ def render_past_card(m: Meeting) -> str:
     lines.append('        <div class="kfmca-card-body">')
     title = f"Cancelled: {m.title}" if m.status == "cancelled" else m.title
     lines.append(f"          <p><strong>{esc(title)}</strong></p>")
+    lines.append(render_time_table_html(m))
     lines.append("          <dl>")
     if m.speakers:
         lines.append("            <dt>Speakers</dt>")
@@ -521,6 +531,12 @@ def render_past_card(m: Meeting) -> str:
             else esc(m.topic)
         )
         lines.append(f"            <dd>{topic}</dd>")
+    if m.join_url:
+        lines.append("            <dt>Join</dt>")
+        lines.append(f'            <dd><a href="{esc(m.join_url)}">Join meeting</a></dd>')
+    if m.meeting_id:
+        lines.append("            <dt>Meeting ID</dt>")
+        lines.append(f"            <dd>{esc(m.meeting_id)}</dd>")
     if m.recording_url:
         lines.append("            <dt>Recording</dt>")
         lines.append(
@@ -640,6 +656,7 @@ STYLE = """<style>
     .kfmca .kfmca-card--past h3 { grid-column: 1 / -1; padding: 0.7rem 0.85rem 0.15rem; }
     .kfmca .kfmca-card--past figure { padding: 0 0 0.75rem 0.85rem; }
     .kfmca .kfmca-card--past .kfmca-card-body { padding-top: 0; }
+    .kfmca .kfmca-card--no-image .kfmca-card-body { grid-column: 1 / -1; }
   }
 </style>
 """

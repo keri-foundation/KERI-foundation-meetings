@@ -64,7 +64,7 @@ python scripts/build.py --check-names --skip-build
 
 On push to `main`/`master`, manual dispatch on the default branch, and nightly at 08:00 UTC, the workflow runs `--fix-names`, rebuilds the schedule, and commits renamed meeting files plus `SCHEDULE.md` / `schedule.html` when needed.
 
-The build moves meetings dated before today to Previous meetings, including cancelled meetings and notes. "Today" uses `default_timezone` from `page.yaml` (currently America/Denver); a meeting remains upcoming throughout its calendar date. Meeting source files are not changed when they move.
+The build moves meetings dated before today to Previous meetings, including cancelled meetings and notes. "Today" uses `default_timezone` from `page.yaml` (currently America/Denver); a meeting remains upcoming throughout its calendar date. Meeting source files are not changed when they move. Archived entries retain their displayed times, topic, notes, join link, and meeting ID, alongside any recording and speaker details.
 
 Pull requests only `--check-names` (no auto-rename commit).
 
