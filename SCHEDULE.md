@@ -8,45 +8,6 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### Agenda 2026
 
-#### Tuesday, Dec 8, 2026
-
-- **KERI Foundation Setup & Conferences Internal Meeting** (`setup`)
-
-| Time zone | Time |
-| --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CET) | 17:00 |
-| Duration | 30 minutes |
-
-
-#### Tuesday, Dec 8, 2026
-
-- **Internal management meeting** (`management`)
-
-| Time zone | Time |
-| --- | --- |
-| Mountain Time | 9:30 AM |
-| Eastern Time | 11:30 AM |
-| Central Europe (CET) | 17:30 |
-| Duration | 30 minutes |
-
-
-#### Tuesday, Dec 8, 2026
-
-- **KERI Suite (KSWG) Monthly NAEU** (`kswg`)
-
-| Time zone | Time |
-| --- | --- |
-| Mountain Time | 1 PM |
-| Eastern Time | 3 PM |
-| Central Europe (CET) | 21:00 |
-| Duration | 1 hour |
-
-- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
-- Meeting ID: 99405083548
-- Notes: Monthly meeting on second Tuesday every 1 month(s)
-
 #### Tuesday, Dec 15, 2026
 
 - **Implementers call** (`implementers`)
@@ -314,6 +275,19 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 
 ## Previous meetings
+
+### December 8th, 2026
+
+- **Meeting:** KERI Suite (KSWG) Monthly NAEU
+- **Notes:** Monthly meeting on second Tuesday every 1 month(s)
+
+### December 8th, 2026
+
+- **Meeting:** Internal management meeting
+
+### December 8th, 2026
+
+- **Meeting:** KERI Foundation Setup & Conferences Internal Meeting
 
 ### November 24th, 2026
 
