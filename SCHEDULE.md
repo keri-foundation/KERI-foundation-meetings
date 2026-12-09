@@ -345,7 +345,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 - **Topic:** DID done right: did:webs
 - **Speakers:** Kent Bull
 - **Organisation:** GLEIF
-- **Image:** https://keri.foundation/wp-content/uploads/2026/08/Screenshot-2026-08-29-at-17.05.00-1024x576.png
+- **Image:** https://keri.foundation/wp-content/uploads/2026/08/Screenshot-2026-08-29-at-17.09.45-1024x580.png
 
 ### June 9th, 2026
 
@@ -376,7 +376,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 - **Topic:** From Protocol to Practice, leveraging vLEI
 - **Speakers:** Esteban Garcia
 - **Organisation:** GLEIF
-- **Image:** https://keri.foundation/wp-content/uploads/2026/08/Screenshot-2026-08-29-at-17.00.00-1024x576.png
+- **Image:** https://keri.foundation/wp-content/uploads/2026/08/Screenshot-2026-08-29-at-17.00.57-1024x575.png
 
 ### March 17th, 2026
 
@@ -393,7 +393,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 - **Speakers:** Ed Eykholt
 - **Organisation:** KERI Auth
 - **Recording:** https://github.com/keri-foundation/market-community/wiki/KFC-Meeting-March-17-2026
-- **Image:** https://keri.foundation/wp-content/uploads/2026/03/Screenshot-2026-03-26-at-23.30.00-1024x576.png
+- **Image:** https://keri.foundation/wp-content/uploads/2026/03/Screenshot-2026-03-26-at-23.33.44-1024x574.png
 
 ### February 17th, 2026
 
@@ -410,7 +410,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 - **Speakers:** Joseph Hunsaker
 - **Organisation:** Anthropic / Claude Code
 - **Recording:** https://github.com/keri-foundation/market-community/wiki/KFC-Meeting-Feb-17-2026
-- **Image:** https://keri.foundation/wp-content/uploads/2026/02/Screenshot-2026-02-21-at-15.45.00-1024x576.png
+- **Image:** https://keri.foundation/wp-content/uploads/2026/02/Screenshot-2026-02-21-at-15.49.25-1024x579.png
 
 ### January 20th, 2026
 
@@ -427,7 +427,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 - **Speakers:** Paul Warren
 - **Organisation:** XBRL International
 - **Recording:** https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-20-2026
-- **Image:** https://keri.foundation/wp-content/uploads/2026/01/Screenshot-2026-01-23-at-12.55.02-1024x576.png
+- **Image:** https://keri.foundation/wp-content/uploads/2026/01/Screenshot-2026-01-23-at-12.56.12-1024x572.png
 
 ### November 25th, 2025
 

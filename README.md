@@ -50,6 +50,8 @@ See [`meetings/TEMPLATE.md`](meetings/TEMPLATE.md). Required:
 Optional: `slug`, `topic`, `topic_url`, `speakers`, `organisation`, `recording_url`, `image`, `notes`, `join_url`, `meeting_id`.
 
 Past KFMCA cards use `speakers`, `organisation`, `topic`, `recording_url`, and `image`.
+The `image` mapping uses a single `src` URL, plus `alt`, `width`, and `height`; no responsive-image metadata is needed.
+Copy the exact image URLs and dimensions from the original media; WordPress thumbnail filenames and aspect ratios vary.
 
 ## Build locally
 
