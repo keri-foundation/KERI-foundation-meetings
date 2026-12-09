@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from datetime import date
@@ -145,6 +146,47 @@ slug: nested
             expected_path = year_dir / "2027-01-12-0900-1000-nested.md"
             self.assertTrue(expected_path.is_file())
             self.assertEqual(meetings[0].path, expected_path)
+
+
+class MeetingStyleTests(unittest.TestCase):
+    def test_each_meeting_series_has_a_distinct_card_color(self):
+        series = (
+            "kfmca",
+            "setup",
+            "management",
+            "kswg",
+            "implementers",
+            "didwebs",
+            "advisory",
+        )
+        meetings = [
+            build.Meeting(
+                path=Path(f"{name}.md"),
+                series=name,
+                title=f"{name} meeting",
+                date=date(2027, 1, 1),
+                start=build.parse_hhmm("09:00", "start"),
+                end=build.parse_hhmm("10:00", "end"),
+                timezone="America/Denver",
+                status="upcoming",
+            )
+            for name in series
+        ]
+
+        output = build.build_schedule_html({}, meetings)
+        colors = []
+
+        for name in series:
+            with self.subTest(series=name):
+                self.assertIn(f'class="kfmca-card kfmca-card--{name}"', output)
+                self.assertIn(f".kfmca .kfmca-card--{name} {{", output)
+                color = re.search(
+                    rf"--kfmca-{name}-bg: (#[0-9a-f]{{6}});", output
+                )
+                self.assertIsNotNone(color)
+                colors.append(color.group(1))
+
+        self.assertEqual(len(set(colors)), len(series))
 
 
 if __name__ == "__main__":

@@ -38,7 +38,7 @@ See [`meetings/TEMPLATE.md`](meetings/TEMPLATE.md). Required:
 
 | Field | Values |
 | --- | --- |
-| `series` | `kfmca`, `setup`, `management`, `kswg`, `implementers`, `didwebs`, `other` |
+| `series` | `kfmca`, `setup`, `management`, `kswg`, `implementers`, `didwebs`, `advisory`, `other` |
 | `title` | Display title |
 | `date` | `"YYYY-MM-DD"` (always double-quoted) |
 | `start` / `end` | `"HH:MM"` wall clock in `timezone` (always double-quoted) |

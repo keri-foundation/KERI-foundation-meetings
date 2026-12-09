@@ -41,7 +41,11 @@ FRONT_MATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*(?:\n(.*))?$", re.S)
 SERIES_CLASS = {
     "kfmca": "kfmca-card--kfmca",
     "setup": "kfmca-card--setup",
-    "management": "kfmca-card--setup",
+    "management": "kfmca-card--management",
+    "kswg": "kfmca-card--kswg",
+    "implementers": "kfmca-card--implementers",
+    "didwebs": "kfmca-card--didwebs",
+    "advisory": "kfmca-card--advisory",
 }
 
 REQUIRED_FIELDS = ("series", "title", "date", "start", "end", "timezone", "status")
@@ -564,6 +568,16 @@ STYLE = """<style>
     --kfmca-kfmca-border: #c5dfd0;
     --kfmca-setup-bg: #e8f0fa;
     --kfmca-setup-border: #c5d4ea;
+    --kfmca-management-bg: #f0eafa;
+    --kfmca-management-border: #d8c8ed;
+    --kfmca-kswg-bg: #fff4df;
+    --kfmca-kswg-border: #eed9a8;
+    --kfmca-implementers-bg: #e3f3f5;
+    --kfmca-implementers-border: #b9dce1;
+    --kfmca-didwebs-bg: #fae9ef;
+    --kfmca-didwebs-border: #eac5d1;
+    --kfmca-advisory-bg: #fbeadf;
+    --kfmca-advisory-border: #edc9ad;
   }
   .kfmca > p {
     margin: 0.55rem 0;
@@ -594,6 +608,21 @@ STYLE = """<style>
   }
   .kfmca .kfmca-card--setup {
     background: var(--kfmca-setup-bg); border-color: var(--kfmca-setup-border);
+  }
+  .kfmca .kfmca-card--management {
+    background: var(--kfmca-management-bg); border-color: var(--kfmca-management-border);
+  }
+  .kfmca .kfmca-card--kswg {
+    background: var(--kfmca-kswg-bg); border-color: var(--kfmca-kswg-border);
+  }
+  .kfmca .kfmca-card--implementers {
+    background: var(--kfmca-implementers-bg); border-color: var(--kfmca-implementers-border);
+  }
+  .kfmca .kfmca-card--didwebs {
+    background: var(--kfmca-didwebs-bg); border-color: var(--kfmca-didwebs-border);
+  }
+  .kfmca .kfmca-card--advisory {
+    background: var(--kfmca-advisory-bg); border-color: var(--kfmca-advisory-border);
   }
   .kfmca .kfmca-card--past { padding: 0; overflow: hidden; }
   .kfmca .kfmca-card h3, .kfmca .kfmca-card h4 {

@@ -1,6 +1,6 @@
 ---
 # Required — date/start/end here are the source of truth; the filename is derived
-series: kfmca          # kfmca | setup | management | kswg | implementers | didwebs | other
+series: kfmca          # kfmca | setup | management | kswg | implementers | didwebs | advisory | other
 title: KERI Foundation Market & Community Advisory Zoom Meeting
 date: "2027-01-12"
 start: "09:00"         # local wall time in `timezone` below
