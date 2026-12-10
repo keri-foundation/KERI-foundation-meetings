@@ -455,20 +455,28 @@ def render_upcoming_card(m: Meeting) -> str:
         classes.append(m.series_class)
     bits = [
         f'      <article class="{" ".join(classes)}">',
-        '        <div class="kfmca-card-content">',
+        '        <div class="kfmca-card-schedule">',
         f'        <h4><time datetime="{m.date.isoformat()}">{esc(weekday_long(m.date))}</time></h4>',
     ]
     if m.status == "cancelled":
         msg = f"NO {m.title}"
         if m.notes:
             msg += f", {m.notes}"
-        bits.append(f"        <p>{esc(msg)}</p>")
+        bits.extend([
+            "        </div>",
+            '        <div class="kfmca-card-content">',
+            f'          <p class="kfmca-card-title">{esc(msg)}</p>',
+        ])
         bits.append("        </div>")
         bits.append("      </article>")
         return "\n".join(bits)
 
-    bits.append(f"        <p><strong>{esc(m.title)}</strong></p>")
     bits.append(render_time_table_html(m))
+    bits.extend([
+        "        </div>",
+        '        <div class="kfmca-card-content">',
+        f'          <p class="kfmca-card-title"><strong>{esc(m.title)}</strong></p>',
+    ])
     meta_parts: list[str] = []
     if m.topic:
         if m.topic_url:
@@ -516,9 +524,12 @@ def render_past_card(m: Meeting) -> str:
 
     lines = [
         f'      <article class="{" ".join(classes)}">',
+        '        <div class="kfmca-past-schedule">',
         "        <h3>",
         heading,
         "        </h3>",
+        render_time_table_html(m),
+        "        </div>",
     ]
     if m.image.get("src"):
         alt = m.image.get("alt") or m.topic or m.title
@@ -534,7 +545,6 @@ def render_past_card(m: Meeting) -> str:
     lines.append('        <div class="kfmca-card-body">')
     title = f"Cancelled: {m.title}" if m.status == "cancelled" else m.title
     lines.append(f"          <p><strong>{esc(title)}</strong></p>")
-    lines.append(render_time_table_html(m))
     lines.append("          <dl>")
     if m.speakers:
         lines.append("            <dt>Speakers</dt>")
@@ -596,11 +606,20 @@ STYLE = """<style>
     --kfmca-didwebs-border: #eac5d1;
     --kfmca-advisory-bg: #fbeadf;
     --kfmca-advisory-border: #edc9ad;
+    box-sizing: border-box;
+    width: min(80rem, calc(100vw - 3rem));
+    max-width: none;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
   }
   .kfmca > p {
     margin: 0.55rem 0;
     line-height: 1.45;
+    max-width: 48rem;
   }
+  .kfmca details,
+  .kfmca .kfmca-ctas { max-width: 48rem; }
   .kfmca h2 {
     margin: 1.35rem 0 0.35rem;
     line-height: 1.2;
@@ -622,12 +641,17 @@ STYLE = """<style>
     border-radius: var(--kfmca-radius); background: #fff;
   }
   .kfmca .kfmca-card--upcoming {
-    display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.75rem 1.25rem;
   }
-  .kfmca .kfmca-card-content { flex: 1 1 22rem; min-width: 0; }
+  .kfmca .kfmca-card-schedule,
+  .kfmca .kfmca-card-content { min-width: 0; }
+  .kfmca .kfmca-card-title { margin: 0; font-size: 1.05rem; line-height: 1.3; }
   .kfmca .kfmca-join {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    box-sizing: border-box; max-width: 100%; min-height: 44px; margin-left: auto;
+    box-sizing: border-box; max-width: 100%; min-height: 44px;
     padding: 0.55rem 0.85rem; border: 1px solid #71939f; border-radius: 8px;
     background: #fff; color: #144b61; font-weight: 600; line-height: 1.25;
     text-decoration: none; overflow-wrap: anywhere;
@@ -665,11 +689,12 @@ STYLE = """<style>
     margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 600;
   }
   .kfmca .kfmca-card h4 { color: var(--kfmca-muted); font-size: 0.92rem; font-weight: 600; }
-  .kfmca .kfmca-card--past h3 { padding: 0.7rem 0.85rem 0; }
   .kfmca .kfmca-card p { margin: 0.2rem 0 0; line-height: 1.35; }
   .kfmca .kfmca-card figure { margin: 0; }
   .kfmca .kfmca-card img { display: block; width: 100%; height: auto; }
-  .kfmca .kfmca-card-body { padding: 0.55rem 0.85rem 0.75rem; }
+  .kfmca .kfmca-past-schedule { min-width: 0; padding: 0.7rem 0.85rem 0; }
+  .kfmca .kfmca-past-schedule h3 { margin: 0; }
+  .kfmca .kfmca-card-body { min-width: 0; padding: 0.55rem 0.85rem 0.75rem; }
   .kfmca .kfmca-times {
     display: grid;
     gap: 0.05rem;
@@ -711,17 +736,20 @@ STYLE = """<style>
     margin: 0; padding: 0; line-height: 1.3;
   }
   .kfmca .kfmca-card dt { color: var(--kfmca-muted); font-weight: 600; }
+  @media (max-width: 800px) {
+    .kfmca .kfmca-card--upcoming { grid-template-columns: minmax(0, 1fr); }
+    .kfmca .kfmca-join { justify-self: start; }
+  }
   @media (max-width: 520px) {
     .kfmca .kfmca-time { grid-template-columns: 1fr auto; column-gap: 0.6rem; }
   }
   @media (min-width: 720px) {
     .kfmca .kfmca-card--past {
-      display: grid; grid-template-columns: minmax(200px, 34%) 1fr; align-items: start;
+      display: grid; grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr); align-items: start;
     }
-    .kfmca .kfmca-card--past h3 { grid-column: 1 / -1; padding: 0.7rem 0.85rem 0.15rem; }
-    .kfmca .kfmca-card--past figure { padding: 0 0 0.75rem 0.85rem; }
-    .kfmca .kfmca-card--past .kfmca-card-body { padding-top: 0; }
-    .kfmca .kfmca-card--no-image .kfmca-card-body { grid-column: 1 / -1; }
+    .kfmca .kfmca-past-schedule { grid-column: 1; grid-row: 1; }
+    .kfmca .kfmca-card--past figure { grid-column: 1; grid-row: 2; padding: 0 0 0.75rem 0.85rem; }
+    .kfmca .kfmca-card--past .kfmca-card-body { grid-column: 2; grid-row: 1 / span 2; padding-top: 0.7rem; }
   }
 </style>
 """

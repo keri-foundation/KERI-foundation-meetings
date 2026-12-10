@@ -192,6 +192,54 @@ class MeetingStyleTests(unittest.TestCase):
         self.assertEqual(len(set(colors)), len(series))
 
 
+class MeetingLayoutTests(unittest.TestCase):
+    def test_upcoming_date_and_times_are_grouped_before_meeting_details(self):
+        meeting = build.Meeting(
+            path=Path("meeting.md"),
+            series="other",
+            title="Working group",
+            date=date(2027, 1, 1),
+            start=build.parse_hhmm("09:00", "start"),
+            end=build.parse_hhmm("10:00", "end"),
+            timezone="America/Denver",
+            status="upcoming",
+        )
+
+        output = build.render_upcoming_card(meeting)
+        schedule = output.index('class="kfmca-card-schedule"')
+        date_label = output.index('datetime="2027-01-01"')
+        times = output.index('class="kfmca-times"')
+        details = output.index('class="kfmca-card-content"')
+        title = output.index("Working group")
+        self.assertLess(schedule, date_label)
+        self.assertLess(date_label, times)
+        self.assertLess(times, details)
+        self.assertLess(details, title)
+
+    def test_previous_date_and_times_are_grouped_before_meeting_title(self):
+        meeting = build.Meeting(
+            path=Path("meeting.md"),
+            series="other",
+            title="Working group",
+            date=date(2026, 12, 1),
+            start=build.parse_hhmm("09:00", "start"),
+            end=build.parse_hhmm("10:00", "end"),
+            timezone="America/Denver",
+            status="past",
+        )
+
+        output = build.render_past_card(meeting)
+        schedule = output.index('class="kfmca-past-schedule"')
+        date_label = output.index('datetime="2026-12-01"')
+        times = output.index('class="kfmca-times"')
+        details = output.index('class="kfmca-card-body"')
+        title = output.index("Working group")
+        self.assertLess(schedule, date_label)
+        self.assertLess(date_label, times)
+        self.assertLess(times, details)
+        self.assertLess(details, title)
+
+
 class MeetingLinkTests(unittest.TestCase):
     def test_upcoming_card_uses_generic_join_label_or_custom_label(self):
         meeting = build.Meeting(
