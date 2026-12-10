@@ -693,6 +693,19 @@ STYLE = """<style>
     margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 600;
   }
   .kfmca .kfmca-card h4 { color: var(--kfmca-muted); font-size: 0.92rem; font-weight: 600; }
+  .kfmca .kfmca-card-schedule > h4,
+  .kfmca .kfmca-past-schedule > h3 {
+    display: inline-block;
+    margin: 0 0 0.45rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.82);
+    color: #144b61;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .kfmca .kfmca-past-schedule > h3 a { color: inherit; }
   .kfmca .kfmca-card p { margin: 0.2rem 0 0; line-height: 1.35; }
   .kfmca .kfmca-card figure { margin: 0; }
   .kfmca .kfmca-card img { display: block; width: 100%; height: auto; }
