@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build SCHEDULE.md and HTML fragments from meetings/**/*.md + page.yaml.
+"""Build SCHEDULE.md, HTML fragments, and an iCalendar feed from meetings/**/*.md + page.yaml.
 
 Front matter is the source of truth for date/start/end. Filenames are derived:
 
@@ -16,8 +16,9 @@ import html
 import re
 import sys
 from dataclasses import dataclass, field
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 try:
@@ -32,6 +33,8 @@ PAGE_YAML = ROOT / "page.yaml"
 OUT_MD = ROOT / "SCHEDULE.md"
 OUT_HTML = ROOT / "schedule.html"
 OUT_PREVIOUS_HTML = ROOT / "schedule-previous.html"
+OUT_ICS = ROOT / "schedule.ics"
+ICS_UID_DOMAIN = "keri.foundation"
 
 FILENAME_RE = re.compile(
     r"^(?P<date>\d{4}-\d{2}-\d{2})-(?P<start>\d{4})-(?P<end>\d{4})-(?P<slug>[a-z0-9-]+)\.md$"
@@ -615,7 +618,8 @@ def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
 
     calendar_url = page.get("calendar_url") or ""
     meeting_url = page.get("meeting_url") or ""
-    if calendar_url or meeting_url:
+    subscribe_url = page.get("subscribe_url") or ""
+    if calendar_url or meeting_url or subscribe_url:
         parts.append('  <div class="kfmca-ctas">')
         if calendar_url:
             parts.append("    <p>")
@@ -633,6 +637,8 @@ def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
                 "meeting link</a>.</strong>"
             )
             parts.append("    </p>")
+        if subscribe_url:
+            parts.append(render_subscribe_html(subscribe_url))
         parts.append("  </div>")
         parts.append("")
 
@@ -653,6 +659,153 @@ def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
     parts.append("</div>")
     parts.append("")
     return "\n".join(parts)
+
+
+def webcal_url(url: str) -> str:
+    return re.sub(r"^https?://", "webcal://", url)
+
+
+def render_subscribe_html(subscribe_url: str) -> str:
+    webcal = webcal_url(subscribe_url)
+    google = "https://calendar.google.com/calendar/render?cid=" + quote(webcal, safe="")
+    links = [
+        ("Google Calendar", google),
+        ("Apple Calendar / Outlook", webcal),
+        ("feed URL (.ics) for other apps", subscribe_url),
+    ]
+    rendered = ", ".join(
+        f'<a href="{esc(href)}" target="_blank" rel="noreferrer noopener">{esc(label)}</a>'
+        for label, href in links
+    )
+    return "\n".join([
+        '    <p class="kfmca-subscribe">',
+        f"      <strong>Subscribe to all meetings:</strong> {rendered}",
+        "    </p>",
+    ])
+
+
+def ics_escape(text: str) -> str:
+    return (
+        text.replace("\\", "\\\\")
+        .replace(";", "\\;")
+        .replace(",", "\\,")
+        .replace("\r\n", "\\n")
+        .replace("\n", "\\n")
+    )
+
+
+def ics_fold(line: str) -> str:
+    """Fold to 75-octet lines (RFC 5545 §3.1) without splitting UTF-8 characters."""
+    chunks: list[str] = []
+    current = ""
+    limit = 75
+    for char in line:
+        if len((current + char).encode("utf-8")) > limit:
+            chunks.append(current)
+            current = char
+            limit = 74  # continuation lines start with a space
+        else:
+            current += char
+    chunks.append(current)
+    return "\r\n ".join(chunks)
+
+
+def ics_utc(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def meeting_bounds(m: Meeting) -> tuple[datetime, datetime]:
+    tz = ZoneInfo(m.timezone)
+    start = datetime.combine(m.date, m.start, tzinfo=tz)
+    end = datetime.combine(m.date, m.end, tzinfo=tz)
+    if end <= start:
+        end += timedelta(days=1)
+    return start, end
+
+
+def meeting_uid(m: Meeting) -> str:
+    # Excludes start/end so a time change updates the existing event for subscribers.
+    return f"{m.date.isoformat()}-{m.slug}@{ICS_UID_DOMAIN}"
+
+
+def ics_description(m: Meeting) -> str:
+    lines: list[str] = []
+    if m.topic:
+        lines.append(f"Topic: {m.topic}")
+    if m.topic_url:
+        lines.append(f"More info: {m.topic_url}")
+    if m.speakers:
+        lines.append(f"Speakers: {speakers_text(m)}")
+    if m.organisation:
+        lines.append(f"Organisation: {m.organisation}")
+    if m.join_url:
+        lines.append(f"{m.join_label or 'Join meeting'}: {m.join_url}")
+    if m.meeting_id:
+        lines.append(f"Meeting ID: {m.meeting_id}")
+    if m.recording_url:
+        lines.append(f"Recording: {m.recording_url}")
+    if m.notes:
+        lines.append(m.notes)
+    return "\n".join(lines)
+
+
+def build_schedule_ics(page: dict, meetings: list[Meeting]) -> str:
+    name = page.get("feed_name") or "KERI Foundation Meetings"
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//KERI Foundation//Meetings schedule//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        f"NAME:{ics_escape(name)}",
+        f"X-WR-CALNAME:{ics_escape(name)}",
+        "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
+        "X-PUBLISHED-TTL:PT12H",
+    ]
+    if page.get("feed_description"):
+        desc = ics_escape(str(page["feed_description"]))
+        lines += [f"DESCRIPTION:{desc}", f"X-WR-CALDESC:{desc}"]
+
+    seen: dict[str, Path] = {}
+    for m in meetings:
+        uid = meeting_uid(m)
+        if uid in seen:
+            raise SystemExit(
+                f"Duplicate calendar UID {uid}: {seen[uid].name} and {m.path.name} "
+                "share a date and slug; give one a distinct `slug`."
+            )
+        seen[uid] = m.path
+
+        start, end = meeting_bounds(m)
+        summary = f"Cancelled: {m.title}" if m.status == "cancelled" else m.title
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{uid}",
+            # Derived from the meeting, not the build time, so unchanged
+            # meetings produce an identical file on every nightly build.
+            f"DTSTAMP:{ics_utc(start)}",
+            f"DTSTART:{ics_utc(start)}",
+            f"DTEND:{ics_utc(end)}",
+            f"SUMMARY:{ics_escape(summary)}",
+            f"CATEGORIES:{ics_escape(m.series)}",
+        ]
+        description = ics_description(m)
+        if description:
+            lines.append(f"DESCRIPTION:{ics_escape(description)}")
+        url = m.join_url or m.recording_url or m.topic_url
+        if url:
+            lines.append(f"URL:{url}")
+        if m.join_url:
+            lines.append(f"LOCATION:{ics_escape(m.join_url)}")
+        if m.status == "cancelled":
+            lines += ["STATUS:CANCELLED", "TRANSP:TRANSPARENT"]
+        elif m.status == "note":
+            lines.append("TRANSP:TRANSPARENT")
+        else:
+            lines.append("STATUS:CONFIRMED")
+        lines.append("END:VEVENT")
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
 
 
 def build_previous_html(meetings: list[Meeting]) -> str:
@@ -712,9 +865,11 @@ def main() -> None:
     OUT_MD.write_text(build_schedule_md(page, meetings), encoding="utf-8")
     OUT_HTML.write_text(build_schedule_html(page, meetings), encoding="utf-8")
     OUT_PREVIOUS_HTML.write_text(build_previous_html(meetings), encoding="utf-8")
+    # newline="" keeps the CRLF line endings that RFC 5545 requires.
+    OUT_ICS.write_text(build_schedule_ics(page, meetings), encoding="utf-8", newline="")
     print(
         f"Wrote {OUT_MD.relative_to(ROOT)}, {OUT_HTML.relative_to(ROOT)}, "
-        f"and {OUT_PREVIOUS_HTML.relative_to(ROOT)} "
+        f"{OUT_PREVIOUS_HTML.relative_to(ROOT)}, and {OUT_ICS.relative_to(ROOT)} "
         f"({len(meetings)} meetings)"
     )
 

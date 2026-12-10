@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add meetings SCHEDULE.md schedule.html schedule-previous.html
+          git add meetings SCHEDULE.md schedule.html schedule-previous.html schedule.ics
           if git diff --staged --quiet; then
             echo "No schedule changes"
             exit 0

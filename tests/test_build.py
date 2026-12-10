@@ -1,6 +1,6 @@
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, time
 from pathlib import Path
 from unittest.mock import patch
 
@@ -329,6 +329,56 @@ class MeetingLinkTests(unittest.TestCase):
 
         self.assertIn(">meeting link</a>", output)
         self.assertNotIn("Zoom link", output)
+
+    def test_subscribe_links_use_webcal_and_encoded_google_cid(self):
+        output = build.build_schedule_html(
+            {"subscribe_url": "https://example.com/feed/schedule.ics"}, []
+        )
+
+        self.assertIn('href="webcal://example.com/feed/schedule.ics"', output)
+        self.assertIn(
+            "calendar/render?cid=webcal%3A%2F%2Fexample.com%2Ffeed%2Fschedule.ics", output
+        )
+        self.assertIn('href="https://example.com/feed/schedule.ics"', output)
+        self.assertNotIn("kfmca-subscribe", build.build_schedule_html({}, []))
+
+    def test_ics_feed_converts_times_to_utc_and_marks_cancellations(self):
+        def meeting(slug, meeting_date, start, end, tz, status, **extra):
+            return build.Meeting(
+                path=Path(f"{slug}.md"), series="kswg", title="Working group, NA; EU",
+                date=meeting_date, start=start, end=end, timezone=tz,
+                status=status, slug=slug, **extra,
+            )
+
+        feed = build.build_schedule_ics({}, [
+            # January 15:00 New York (EST) is 20:00 UTC.
+            meeting("kswg", date(2027, 1, 5), time(15), time(16), "America/New_York",
+                    "upcoming", join_url="https://example.com/j?a=1", notes="é" * 60),
+            # July 09:00 Denver (MDT) is 15:00 UTC; ending at midnight rolls to the next day.
+            meeting("late", date(2027, 7, 6), time(9), time(0), "America/Denver", "cancelled"),
+        ])
+
+        self.assertTrue(feed.startswith("BEGIN:VCALENDAR\r\n"))
+        self.assertTrue(feed.endswith("END:VCALENDAR\r\n"))
+        self.assertNotIn("\n", feed.replace("\r\n", ""))
+        self.assertTrue(all(len(line.encode()) <= 75 for line in feed.split("\r\n")))
+
+        unfolded = feed.replace("\r\n ", "")
+        self.assertIn("UID:2027-01-05-kswg@keri.foundation", unfolded)
+        self.assertIn("DTSTART:20270105T200000Z\r\nDTEND:20270105T210000Z", unfolded)
+        self.assertIn("SUMMARY:Working group\\, NA\\; EU", unfolded)
+        self.assertIn("Join meeting: https://example.com/j?a=1\\n" + "é" * 60, unfolded)
+        self.assertIn("DTSTART:20270706T150000Z\r\nDTEND:20270707T060000Z", unfolded)
+        self.assertIn("SUMMARY:Cancelled: Working group", unfolded)
+        self.assertEqual(unfolded.count("STATUS:CANCELLED"), 1)
+        self.assertEqual(build.build_schedule_ics({}, []), build.build_schedule_ics({}, []))
+
+        duplicate = [
+            meeting("kswg", date(2027, 1, 5), time(15), time(16), "America/New_York", "upcoming"),
+            meeting("kswg", date(2027, 1, 5), time(17), time(18), "America/New_York", "upcoming"),
+        ]
+        with self.assertRaises(SystemExit):
+            build.build_schedule_ics({}, duplicate)
 
 
 if __name__ == "__main__":

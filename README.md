@@ -12,6 +12,7 @@ scripts/build.py          # syncs filenames + generates schedule outputs
 SCHEDULE.md               # generated aggregate (do not edit by hand)
 schedule.html             # generated upcoming meetings HTML fragment
 schedule-previous.html    # generated previous meetings HTML fragment
+schedule.ics              # generated iCalendar subscription feed (all meetings)
 ```
 
 ## Front matter is the source of truth
@@ -71,7 +72,7 @@ python scripts/build.py --check-names --skip-build
 
 ## GitHub Action
 
-On push to `main`/`master`, manual dispatch on the default branch, and nightly at 08:00 UTC, the workflow runs `--fix-names`, rebuilds the schedule, and commits renamed meeting files plus `SCHEDULE.md` and both HTML fragments when needed.
+On push to `main`/`master`, manual dispatch on the default branch, and nightly at 08:00 UTC, the workflow runs `--fix-names`, rebuilds the schedule, and commits renamed meeting files plus `SCHEDULE.md`, both HTML fragments, and `schedule.ics` when needed.
 
 The build moves meetings dated before today to Previous meetings, including cancelled meetings and notes. "Today" uses `default_timezone` from `page.yaml` (currently America/Denver); a meeting remains upcoming throughout its calendar date. Meeting source files are not changed when they move. Archived entries retain their displayed times, topic, notes, join link, and meeting ID, alongside any recording and speaker details.
 
@@ -91,3 +92,20 @@ Use `#keri-foundation-meetings` for upcoming meetings and `#keri-foundation-meet
 Styles live in the website repository at `custom/css/_meetings-schedule.css`, imported by `custom/css/index.css`; fragments no longer embed CSS. Deploy the website CSS before publishing rebuilt fragments. Cards include escaped `data-meeting-title` metadata for the filter.
 
 The schedule uses a responsive CSS grid within an 80rem-wide section. Each meeting card is capped at 30rem; columns adapt to the available space and collapse to one on narrow screens. Dates and times remain grouped within each card.
+
+## Calendar subscription feed
+
+The build also writes `schedule.ics`, an iCalendar (RFC 5545) feed containing every meeting from every series, past and upcoming. Anyone can subscribe to it in Google Calendar, Apple Calendar, Outlook, Thunderbird, and other calendar apps. Its permalink is `subscribe_url` in `page.yaml`:
+
+```text
+https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule.ics
+```
+
+When `subscribe_url` is set, `schedule.html` shows subscribe links for Google Calendar, Apple Calendar/Outlook (`webcal://`), and the plain feed URL for other apps.
+
+- Subscribers keep polling the original URL, so do not move or rename the feed once announced.
+- Each event's `UID` is `<date>-<slug>@keri.foundation`. Changing a meeting's times updates the existing event. Changing its date or slug replaces it with a new event. Two meetings on the same date need distinct slugs; the build fails otherwise.
+- Times are written in UTC, converted from each meeting's `timezone`. Cancelled meetings get `STATUS:CANCELLED`.
+- Deleting a meeting file removes the event from subscribers' calendars on their next refresh. Keep past meetings in the repository.
+- Calendar apps refresh on their own schedule: usually a few hours for Apple and Outlook, and up to a day or more for Google.
+- `.gitattributes` keeps the feed's CRLF line endings intact.

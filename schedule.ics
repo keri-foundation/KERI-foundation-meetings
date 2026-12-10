@@ -1,0 +1,554 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KERI Foundation//Meetings schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:KERI Foundation Meetings
+X-WR-CALNAME:KERI Foundation Meetings
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+DESCRIPTION:All KERI Foundation meetings (KFMCA\, KSWG\, implementers\, did
+ :webs and more).
+X-WR-CALDESC:All KERI Foundation meetings (KFMCA\, KSWG\, implementers\, di
+ d:webs and more).
+BEGIN:VEVENT
+UID:2025-10-28-kfmca@keri.foundation
+DTSTAMP:20251028T150000Z
+DTSTART:20251028T150000Z
+DTEND:20251028T160000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: How to bridge worlds?\nSpeakers: Robert Mitwicki and Geo
+ rg Greve\nOrganisation: DKMS Alliance\nRecording: https://github.com/keri-
+ foundation/market-community/wiki/KFMCA-Meeting-Oct-28-2025
+URL:https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-
+ Oct-28-2025
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2025-11-25-kfmca@keri.foundation
+DTSTAMP:20251125T160000Z
+DTSTART:20251125T160000Z
+DTEND:20251125T170000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: Veridian’s SEDI Reference Implementation\nSpeakers: Th
+ omas Mayfield and Fergal O’Connor\nOrganisation: Cardano Foundation\nRec
+ ording: https://github.com/keri-foundation/market-community/wiki/KFMCA-Mee
+ ting-Nov-25-2025
+URL:https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-
+ Nov-25-2025
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-01-20-kfmca@keri.foundation
+DTSTAMP:20260120T160000Z
+DTSTART:20260120T160000Z
+DTEND:20260120T170000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: Digital Signatures in XBRL Reports\nSpeakers: Paul Warre
+ n\nOrganisation: XBRL International\nRecording: https://github.com/keri-fo
+ undation/market-community/wiki/KFMCA-Meeting-Jan-20-2026
+URL:https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-
+ Jan-20-2026
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-02-17-kfmca@keri.foundation
+DTSTAMP:20260217T160000Z
+DTSTART:20260217T160000Z
+DTEND:20260217T170000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: Building KERI services with Claude code and AWS\nSpeaker
+ s: Joseph Hunsaker\nOrganisation: Anthropic / Claude Code\nRecording: http
+ s://github.com/keri-foundation/market-community/wiki/KFC-Meeting-Feb-17-20
+ 26
+URL:https://github.com/keri-foundation/market-community/wiki/KFC-Meeting-Fe
+ b-17-2026
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-03-17-kfmca@keri.foundation
+DTSTAMP:20260317T150000Z
+DTSTART:20260317T150000Z
+DTEND:20260317T160000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: KERI Auth browser identity wallet\nSpeakers: Ed Eykholt\
+ nOrganisation: KERI Auth\nRecording: https://github.com/keri-foundation/ma
+ rket-community/wiki/KFC-Meeting-March-17-2026
+URL:https://github.com/keri-foundation/market-community/wiki/KFC-Meeting-Ma
+ rch-17-2026
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-12-kfmca@keri.foundation
+DTSTAMP:20260512T150000Z
+DTSTART:20260512T150000Z
+DTEND:20260512T160000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: From Protocol to Practice\, leveraging vLEI\nSpeakers: E
+ steban Garcia\nOrganisation: GLEIF
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-09-kfmca@keri.foundation
+DTSTAMP:20260609T150000Z
+DTSTART:20260609T150000Z
+DTEND:20260609T160000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: Proper application of verifiable credentials.\nSpeakers:
+  Sam Smith
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-07-07-kfmca@keri.foundation
+DTSTAMP:20260707T150000Z
+DTSTART:20260707T150000Z
+DTEND:20260707T160000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: DID done right: did:webs\nSpeakers: Kent Bull\nOrganisat
+ ion: GLEIF
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-24-kfmca@keri.foundation
+DTSTAMP:20261124T160000Z
+DTSTART:20261124T160000Z
+DTEND:20261124T170000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: OpenIDConnect and remove seed phrases\nSpeakers: Jaime C
+ aso and Roberto Morano\nOrganisation: Veridian
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-08-setup@keri.foundation
+DTSTAMP:20261208T160000Z
+DTSTART:20261208T160000Z
+DTEND:20261208T163000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-08-management@keri.foundation
+DTSTAMP:20261208T163000Z
+DTSTART:20261208T163000Z
+DTEND:20261208T170000Z
+SUMMARY:Internal management meeting
+CATEGORIES:management
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-08-kswg@keri.foundation
+DTSTAMP:20261208T200000Z
+DTSTART:20261208T200000Z
+DTEND:20261208T210000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nMonthly meeting on second Tuesday every 1 month(s)
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-15-implementers@keri.foundation
+DTSTAMP:20261215T160000Z
+DTSTART:20261215T160000Z
+DTEND:20261215T170000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-didwebs@keri.foundation
+DTSTAMP:20261222T160000Z
+DTSTART:20261222T160000Z
+DTEND:20261222T170000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-general-announcement@keri.foundation
+DTSTAMP:20261222T160000Z
+DTSTART:20261222T160000Z
+DTEND:20261222T170000Z
+SUMMARY:Cancelled: KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:general-announcement
+DESCRIPTION:because of Christmas time
+STATUS:CANCELLED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-29-implementers@keri.foundation
+DTSTAMP:20261229T160000Z
+DTSTART:20261229T160000Z
+DTEND:20261229T170000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-05-kswg@keri.foundation
+DTSTAMP:20270105T200000Z
+DTSTART:20270105T200000Z
+DTEND:20270105T210000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-12-kfmca@keri.foundation
+DTSTAMP:20270112T160000Z
+DTSTART:20270112T160000Z
+DTEND:20270112T170000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: URNs based on KERI – Carly Huitema\nMore info: https:/
+ /github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-202
+ 7\nJoin meeting: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvv
+ C4A17JfTKvVfgwn.1
+URL:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgw
+ n.1
+LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
+ vVfgwn.1
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-26-setup@keri.foundation
+DTSTAMP:20270126T160000Z
+DTSTART:20270126T160000Z
+DTEND:20270126T163000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-26-management@keri.foundation
+DTSTAMP:20270126T163000Z
+DTSTART:20270126T163000Z
+DTEND:20270126T170000Z
+SUMMARY:Internal management meeting
+CATEGORIES:management
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-02-kswg@keri.foundation
+DTSTAMP:20270202T200000Z
+DTSTART:20270202T200000Z
+DTEND:20270202T210000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-09-kfmca@keri.foundation
+DTSTAMP:20270209T160000Z
+DTSTART:20270209T160000Z
+DTEND:20270209T170000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: KERISuite Knowledge Base – Mark Scott\nMore info: http
+ s://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Feb-9-2
+ 027\nJoin meeting: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xap
+ vvC4A17JfTKvVfgwn.1
+URL:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgw
+ n.1
+LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
+ vVfgwn.1
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-23-setup@keri.foundation
+DTSTAMP:20270223T160000Z
+DTSTART:20270223T160000Z
+DTEND:20270223T163000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-23-management@keri.foundation
+DTSTAMP:20270223T163000Z
+DTSTART:20270223T163000Z
+DTEND:20270223T170000Z
+SUMMARY:Internal management meeting
+CATEGORIES:management
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-02-kswg@keri.foundation
+DTSTAMP:20270302T200000Z
+DTSTART:20270302T200000Z
+DTEND:20270302T210000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-09-kfmca@keri.foundation
+DTSTAMP:20270309T160000Z
+DTSTART:20270309T160000Z
+DTEND:20270309T170000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: TBD\nMore info: https://github.com/keri-foundation/marke
+ t-community/wiki/KFMCA-Meeting-March-9-2027\nJoin meeting: https://us02web
+ .zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
+URL:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgw
+ n.1
+LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
+ vVfgwn.1
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-23-setup@keri.foundation
+DTSTAMP:20270323T150000Z
+DTSTART:20270323T150000Z
+DTEND:20270323T153000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/\nBeware: Summertime in the US\, not yet in Europe
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-23-management@keri.foundation
+DTSTAMP:20270323T153000Z
+DTSTART:20270323T153000Z
+DTEND:20270323T160000Z
+SUMMARY:Internal management meeting
+CATEGORIES:management
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-30-kswg@keri.foundation
+DTSTAMP:20270330T190000Z
+DTSTART:20270330T190000Z
+DTEND:20270330T200000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-06-kfmca@keri.foundation
+DTSTAMP:20270406T150000Z
+DTSTART:20270406T150000Z
+DTEND:20270406T160000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: TBD\nJoin meeting: https://us02web.zoom.us/j/88433014611
+ ?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1\nBack to normal\, European continent
+  now also in Summertime
+URL:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgw
+ n.1
+LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
+ vVfgwn.1
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-20-setup@keri.foundation
+DTSTAMP:20270420T150000Z
+DTSTART:20270420T150000Z
+DTEND:20270420T153000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-20-management@keri.foundation
+DTSTAMP:20270420T153000Z
+DTSTART:20270420T153000Z
+DTEND:20270420T160000Z
+SUMMARY:Internal management meeting
+CATEGORIES:management
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-27-kswg@keri.foundation
+DTSTAMP:20270427T190000Z
+DTSTART:20270427T190000Z
+DTEND:20270427T200000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-04-kfmca@keri.foundation
+DTSTAMP:20270504T150000Z
+DTSTART:20270504T150000Z
+DTEND:20270504T160000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: TBD\nJoin meeting: https://us02web.zoom.us/j/88433014611
+ ?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
+URL:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgw
+ n.1
+LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
+ vVfgwn.1
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-18-setup@keri.foundation
+DTSTAMP:20270518T150000Z
+DTSTART:20270518T150000Z
+DTEND:20270518T153000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-18-management@keri.foundation
+DTSTAMP:20270518T153000Z
+DTSTART:20270518T153000Z
+DTEND:20270518T160000Z
+SUMMARY:Internal management meeting
+CATEGORIES:management
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-25-kswg@keri.foundation
+DTSTAMP:20270525T190000Z
+DTSTART:20270525T190000Z
+DTEND:20270525T200000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-01-kfmca@keri.foundation
+DTSTAMP:20270601T150000Z
+DTSTART:20270601T150000Z
+DTEND:20270601T160000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: TBD\nJoin meeting: https://us02web.zoom.us/j/88433014611
+ ?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
+URL:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgw
+ n.1
+LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
+ vVfgwn.1
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-15-setup@keri.foundation
+DTSTAMP:20270615T150000Z
+DTSTART:20270615T150000Z
+DTEND:20270615T153000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-15-management@keri.foundation
+DTSTAMP:20270615T153000Z
+DTSTART:20270615T153000Z
+DTEND:20270615T160000Z
+SUMMARY:Internal management meeting
+CATEGORIES:management
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-22-kswg@keri.foundation
+DTSTAMP:20270622T190000Z
+DTSTART:20270622T190000Z
+DTEND:20270622T200000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
