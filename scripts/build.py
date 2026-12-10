@@ -450,11 +450,12 @@ def build_schedule_md(page: dict, meetings: list[Meeting]) -> str:
 
 
 def render_upcoming_card(m: Meeting) -> str:
-    classes = ["kfmca-card"]
+    classes = ["kfmca-card", "kfmca-card--upcoming"]
     if m.series_class:
         classes.append(m.series_class)
     bits = [
         f'      <article class="{" ".join(classes)}">',
+        '        <div class="kfmca-card-content">',
         f'        <h4><time datetime="{m.date.isoformat()}">{esc(weekday_long(m.date))}</time></h4>',
     ]
     if m.status == "cancelled":
@@ -462,6 +463,7 @@ def render_upcoming_card(m: Meeting) -> str:
         if m.notes:
             msg += f", {m.notes}"
         bits.append(f"        <p>{esc(msg)}</p>")
+        bits.append("        </div>")
         bits.append("      </article>")
         return "\n".join(bits)
 
@@ -473,15 +475,25 @@ def render_upcoming_card(m: Meeting) -> str:
             meta_parts.append(f'Topic: <a href="{esc(m.topic_url)}">{esc(m.topic)}</a>')
         else:
             meta_parts.append(f"Topic: {esc(m.topic)}")
-    if m.join_url:
-        label = esc(m.join_label or "Join meeting")
-        meta_parts.append(f'<a href="{esc(m.join_url)}">{esc(label)}</a>')
     if m.meeting_id:
         meta_parts.append(f"Meeting ID: {esc(m.meeting_id)}")
     if m.notes:
         meta_parts.append(f"<em>{esc(m.notes)}</em>")
     if meta_parts:
         bits.append("        <p>\n          " + "<br>\n          ".join(meta_parts) + "\n        </p>")
+    bits.append("        </div>")
+    if m.join_url:
+        bits.extend([
+            f'        <a class="kfmca-join" href="{esc(m.join_url)}">',
+            '          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">',
+            '            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+            "          </svg>",
+            f'          <span>{esc(m.join_label or "Join meeting")}</span>',
+            f'          <span class="kfmca-visually-hidden">: {esc(m.title)}, '
+            f'{esc(weekday_long(m.date))}</span>',
+            "        </a>",
+        ])
     bits.append("      </article>")
     return "\n".join(bits)
 
@@ -608,6 +620,24 @@ STYLE = """<style>
   .kfmca .kfmca-card {
     margin: 0; padding: 0.7rem 0.85rem; border: 1px solid var(--kfmca-border);
     border-radius: var(--kfmca-radius); background: #fff;
+  }
+  .kfmca .kfmca-card--upcoming {
+    display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem 1.25rem;
+  }
+  .kfmca .kfmca-card-content { flex: 1 1 22rem; min-width: 0; }
+  .kfmca .kfmca-join {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    box-sizing: border-box; max-width: 100%; min-height: 44px; margin-left: auto;
+    padding: 0.55rem 0.85rem; border: 1px solid #144b61; border-radius: 8px;
+    background: #144b61; color: #fff; font-weight: 600; line-height: 1.25;
+    text-decoration: none; overflow-wrap: anywhere;
+  }
+  .kfmca .kfmca-join:hover { background: #0c3546; color: #fff; }
+  .kfmca .kfmca-join:focus-visible { outline: 3px solid #144b61; outline-offset: 3px; }
+  .kfmca .kfmca-join svg { flex: 0 0 1.1rem; width: 1.1rem; height: 1.1rem; }
+  .kfmca .kfmca-visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
   .kfmca .kfmca-card--kfmca {
     background: var(--kfmca-kfmca-bg); border-color: var(--kfmca-kfmca-border);

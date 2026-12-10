@@ -44,6 +44,24 @@
     margin: 0; padding: 0.7rem 0.85rem; border: 1px solid var(--kfmca-border);
     border-radius: var(--kfmca-radius); background: #fff;
   }
+  .kfmca .kfmca-card--upcoming {
+    display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem 1.25rem;
+  }
+  .kfmca .kfmca-card-content { flex: 1 1 22rem; min-width: 0; }
+  .kfmca .kfmca-join {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    box-sizing: border-box; max-width: 100%; min-height: 44px; margin-left: auto;
+    padding: 0.55rem 0.85rem; border: 1px solid #144b61; border-radius: 8px;
+    background: #144b61; color: #fff; font-weight: 600; line-height: 1.25;
+    text-decoration: none; overflow-wrap: anywhere;
+  }
+  .kfmca .kfmca-join:hover { background: #0c3546; color: #fff; }
+  .kfmca .kfmca-join:focus-visible { outline: 3px solid #144b61; outline-offset: 3px; }
+  .kfmca .kfmca-join svg { flex: 0 0 1.1rem; width: 1.1rem; height: 1.1rem; }
+  .kfmca .kfmca-visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
   .kfmca .kfmca-card--kfmca {
     background: var(--kfmca-kfmca-bg); border-color: var(--kfmca-kfmca-border);
   }
@@ -154,7 +172,8 @@
     <h2 id="upcoming-meetings">Upcoming meetings</h2>
     <h3>Agenda 2026</h3>
     <div class="kfmca-grid">
-      <article class="kfmca-card kfmca-card--implementers">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--implementers">
+        <div class="kfmca-card-content">
         <h4><time datetime="2026-12-15">Tuesday, Dec 15, 2026</time></h4>
         <p><strong>Implementers call</strong></p>
         <div class="kfmca-times">
@@ -172,12 +191,18 @@
           </div>
         </div>
         <p class="kfmca-duration">1 hour</p>
-        <p>
-          <a href="https://us06web.zoom.us/j/84721071832">Join meeting</a>
-        </p>
+        </div>
+        <a class="kfmca-join" href="https://us06web.zoom.us/j/84721071832">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Join meeting</span>
+          <span class="kfmca-visually-hidden">: Implementers call, Tuesday, Dec 15, 2026</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--didwebs">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--didwebs">
+        <div class="kfmca-card-content">
         <h4><time datetime="2026-12-22">Tuesday, Dec 22, 2026</time></h4>
         <p><strong>did:webs and dossier meeting</strong></p>
         <div class="kfmca-times">
@@ -195,17 +220,25 @@
           </div>
         </div>
         <p class="kfmca-duration">1 hour</p>
-        <p>
-          <a href="https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967">Join meeting</a>
-        </p>
+        </div>
+        <a class="kfmca-join" href="https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Join meeting</span>
+          <span class="kfmca-visually-hidden">: did:webs and dossier meeting, Tuesday, Dec 22, 2026</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--kfmca">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--kfmca">
+        <div class="kfmca-card-content">
         <h4><time datetime="2026-12-22">Tuesday, Dec 22, 2026</time></h4>
         <p>NO KERI Foundation Market &amp; Community Advisory Meeting, because of Christmas time</p>
+        </div>
       </article>
 
-      <article class="kfmca-card kfmca-card--implementers">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--implementers">
+        <div class="kfmca-card-content">
         <h4><time datetime="2026-12-29">Tuesday, Dec 29, 2026</time></h4>
         <p><strong>Implementers call</strong></p>
         <div class="kfmca-times">
@@ -223,16 +256,22 @@
           </div>
         </div>
         <p class="kfmca-duration">1 hour</p>
-        <p>
-          <a href="https://us06web.zoom.us/j/84721071832">Join meeting</a>
-        </p>
+        </div>
+        <a class="kfmca-join" href="https://us06web.zoom.us/j/84721071832">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Join meeting</span>
+          <span class="kfmca-visually-hidden">: Implementers call, Tuesday, Dec 29, 2026</span>
+        </a>
       </article>
 
     </div>
 
     <h3>Agenda 2027</h3>
     <div class="kfmca-grid">
-      <article class="kfmca-card kfmca-card--kfmca">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--kfmca">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-01-12">Tuesday, Jan 12, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Meeting</strong></p>
         <div class="kfmca-times">
@@ -251,12 +290,20 @@
         </div>
         <p class="kfmca-duration">1 hour</p>
         <p>
-          Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-2027">URNs based on KERI – Carly Huitema</a><br>
-          <a href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">Join meeting</a>
+          Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-2027">URNs based on KERI – Carly Huitema</a>
         </p>
+        </div>
+        <a class="kfmca-join" href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Join meeting</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Market &amp; Community Advisory Meeting, Tuesday, Jan 12, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--setup">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--setup">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-01-26">Tuesday, Jan 26, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
         <div class="kfmca-times">
@@ -274,12 +321,18 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
-        <p>
-          <a href="https://keri.foundation/membership/">Register to access the meeting link</a>
-        </p>
+        </div>
+        <a class="kfmca-join" href="https://keri.foundation/membership/">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Register to access the meeting link</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Setup &amp; Conferences Internal Meeting, Tuesday, Jan 26, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--management">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--management">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-01-26">Tuesday, Jan 26, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
         <div class="kfmca-times">
@@ -297,9 +350,11 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
+        </div>
       </article>
 
-      <article class="kfmca-card kfmca-card--kfmca">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--kfmca">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-02-09">Tuesday, Feb 9, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Meeting</strong></p>
         <div class="kfmca-times">
@@ -318,12 +373,20 @@
         </div>
         <p class="kfmca-duration">1 hour</p>
         <p>
-          Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Feb-9-2027">KERISuite Knowledge Base – Mark Scott</a><br>
-          <a href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">Join meeting</a>
+          Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Feb-9-2027">KERISuite Knowledge Base – Mark Scott</a>
         </p>
+        </div>
+        <a class="kfmca-join" href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Join meeting</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Market &amp; Community Advisory Meeting, Tuesday, Feb 9, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--setup">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--setup">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-02-23">Tuesday, Feb 23, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
         <div class="kfmca-times">
@@ -341,12 +404,18 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
-        <p>
-          <a href="https://keri.foundation/membership/">Register to access the meeting link</a>
-        </p>
+        </div>
+        <a class="kfmca-join" href="https://keri.foundation/membership/">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Register to access the meeting link</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Setup &amp; Conferences Internal Meeting, Tuesday, Feb 23, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--management">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--management">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-02-23">Tuesday, Feb 23, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
         <div class="kfmca-times">
@@ -364,9 +433,11 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
+        </div>
       </article>
 
-      <article class="kfmca-card kfmca-card--kfmca">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--kfmca">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-03-09">Tuesday, Mar 9, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Meeting</strong></p>
         <div class="kfmca-times">
@@ -385,12 +456,20 @@
         </div>
         <p class="kfmca-duration">1 hour</p>
         <p>
-          Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-March-9-2027">TBD</a><br>
-          <a href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">Join meeting</a>
+          Topic: <a href="https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-March-9-2027">TBD</a>
         </p>
+        </div>
+        <a class="kfmca-join" href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Join meeting</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Market &amp; Community Advisory Meeting, Tuesday, Mar 9, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--setup">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--setup">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-03-23">Tuesday, Mar 23, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
         <div class="kfmca-times">
@@ -409,12 +488,20 @@
         </div>
         <p class="kfmca-duration">30 minutes</p>
         <p>
-          <a href="https://keri.foundation/membership/">Register to access the meeting link</a><br>
           <em>Beware: Summertime in the US, not yet in Europe</em>
         </p>
+        </div>
+        <a class="kfmca-join" href="https://keri.foundation/membership/">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Register to access the meeting link</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Setup &amp; Conferences Internal Meeting, Tuesday, Mar 23, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--management">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--management">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-03-23">Tuesday, Mar 23, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
         <div class="kfmca-times">
@@ -432,9 +519,11 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
+        </div>
       </article>
 
-      <article class="kfmca-card kfmca-card--kfmca">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--kfmca">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-04-06">Tuesday, Apr 6, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Meeting</strong></p>
         <div class="kfmca-times">
@@ -454,12 +543,20 @@
         <p class="kfmca-duration">1 hour</p>
         <p>
           Topic: TBD<br>
-          <a href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">Join meeting</a><br>
           <em>Back to normal, European continent now also in Summertime</em>
         </p>
+        </div>
+        <a class="kfmca-join" href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Join meeting</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Market &amp; Community Advisory Meeting, Tuesday, Apr 6, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--setup">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--setup">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-04-20">Tuesday, Apr 20, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
         <div class="kfmca-times">
@@ -477,12 +574,18 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
-        <p>
-          <a href="https://keri.foundation/membership/">Register to access the meeting link</a>
-        </p>
+        </div>
+        <a class="kfmca-join" href="https://keri.foundation/membership/">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Register to access the meeting link</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Setup &amp; Conferences Internal Meeting, Tuesday, Apr 20, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--management">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--management">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-04-20">Tuesday, Apr 20, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
         <div class="kfmca-times">
@@ -500,9 +603,11 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
+        </div>
       </article>
 
-      <article class="kfmca-card kfmca-card--kfmca">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--kfmca">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-05-04">Tuesday, May 4, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Meeting</strong></p>
         <div class="kfmca-times">
@@ -521,12 +626,20 @@
         </div>
         <p class="kfmca-duration">1 hour</p>
         <p>
-          Topic: TBD<br>
-          <a href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">Join meeting</a>
+          Topic: TBD
         </p>
+        </div>
+        <a class="kfmca-join" href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Join meeting</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Market &amp; Community Advisory Meeting, Tuesday, May 4, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--setup">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--setup">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-05-18">Tuesday, May 18, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
         <div class="kfmca-times">
@@ -544,12 +657,18 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
-        <p>
-          <a href="https://keri.foundation/membership/">Register to access the meeting link</a>
-        </p>
+        </div>
+        <a class="kfmca-join" href="https://keri.foundation/membership/">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Register to access the meeting link</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Setup &amp; Conferences Internal Meeting, Tuesday, May 18, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--management">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--management">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-05-18">Tuesday, May 18, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
         <div class="kfmca-times">
@@ -567,9 +686,11 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
+        </div>
       </article>
 
-      <article class="kfmca-card kfmca-card--kfmca">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--kfmca">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-06-01">Tuesday, Jun 1, 2027</time></h4>
         <p><strong>KERI Foundation Market &amp; Community Advisory Meeting</strong></p>
         <div class="kfmca-times">
@@ -588,12 +709,20 @@
         </div>
         <p class="kfmca-duration">1 hour</p>
         <p>
-          Topic: TBD<br>
-          <a href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">Join meeting</a>
+          Topic: TBD
         </p>
+        </div>
+        <a class="kfmca-join" href="https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Join meeting</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Market &amp; Community Advisory Meeting, Tuesday, Jun 1, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--setup">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--setup">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-06-15">Tuesday, Jun 15, 2027</time></h4>
         <p><strong>KERI Foundation Setup &amp; Conferences Internal Meeting</strong></p>
         <div class="kfmca-times">
@@ -611,12 +740,18 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
-        <p>
-          <a href="https://keri.foundation/membership/">Register to access the meeting link</a>
-        </p>
+        </div>
+        <a class="kfmca-join" href="https://keri.foundation/membership/">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Register to access the meeting link</span>
+          <span class="kfmca-visually-hidden">: KERI Foundation Setup &amp; Conferences Internal Meeting, Tuesday, Jun 15, 2027</span>
+        </a>
       </article>
 
-      <article class="kfmca-card kfmca-card--management">
+      <article class="kfmca-card kfmca-card--upcoming kfmca-card--management">
+        <div class="kfmca-card-content">
         <h4><time datetime="2027-06-15">Tuesday, Jun 15, 2027</time></h4>
         <p><strong>Internal management meeting</strong></p>
         <div class="kfmca-times">
@@ -634,6 +769,7 @@
           </div>
         </div>
         <p class="kfmca-duration">30 minutes</p>
+        </div>
       </article>
 
     </div>

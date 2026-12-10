@@ -181,7 +181,7 @@ class MeetingStyleTests(unittest.TestCase):
 
         for name in series:
             with self.subTest(series=name):
-                self.assertIn(f'class="kfmca-card kfmca-card--{name}"', output)
+                self.assertIn(f'class="kfmca-card kfmca-card--upcoming kfmca-card--{name}"', output)
                 self.assertIn(f".kfmca .kfmca-card--{name} {{", output)
                 color = re.search(
                     rf"--kfmca-{name}-bg: (#[0-9a-f]{{6}});", output
@@ -203,22 +203,30 @@ class MeetingLinkTests(unittest.TestCase):
             end=build.parse_hhmm("10:00", "end"),
             timezone="America/Denver",
             status="upcoming",
-            join_url="https://example.com/join",
+            join_url="https://example.com/join?a=1&b=2",
         )
 
         output = build.render_upcoming_card(meeting)
         self.assertIn(
-            '<a href="https://example.com/join">Join meeting</a>', output
+            '<a class="kfmca-join" href="https://example.com/join?a=1&amp;b=2">', output
         )
+        self.assertIn('<span>Join meeting</span>', output)
+        self.assertIn('<svg aria-hidden="true" focusable="false"', output)
+        self.assertIn(': Working group, Friday, Jan 1, 2027</span>', output)
+        self.assertEqual(output.count('class="kfmca-join"'), 1)
         self.assertNotIn("Zoom", output)
 
-        meeting.join_label = "Register to access the meeting link"
+        meeting.join_label = "Register & access the meeting link"
         output = build.render_upcoming_card(meeting)
-        self.assertIn(
-            '<a href="https://example.com/join">'
-            "Register to access the meeting link</a>",
-            output,
-        )
+        self.assertIn('<span>Register &amp; access the meeting link</span>', output)
+        self.assertNotIn("&amp;amp;", output)
+
+        meeting.join_url = ""
+        self.assertNotIn('class="kfmca-join"', build.render_upcoming_card(meeting))
+
+        meeting.join_url = "https://example.com/join"
+        meeting.status = "cancelled"
+        self.assertNotIn('class="kfmca-join"', build.render_upcoming_card(meeting))
 
     def test_page_meeting_link_has_service_neutral_label(self):
         output = build.build_schedule_html(
