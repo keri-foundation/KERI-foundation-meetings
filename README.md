@@ -83,3 +83,5 @@ https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/sch
 ```
 
 Use `#keri-foundation-meetings` for upcoming meetings and `#keri-foundation-meetings-previous` for previous meetings. Styles are embedded in both fragments.
+
+The schedule uses a responsive CSS grid within an 80rem-wide section. Each meeting card is capped at 30rem; columns adapt to the available space and collapse to one on narrow screens. Dates and times remain grouped within each card.

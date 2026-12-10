@@ -635,22 +635,26 @@ STYLE = """<style>
     border-radius: var(--kfmca-radius); background: var(--kfmca-bg); text-align: center;
     line-height: 1.35;
   }
-  .kfmca .kfmca-grid { display: grid; gap: 0.65rem; margin: 0.35rem 0 1.25rem; }
+  .kfmca .kfmca-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--kfmca-gap);
+    margin: 0.35rem 0 1.25rem;
+  }
   .kfmca .kfmca-card {
+    box-sizing: border-box; width: 100%; max-width: 30rem; min-width: 0;
     margin: 0; padding: 0.7rem 0.85rem; border: 1px solid var(--kfmca-border);
     border-radius: var(--kfmca-radius); background: #fff;
   }
   .kfmca .kfmca-card--upcoming {
-    display: grid;
-    grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 0.75rem 1.25rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
   }
   .kfmca .kfmca-card-schedule,
   .kfmca .kfmca-card-content { min-width: 0; }
   .kfmca .kfmca-card-title { margin: 0; font-size: 1.05rem; line-height: 1.3; }
   .kfmca .kfmca-join {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    align-self: flex-start; margin-top: auto;
     box-sizing: border-box; max-width: 100%; min-height: 44px;
     padding: 0.55rem 0.85rem; border: 1px solid #71939f; border-radius: 8px;
     background: #fff; color: #144b61; font-weight: 600; line-height: 1.25;
@@ -704,7 +708,7 @@ STYLE = """<style>
   }
   .kfmca .kfmca-time {
     display: grid;
-    grid-template-columns: 11.25rem auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 0.85rem;
     align-items: baseline;
     margin: 0;
@@ -733,24 +737,9 @@ STYLE = """<style>
   }
   .kfmca .kfmca-card dt,
   .kfmca .kfmca-card dd {
-    margin: 0; padding: 0; line-height: 1.3;
+    min-width: 0; margin: 0; padding: 0; line-height: 1.3; overflow-wrap: anywhere;
   }
   .kfmca .kfmca-card dt { color: var(--kfmca-muted); font-weight: 600; }
-  @media (max-width: 800px) {
-    .kfmca .kfmca-card--upcoming { grid-template-columns: minmax(0, 1fr); }
-    .kfmca .kfmca-join { justify-self: start; }
-  }
-  @media (max-width: 520px) {
-    .kfmca .kfmca-time { grid-template-columns: 1fr auto; column-gap: 0.6rem; }
-  }
-  @media (min-width: 720px) {
-    .kfmca .kfmca-card--past {
-      display: grid; grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr); align-items: start;
-    }
-    .kfmca .kfmca-past-schedule { grid-column: 1; grid-row: 1; }
-    .kfmca .kfmca-card--past figure { grid-column: 1; grid-row: 2; padding: 0 0 0.75rem 0.85rem; }
-    .kfmca .kfmca-card--past .kfmca-card-body { grid-column: 2; grid-row: 1 / span 2; padding-top: 0.7rem; }
-  }
 </style>
 """
 
