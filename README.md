@@ -1,6 +1,6 @@
 # KERI Foundation meetings
 
-Source of truth for KERI Foundation meeting schedules. Each meeting is one Markdown file; a build step aggregates them into `SCHEDULE.md` and `schedule.html` for keri.foundation.
+Source of truth for KERI Foundation meeting schedules. Each meeting is one Markdown file; a build step aggregates them into `SCHEDULE.md` and separate upcoming and previous HTML fragments for keri.foundation.
 
 ## Layout
 
@@ -8,9 +8,10 @@ Source of truth for KERI Foundation meeting schedules. Each meeting is one Markd
 meetings/YYYY/            # meeting files grouped by year (strict format)
 meetings/TEMPLATE.md      # template for new meetings
 page.yaml                 # page intro, calendar/zoom links
-scripts/build.py          # syncs filenames + generates SCHEDULE.md / schedule.html
+scripts/build.py          # syncs filenames + generates schedule outputs
 SCHEDULE.md               # generated aggregate (do not edit by hand)
-schedule.html             # generated HTML fragment for the website
+schedule.html             # generated upcoming meetings HTML fragment
+schedule-previous.html    # generated previous meetings HTML fragment
 ```
 
 ## Front matter is the source of truth
@@ -66,7 +67,7 @@ python scripts/build.py --check-names --skip-build
 
 ## GitHub Action
 
-On push to `main`/`master`, manual dispatch on the default branch, and nightly at 08:00 UTC, the workflow runs `--fix-names`, rebuilds the schedule, and commits renamed meeting files plus `SCHEDULE.md` / `schedule.html` when needed.
+On push to `main`/`master`, manual dispatch on the default branch, and nightly at 08:00 UTC, the workflow runs `--fix-names`, rebuilds the schedule, and commits renamed meeting files plus `SCHEDULE.md` and both HTML fragments when needed.
 
 The build moves meetings dated before today to Previous meetings, including cancelled meetings and notes. "Today" uses `default_timezone` from `page.yaml` (currently America/Denver); a meeting remains upcoming throughout its calendar date. Meeting source files are not changed when they move. Archived entries retain their displayed times, topic, notes, join link, and meeting ID, alongside any recording and speaker details.
 
@@ -74,10 +75,11 @@ Pull requests only `--check-names` (no auto-rename commit).
 
 ## Consuming from keri.foundation
 
-Point a Custom JS (or small PHP proxy) at the raw `schedule.html` on the default branch, for example:
+The website loads the fragments independently from the default branch:
 
 ```text
-https://raw.githubusercontent.com/<org>/KERI-foundation-meetings/main/schedule.html
+https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule.html
+https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule-previous.html
 ```
 
-Styles are embedded in `schedule.html` for now.
+Use `#keri-foundation-meetings` for upcoming meetings and `#keri-foundation-meetings-previous` for previous meetings. Styles are embedded in both fragments.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build SCHEDULE.md and schedule.html from meetings/**/*.md + page.yaml.
+"""Build SCHEDULE.md and HTML fragments from meetings/**/*.md + page.yaml.
 
 Front matter is the source of truth for date/start/end. Filenames are derived:
 
@@ -31,6 +31,7 @@ MEETINGS_DIR = ROOT / "meetings"
 PAGE_YAML = ROOT / "page.yaml"
 OUT_MD = ROOT / "SCHEDULE.md"
 OUT_HTML = ROOT / "schedule.html"
+OUT_PREVIOUS_HTML = ROOT / "schedule-previous.html"
 
 FILENAME_RE = re.compile(
     r"^(?P<date>\d{4}-\d{2}-\d{2})-(?P<start>\d{4})-(?P<end>\d{4})-(?P<slug>[a-z0-9-]+)\.md$"
@@ -698,7 +699,6 @@ STYLE = """<style>
 
 def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
     upcoming = [m for m in meetings if not m.is_previous]
-    past = [m for m in meetings if m.is_previous]
 
     parts = [STYLE.strip(), "", '<div class="kfmca">']
     for para in page.get("intro") or []:
@@ -751,8 +751,14 @@ def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
         parts.append("    </div>")
         parts.append("")
     parts.append("  </section>")
+    parts.append("</div>")
     parts.append("")
+    return "\n".join(parts)
 
+
+def build_previous_html(meetings: list[Meeting]) -> str:
+    past = [m for m in meetings if m.is_previous]
+    parts = [STYLE.strip(), "", '<div class="kfmca">']
     parts.append('  <section aria-labelledby="previous-meetings">')
     parts.append('    <h2 id="previous-meetings">Previous meetings</h2>')
     parts.append('    <div class="kfmca-grid">')
@@ -786,7 +792,7 @@ def main() -> None:
     parser.add_argument(
         "--skip-build",
         action="store_true",
-        help="Only sync/check filenames; do not write SCHEDULE.md / schedule.html",
+        help="Only sync/check filenames; do not write the schedule outputs",
     )
     args = parser.parse_args()
     today = date.fromisoformat(args.today) if args.today else None
@@ -806,8 +812,10 @@ def main() -> None:
 
     OUT_MD.write_text(build_schedule_md(page, meetings), encoding="utf-8")
     OUT_HTML.write_text(build_schedule_html(page, meetings), encoding="utf-8")
+    OUT_PREVIOUS_HTML.write_text(build_previous_html(meetings), encoding="utf-8")
     print(
-        f"Wrote {OUT_MD.relative_to(ROOT)} and {OUT_HTML.relative_to(ROOT)} "
+        f"Wrote {OUT_MD.relative_to(ROOT)}, {OUT_HTML.relative_to(ROOT)}, "
+        f"and {OUT_PREVIOUS_HTML.relative_to(ROOT)} "
         f"({len(meetings)} meetings)"
     )
 

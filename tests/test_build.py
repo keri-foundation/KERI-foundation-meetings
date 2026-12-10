@@ -40,20 +40,21 @@ meeting_id: "12345"
                 page, upcoming = build.load_all(today=date(2026, 12, 8))
                 _, past = build.load_all(today=date(2026, 12, 9))
 
-            for renderer in (build.build_schedule_md, build.build_schedule_html):
-                before = renderer(page, upcoming)
-                after = renderer(page, past)
+            for name, before, after in (
+                ("markdown", build.build_schedule_md(page, upcoming), build.build_schedule_md(page, past)),
+                ("html", build.build_schedule_html(page, upcoming), build.build_previous_html(past)),
+            ):
                 for detail in (
                     "Working group", "Mountain Time", "1 PM", "Eastern Time",
                     "3 PM", "Central Europe (CET)", "21:00", "1 hour",
                     "A topic", "https://example.com/topic", "Meeting notes",
                     "https://example.com/join?a=1", "12345",
                 ):
-                    with self.subTest(renderer=renderer.__name__, detail=detail):
+                    with self.subTest(renderer=name, detail=detail):
                         self.assertIn(detail, before)
                         self.assertIn(detail, after)
-            self.assertIn("https://example.com/join?a=1&amp;b=2", build.build_schedule_html(page, past))
-            self.assertIn("kfmca-card--no-image", build.build_schedule_html(page, past))
+            self.assertIn("https://example.com/join?a=1&amp;b=2", build.build_previous_html(past))
+            self.assertIn("kfmca-card--no-image", build.build_previous_html(past))
 
     def test_past_dates_are_archived_without_losing_cancelled_status(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -96,11 +97,11 @@ topic_url: https://example.com/{name}
                 next(m.status for m in meetings if m.title == "cancelled meeting"),
                 "cancelled",
             )
-            for output, divider in (
-                (build.build_schedule_md(page, meetings), "## Previous meetings"),
-                (build.build_schedule_html(page, meetings), '<h2 id="previous-meetings">'),
+            md_upcoming, md_previous = build.build_schedule_md(page, meetings).split("## Previous meetings", 1)
+            for upcoming, previous in (
+                (md_upcoming, md_previous),
+                (build.build_schedule_html(page, meetings), build.build_previous_html(meetings)),
             ):
-                upcoming, previous = output.split(divider, 1)
                 for title in (
                     "past meeting", "cancelled meeting", "note meeting", "manually-past meeting"
                 ):
@@ -112,6 +113,8 @@ topic_url: https://example.com/{name}
                 self.assertIn("Cancelled", previous)
                 self.assertIn("Details for cancelled", previous)
                 self.assertIn("https://example.com/past", previous)
+            self.assertNotIn('id="previous-meetings"', build.build_schedule_html(page, meetings))
+            self.assertNotIn('id="upcoming-meetings"', build.build_previous_html(meetings))
 
 
 class MeetingDirectoryTests(unittest.TestCase):
