@@ -491,13 +491,19 @@ def render_upcoming_card(m: Meeting) -> str:
         bits.append("        <p>\n          " + "<br>\n          ".join(meta_parts) + "\n        </p>")
     bits.append("        </div>")
     if m.join_url:
+        join_label = m.join_label or "Join meeting"
+        button_label = {
+            "Join meeting": "Join",
+            "Register to access the meeting link": "Register",
+        }.get(join_label, join_label)
+        title_attr = f' title="{esc(join_label)}"' if button_label != join_label else ""
         bits.extend([
-            f'        <a class="kfmca-join" href="{esc(m.join_url)}">',
+            f'        <a class="kfmca-join" href="{esc(m.join_url)}"{title_attr}>',
             '          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">',
             '            <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" '
             'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
             "          </svg>",
-            f'          <span>{esc(m.join_label or "Join meeting")}</span>',
+            f'          <span>{esc(button_label)}</span>',
             f'          <span class="kfmca-visually-hidden">: {esc(m.title)}, '
             f'{esc(weekday_long(m.date))}</span>',
             "        </a>",

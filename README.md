@@ -50,7 +50,7 @@ See [`meetings/TEMPLATE.md`](meetings/TEMPLATE.md). Required:
 
 Optional: `slug`, `topic`, `topic_url`, `speakers`, `organisation`, `recording_url`, `image`, `notes`, `join_url`, `join_label`, `meeting_id`.
 
-Use `join_url` for any meeting service; its displayed label defaults to "Join meeting". Set `join_label` when the URL is for registration or meeting details rather than a direct join link.
+Use `join_url` for any meeting service. Upcoming buttons display `Join` for the default `Join meeting` label and `Register` for `Register to access the meeting link`; the original phrase is retained in the button's `title` attribute. Other custom `join_label` values display unchanged.
 
 Past KFMCA cards use `speakers`, `organisation`, `topic`, `recording_url`, and `image`.
 The `image` mapping uses a single `src` URL, plus `alt`, `width`, and `height`; no responsive-image metadata is needed.

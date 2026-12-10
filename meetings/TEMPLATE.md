@@ -23,7 +23,7 @@ image:
   height: 576
 notes: Optional freeform note (DST warning, cancellation reason, …)
 join_url: ""
-join_label: ""         # optional; defaults to "Join meeting"
+join_label: ""         # optional; the default button label is "Join"
 meeting_id: ""
 ---
 

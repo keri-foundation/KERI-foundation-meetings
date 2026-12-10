@@ -256,18 +256,26 @@ class MeetingLinkTests(unittest.TestCase):
 
         output = build.render_upcoming_card(meeting)
         self.assertIn(
-            '<a class="kfmca-join" href="https://example.com/join?a=1&amp;b=2">', output
+            '<a class="kfmca-join" href="https://example.com/join?a=1&amp;b=2" '
+            'title="Join meeting">',
+            output,
         )
-        self.assertIn('<span>Join meeting</span>', output)
+        self.assertIn('<span>Join</span>', output)
         self.assertIn('<svg aria-hidden="true" focusable="false"', output)
         self.assertIn(': Working group, Friday, Jan 1, 2027</span>', output)
         self.assertEqual(output.count('class="kfmca-join"'), 1)
         self.assertNotIn("Zoom", output)
 
+        meeting.join_label = "Register to access the meeting link"
+        output = build.render_upcoming_card(meeting)
+        self.assertIn('<span>Register</span>', output)
+        self.assertIn('title="Register to access the meeting link"', output)
+        self.assertNotIn("&amp;amp;", output)
+
         meeting.join_label = "Register & access the meeting link"
         output = build.render_upcoming_card(meeting)
         self.assertIn('<span>Register &amp; access the meeting link</span>', output)
-        self.assertNotIn("&amp;amp;", output)
+        self.assertNotIn('title="Register &amp; access the meeting link"', output)
 
         meeting.join_url = ""
         self.assertNotIn('class="kfmca-join"', build.render_upcoming_card(meeting))
