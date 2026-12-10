@@ -660,7 +660,7 @@ STYLE = """<style>
   .kfmca .kfmca-card-title { margin: 0; font-size: 1.05rem; line-height: 1.3; }
   .kfmca .kfmca-join {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    align-self: flex-start; margin-top: auto;
+    align-self: flex-end; margin-top: auto;
     box-sizing: border-box; max-width: 100%; min-height: 44px;
     padding: 0.55rem 0.85rem; border: 1px solid #71939f; border-radius: 8px;
     background: #fff; color: #144b61; font-weight: 600; line-height: 1.25;
