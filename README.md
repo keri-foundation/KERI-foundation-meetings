@@ -47,7 +47,9 @@ See [`meetings/TEMPLATE.md`](meetings/TEMPLATE.md). Required:
 
 `start`/`end` are local to `timezone`. The build converts them to Mountain, Eastern, and Europe/Amsterdam for display. KFMCA and setup meetings usually use `"America/Denver"` because that is how the foundation publishes the public schedule; other series (e.g. KSWG) set their own zone explicitly.
 
-Optional: `slug`, `topic`, `topic_url`, `speakers`, `organisation`, `recording_url`, `image`, `notes`, `join_url`, `meeting_id`.
+Optional: `slug`, `topic`, `topic_url`, `speakers`, `organisation`, `recording_url`, `image`, `notes`, `join_url`, `join_label`, `meeting_id`.
+
+Use `join_url` for any meeting service; its displayed label defaults to "Join meeting". Set `join_label` when the URL is for registration or meeting details rather than a direct join link.
 
 Past KFMCA cards use `speakers`, `organisation`, `topic`, `recording_url`, and `image`.
 The `image` mapping uses a single `src` URL, plus `alt`, `width`, and `height`; no responsive-image metadata is needed.

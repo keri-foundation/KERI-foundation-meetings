@@ -1,4 +1,4 @@
-# Market & Community Zoom Meetups
+# Market & Community Meetings
 
 We invite you to join the Market & Community Advisory (KFMCA) meeting, scheduled once every four weeks on Tuesdays.
 
@@ -19,6 +19,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
+- Join: https://us06web.zoom.us/j/84721071832
 
 #### Tuesday, Dec 22, 2026
 
@@ -31,10 +32,11 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
 
 #### Tuesday, Dec 22, 2026
 
-- **Cancelled:** KERI Foundation Market & Community Advisory Zoom Meeting — because of Christmas time
+- **Cancelled:** KERI Foundation Market & Community Advisory Meeting — because of Christmas time
 
 #### Tuesday, Dec 29, 2026
 
@@ -47,12 +49,13 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
+- Join: https://us06web.zoom.us/j/84721071832
 
 ### Agenda 2027
 
 #### Tuesday, Jan 12, 2027
 
-- **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
 
 | Time zone | Time |
 | --- | --- |
@@ -62,6 +65,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 1 hour |
 
 - Topic: [URNs based on KERI – Carly Huitema](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-2027)
+- Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
 
 #### Tuesday, Jan 26, 2027
 
@@ -74,6 +78,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 17:00 |
 | Duration | 30 minutes |
 
+- Join: https://keri.foundation/membership/
 
 #### Tuesday, Jan 26, 2027
 
@@ -89,7 +94,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, Feb 9, 2027
 
-- **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
 
 | Time zone | Time |
 | --- | --- |
@@ -99,6 +104,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 1 hour |
 
 - Topic: [KERISuite Knowledge Base – Mark Scott](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Feb-9-2027)
+- Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
 
 #### Tuesday, Feb 23, 2027
 
@@ -111,6 +117,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 17:00 |
 | Duration | 30 minutes |
 
+- Join: https://keri.foundation/membership/
 
 #### Tuesday, Feb 23, 2027
 
@@ -126,7 +133,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, Mar 9, 2027
 
-- **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
 
 | Time zone | Time |
 | --- | --- |
@@ -136,6 +143,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 1 hour |
 
 - Topic: [TBD](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-March-9-2027)
+- Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
 
 #### Tuesday, Mar 23, 2027
 
@@ -148,6 +156,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 16:00 |
 | Duration | 30 minutes |
 
+- Join: https://keri.foundation/membership/
 - Notes: Beware: Summertime in the US, not yet in Europe
 
 #### Tuesday, Mar 23, 2027
@@ -164,7 +173,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, Apr 6, 2027
 
-- **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
 
 | Time zone | Time |
 | --- | --- |
@@ -174,6 +183,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 1 hour |
 
 - Topic: TBD
+- Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
 - Notes: Back to normal, European continent now also in Summertime
 
 #### Tuesday, Apr 20, 2027
@@ -187,6 +197,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CEST) | 17:00 |
 | Duration | 30 minutes |
 
+- Join: https://keri.foundation/membership/
 
 #### Tuesday, Apr 20, 2027
 
@@ -202,7 +213,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, May 4, 2027
 
-- **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
 
 | Time zone | Time |
 | --- | --- |
@@ -212,6 +223,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 1 hour |
 
 - Topic: TBD
+- Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
 
 #### Tuesday, May 18, 2027
 
@@ -224,6 +236,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CEST) | 17:00 |
 | Duration | 30 minutes |
 
+- Join: https://keri.foundation/membership/
 
 #### Tuesday, May 18, 2027
 
@@ -239,7 +252,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, Jun 1, 2027
 
-- **KERI Foundation Market & Community Advisory Zoom Meeting** (`kfmca`)
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
 
 | Time zone | Time |
 | --- | --- |
@@ -249,6 +262,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 1 hour |
 
 - Topic: TBD
+- Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
 
 #### Tuesday, Jun 15, 2027
 
@@ -261,6 +275,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CEST) | 17:00 |
 | Duration | 30 minutes |
 
+- Join: https://keri.foundation/membership/
 
 #### Tuesday, Jun 15, 2027
 
@@ -317,7 +332,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### November 24th, 2026
 
-- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+- **Meeting:** KERI Foundation Market & Community Advisory Meeting
 
 | Time zone | Time |
 | --- | --- |
@@ -333,7 +348,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### July 7th, 2026
 
-- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+- **Meeting:** KERI Foundation Market & Community Advisory Meeting
 
 | Time zone | Time |
 | --- | --- |
@@ -349,7 +364,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### June 9th, 2026
 
-- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+- **Meeting:** KERI Foundation Market & Community Advisory Meeting
 
 | Time zone | Time |
 | --- | --- |
@@ -364,7 +379,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### May 12th, 2026
 
-- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+- **Meeting:** KERI Foundation Market & Community Advisory Meeting
 
 | Time zone | Time |
 | --- | --- |
@@ -380,7 +395,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### March 17th, 2026
 
-- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+- **Meeting:** KERI Foundation Market & Community Advisory Meeting
 
 | Time zone | Time |
 | --- | --- |
@@ -397,7 +412,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### February 17th, 2026
 
-- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+- **Meeting:** KERI Foundation Market & Community Advisory Meeting
 
 | Time zone | Time |
 | --- | --- |
@@ -414,7 +429,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### January 20th, 2026
 
-- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+- **Meeting:** KERI Foundation Market & Community Advisory Meeting
 
 | Time zone | Time |
 | --- | --- |
@@ -431,7 +446,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### November 25th, 2025
 
-- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+- **Meeting:** KERI Foundation Market & Community Advisory Meeting
 
 | Time zone | Time |
 | --- | --- |
@@ -448,7 +463,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### October 28th, 2025
 
-- **Meeting:** KERI Foundation Market & Community Advisory Zoom Meeting
+- **Meeting:** KERI Foundation Market & Community Advisory Meeting
 
 | Time zone | Time |
 | --- | --- |

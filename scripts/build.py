@@ -70,6 +70,7 @@ class Meeting:
     image: dict = field(default_factory=dict)
     notes: str = ""
     join_url: str = ""
+    join_label: str = ""
     meeting_id: str = ""
     body: str = ""
     slug: str = ""
@@ -188,6 +189,7 @@ def load_meeting(path: Path) -> Meeting:
         image={k: v for k, v in image.items() if v not in (None, "")},
         notes=str(data.get("notes") or "").strip(),
         join_url=str(data.get("join_url") or "").strip(),
+        join_label=str(data.get("join_label") or "").strip(),
         meeting_id=str(data.get("meeting_id") or "").strip(),
         body=body,
         slug=slug,
@@ -471,7 +473,7 @@ def render_upcoming_card(m: Meeting) -> str:
         else:
             meta_parts.append(f"Topic: {esc(m.topic)}")
     if m.join_url:
-        label = "Join via Linux Foundation Zoom" if "linuxfoundation" in m.join_url else "Join via Zoom"
+        label = esc(m.join_label or "Join meeting")
         meta_parts.append(f'<a href="{esc(m.join_url)}">{esc(label)}</a>')
     if m.meeting_id:
         meta_parts.append(f"Meeting ID: {esc(m.meeting_id)}")
@@ -536,8 +538,11 @@ def render_past_card(m: Meeting) -> str:
         )
         lines.append(f"            <dd>{topic}</dd>")
     if m.join_url:
-        lines.append("            <dt>Join</dt>")
-        lines.append(f'            <dd><a href="{esc(m.join_url)}">Join meeting</a></dd>')
+        lines.append(f"            <dt>{esc(m.join_label or 'Join')}</dt>")
+        lines.append(
+            f'            <dd><a href="{esc(m.join_url)}">'
+            f'{esc(m.join_label or "Join meeting")}</a></dd>'
+        )
     if m.meeting_id:
         lines.append("            <dt>Meeting ID</dt>")
         lines.append(f"            <dd>{esc(m.meeting_id)}</dd>")
@@ -710,8 +715,8 @@ def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
         parts.append("")
 
     calendar_url = page.get("calendar_url") or ""
-    zoom_url = page.get("zoom_url") or ""
-    if calendar_url or zoom_url:
+    meeting_url = page.get("meeting_url") or ""
+    if calendar_url or meeting_url:
         parts.append('  <div class="kfmca-ctas">')
         if calendar_url:
             parts.append("    <p>")
@@ -721,12 +726,12 @@ def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
                 "Google Calendar</a> and feel free to join whenever you like!</strong>"
             )
             parts.append("    </p>")
-        if zoom_url:
+        if meeting_url:
             parts.append("    <p>")
             parts.append(
-                "      <strong>Or join the meetings via this direct "
-                f'<a href="{esc(zoom_url)}" target="_blank" rel="noreferrer noopener">'
-                "Zoom link</a>.</strong>"
+                "      <strong>Or join the meetings using this direct "
+                f'<a href="{esc(meeting_url)}" target="_blank" rel="noreferrer noopener">'
+                "meeting link</a>.</strong>"
             )
             parts.append("    </p>")
         parts.append("  </div>")

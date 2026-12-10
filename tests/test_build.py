@@ -189,5 +189,42 @@ class MeetingStyleTests(unittest.TestCase):
         self.assertEqual(len(set(colors)), len(series))
 
 
+class MeetingLinkTests(unittest.TestCase):
+    def test_upcoming_card_uses_generic_join_label_or_custom_label(self):
+        meeting = build.Meeting(
+            path=Path("meeting.md"),
+            series="other",
+            title="Working group",
+            date=date(2027, 1, 1),
+            start=build.parse_hhmm("09:00", "start"),
+            end=build.parse_hhmm("10:00", "end"),
+            timezone="America/Denver",
+            status="upcoming",
+            join_url="https://example.com/join",
+        )
+
+        output = build.render_upcoming_card(meeting)
+        self.assertIn(
+            '<a href="https://example.com/join">Join meeting</a>', output
+        )
+        self.assertNotIn("Zoom", output)
+
+        meeting.join_label = "Register to access the meeting link"
+        output = build.render_upcoming_card(meeting)
+        self.assertIn(
+            '<a href="https://example.com/join">'
+            "Register to access the meeting link</a>",
+            output,
+        )
+
+    def test_page_meeting_link_has_service_neutral_label(self):
+        output = build.build_schedule_html(
+            {"meeting_url": "https://example.com/meeting"}, []
+        )
+
+        self.assertIn(">meeting link</a>", output)
+        self.assertNotIn("Zoom link", output)
+
+
 if __name__ == "__main__":
     unittest.main()
