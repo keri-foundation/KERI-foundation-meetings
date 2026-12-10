@@ -47,6 +47,7 @@ SERIES_CLASS = {
     "implementers": "kfmca-card--implementers",
     "didwebs": "kfmca-card--didwebs",
     "advisory": "kfmca-card--advisory",
+    "general-announcement": "kfmca-card--general-announcement",
 }
 
 REQUIRED_FIELDS = ("series", "title", "date", "start", "end", "timezone", "status")
@@ -80,6 +81,10 @@ class Meeting:
     @property
     def series_class(self) -> str:
         return SERIES_CLASS.get(self.series, "")
+
+    @property
+    def filter_title(self) -> str:
+        return "General announcement" if self.series == "general-announcement" else self.title
 
     @property
     def sort_key(self) -> tuple:
@@ -454,7 +459,7 @@ def render_upcoming_card(m: Meeting) -> str:
     if m.series_class:
         classes.append(m.series_class)
     bits = [
-        f'      <article class="{" ".join(classes)}">',
+        f'      <article class="{" ".join(classes)}" data-meeting-title="{esc(m.filter_title)}">',
         '        <div class="kfmca-card-schedule">',
         f'        <h4><time datetime="{m.date.isoformat()}">{esc(weekday_long(m.date))}</time></h4>',
     ]
@@ -529,7 +534,7 @@ def render_past_card(m: Meeting) -> str:
         heading = f'          <time datetime="{m.date.isoformat()}">{esc(label)}</time>'
 
     lines = [
-        f'      <article class="{" ".join(classes)}">',
+        f'      <article class="{" ".join(classes)}" data-meeting-title="{esc(m.filter_title)}">',
         '        <div class="kfmca-past-schedule">',
         "        <h3>",
         heading,
@@ -591,182 +596,10 @@ def render_past_card(m: Meeting) -> str:
     return "\n".join(lines)
 
 
-STYLE = """<style>
-  .kfmca {
-    --kfmca-border: #d9dde3;
-    --kfmca-bg: #f7f8fa;
-    --kfmca-muted: #5b6470;
-    --kfmca-radius: 10px;
-    --kfmca-gap: 1.25rem;
-    --kfmca-kfmca-bg: #e7f4ec;
-    --kfmca-kfmca-border: #c5dfd0;
-    --kfmca-setup-bg: #e8f0fa;
-    --kfmca-setup-border: #c5d4ea;
-    --kfmca-management-bg: #f0eafa;
-    --kfmca-management-border: #d8c8ed;
-    --kfmca-kswg-bg: #fff4df;
-    --kfmca-kswg-border: #eed9a8;
-    --kfmca-implementers-bg: #e3f3f5;
-    --kfmca-implementers-border: #b9dce1;
-    --kfmca-didwebs-bg: #fae9ef;
-    --kfmca-didwebs-border: #eac5d1;
-    --kfmca-advisory-bg: #fbeadf;
-    --kfmca-advisory-border: #edc9ad;
-    box-sizing: border-box;
-    width: min(80rem, calc(100vw - 3rem));
-    max-width: none;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .kfmca > p {
-    margin: 0.55rem 0;
-    line-height: 1.45;
-    max-width: 48rem;
-  }
-  .kfmca details,
-  .kfmca .kfmca-ctas { max-width: 48rem; }
-  .kfmca h2 {
-    margin: 1.35rem 0 0.35rem;
-    line-height: 1.2;
-  }
-  .kfmca h3 {
-    margin: 0.85rem 0 0.3rem;
-    line-height: 1.2;
-    font-size: 1.05rem;
-  }
-  .kfmca .kfmca-ctas { display: grid; gap: 0.4rem; margin: 1rem 0 0.25rem; }
-  .kfmca .kfmca-ctas p {
-    margin: 0; padding: 0.55rem 0.8rem; border: 1px solid var(--kfmca-border);
-    border-radius: var(--kfmca-radius); background: var(--kfmca-bg); text-align: center;
-    line-height: 1.35;
-  }
-  .kfmca .kfmca-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: var(--kfmca-gap);
-    margin: 0.35rem 0 1.25rem;
-  }
-  .kfmca .kfmca-card {
-    box-sizing: border-box; width: 100%; max-width: 30rem; min-width: 0;
-    margin: 0; padding: 0.7rem 0.85rem; border: 1px solid var(--kfmca-border);
-    border-radius: var(--kfmca-radius); background: #fff;
-  }
-  .kfmca .kfmca-card--upcoming {
-    display: flex; flex-direction: column; gap: 0.75rem;
-  }
-  .kfmca .kfmca-card-schedule,
-  .kfmca .kfmca-card-content { min-width: 0; }
-  .kfmca .kfmca-card-title { margin: 0; font-size: 1.05rem; line-height: 1.3; }
-  .kfmca .kfmca-join {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    align-self: flex-end; margin-top: auto;
-    box-sizing: border-box; max-width: 100%; min-height: 44px;
-    padding: 0.55rem 0.85rem; border: 1px solid #71939f; border-radius: 8px;
-    background: #fff; color: #144b61; font-weight: 600; line-height: 1.25;
-    text-decoration: none; overflow-wrap: anywhere;
-  }
-  .kfmca .kfmca-join:hover { background: #e8f1f3; color: #0c3546; }
-  .kfmca .kfmca-join:focus-visible { outline: 3px solid #144b61; outline-offset: 3px; }
-  .kfmca .kfmca-join svg { flex: 0 0 1.1rem; width: 1.1rem; height: 1.1rem; }
-  .kfmca .kfmca-visually-hidden {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-  }
-  .kfmca .kfmca-card--kfmca {
-    background: var(--kfmca-kfmca-bg); border-color: var(--kfmca-kfmca-border);
-  }
-  .kfmca .kfmca-card--setup {
-    background: var(--kfmca-setup-bg); border-color: var(--kfmca-setup-border);
-  }
-  .kfmca .kfmca-card--management {
-    background: var(--kfmca-management-bg); border-color: var(--kfmca-management-border);
-  }
-  .kfmca .kfmca-card--kswg {
-    background: var(--kfmca-kswg-bg); border-color: var(--kfmca-kswg-border);
-  }
-  .kfmca .kfmca-card--implementers {
-    background: var(--kfmca-implementers-bg); border-color: var(--kfmca-implementers-border);
-  }
-  .kfmca .kfmca-card--didwebs {
-    background: var(--kfmca-didwebs-bg); border-color: var(--kfmca-didwebs-border);
-  }
-  .kfmca .kfmca-card--advisory {
-    background: var(--kfmca-advisory-bg); border-color: var(--kfmca-advisory-border);
-  }
-  .kfmca .kfmca-card--past { padding: 0; overflow: hidden; }
-  .kfmca .kfmca-card h3, .kfmca .kfmca-card h4 {
-    margin: 0; font-size: 1rem; line-height: 1.25; font-weight: 600;
-  }
-  .kfmca .kfmca-card h4 { color: var(--kfmca-muted); font-size: 0.92rem; font-weight: 600; }
-  .kfmca .kfmca-card-schedule > h4,
-  .kfmca .kfmca-past-schedule > h3 {
-    display: inline-block;
-    margin: 0 0 0.45rem;
-    padding: 0.25rem 0.55rem;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.82);
-    color: #144b61;
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.25;
-  }
-  .kfmca .kfmca-past-schedule > h3 a { color: inherit; }
-  .kfmca .kfmca-card p { margin: 0.2rem 0 0; line-height: 1.35; }
-  .kfmca .kfmca-card figure { margin: 0; }
-  .kfmca .kfmca-card img { display: block; width: 100%; height: auto; }
-  .kfmca .kfmca-past-schedule { min-width: 0; padding: 0.7rem 0.85rem 0; }
-  .kfmca .kfmca-past-schedule h3 { margin: 0; }
-  .kfmca .kfmca-card-body { min-width: 0; padding: 0.55rem 0.85rem 0.75rem; }
-  .kfmca .kfmca-times {
-    display: grid;
-    gap: 0.05rem;
-    width: max-content;
-    max-width: 100%;
-    margin: 0.35rem 0 0;
-  }
-  .kfmca .kfmca-time {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 0.85rem;
-    align-items: baseline;
-    margin: 0;
-    padding: 0;
-    line-height: 1.25;
-    font-size: 0.95rem;
-  }
-  .kfmca .kfmca-zone,
-  .kfmca .kfmca-when {
-    margin: 0;
-    padding: 0;
-    line-height: 1.25;
-  }
-  .kfmca .kfmca-zone { color: var(--kfmca-muted); font-weight: 600; }
-  .kfmca .kfmca-when { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .kfmca .kfmca-duration {
-    margin: 0.28rem 0 0;
-    padding: 0;
-    color: var(--kfmca-muted);
-    font-size: 0.82rem;
-    line-height: 1.3;
-  }
-  .kfmca .kfmca-card dl {
-    display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.15rem 0.65rem; margin: 0.35rem 0 0;
-    line-height: 1.3;
-  }
-  .kfmca .kfmca-card dt,
-  .kfmca .kfmca-card dd {
-    min-width: 0; margin: 0; padding: 0; line-height: 1.3; overflow-wrap: anywhere;
-  }
-  .kfmca .kfmca-card dt { color: var(--kfmca-muted); font-weight: 600; }
-</style>
-"""
-
-
 def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
     upcoming = [m for m in meetings if not m.is_previous]
 
-    parts = [STYLE.strip(), "", '<div class="kfmca">']
+    parts = ['<div class="kfmca">']
     for para in page.get("intro") or []:
         parts.append(f"  <p>{esc(para)}</p>")
         parts.append("")
@@ -824,7 +657,7 @@ def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
 
 def build_previous_html(meetings: list[Meeting]) -> str:
     past = [m for m in meetings if m.is_previous]
-    parts = [STYLE.strip(), "", '<div class="kfmca">']
+    parts = ['<div class="kfmca">']
     parts.append('  <section aria-labelledby="previous-meetings">')
     parts.append('    <h2 id="previous-meetings">Previous meetings</h2>')
     parts.append('    <div class="kfmca-grid">')

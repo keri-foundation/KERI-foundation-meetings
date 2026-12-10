@@ -1,5 +1,6 @@
 ---
-series: kfmca
+series: general-announcement
+slug: general-announcement
 title: KERI Foundation Market & Community Advisory Meeting
 date: "2026-12-22"
 start: "09:00"

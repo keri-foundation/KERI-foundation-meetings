@@ -1,4 +1,3 @@
-import re
 import tempfile
 import unittest
 from datetime import date
@@ -152,7 +151,7 @@ slug: nested
 
 
 class MeetingStyleTests(unittest.TestCase):
-    def test_each_meeting_series_has_a_distinct_card_color(self):
+    def test_each_meeting_series_retains_its_card_class(self):
         series = (
             "kfmca",
             "setup",
@@ -161,6 +160,7 @@ class MeetingStyleTests(unittest.TestCase):
             "implementers",
             "didwebs",
             "advisory",
+            "general-announcement",
         )
         meetings = [
             build.Meeting(
@@ -177,19 +177,57 @@ class MeetingStyleTests(unittest.TestCase):
         ]
 
         output = build.build_schedule_html({}, meetings)
-        colors = []
-
         for name in series:
             with self.subTest(series=name):
                 self.assertIn(f'class="kfmca-card kfmca-card--upcoming kfmca-card--{name}"', output)
-                self.assertIn(f".kfmca .kfmca-card--{name} {{", output)
-                color = re.search(
-                    rf"--kfmca-{name}-bg: (#[0-9a-f]{{6}});", output
-                )
-                self.assertIsNotNone(color)
-                colors.append(color.group(1))
 
-        self.assertEqual(len(set(colors)), len(series))
+
+class MeetingFilterTests(unittest.TestCase):
+    def test_announcements_have_their_own_filter_label_and_preserve_the_message(self):
+        meeting = build.Meeting(
+            path=Path("announcement.md"),
+            series="general-announcement",
+            title="KERI Foundation Market & Community Advisory Meeting",
+            date=date(2026, 12, 22),
+            start=build.parse_hhmm("09:00", "start"),
+            end=build.parse_hhmm("10:00", "end"),
+            timezone="America/Denver",
+            status="cancelled",
+            notes="because of Christmas time",
+        )
+        for render in (build.render_upcoming_card, build.render_past_card):
+            with self.subTest(renderer=render.__name__):
+                output = render(meeting)
+                self.assertIn('data-meeting-title="General announcement"', output)
+                self.assertIn("kfmca-card--general-announcement", output)
+                self.assertIn("Community Advisory Meeting", output)
+                self.assertIn("because of Christmas time", output)
+                self.assertNotIn("kfmca-card--kfmca", output)
+        self.assertIn(
+            "NO KERI Foundation Market &amp; Community Advisory Meeting, because of Christmas time",
+            build.render_upcoming_card(meeting),
+        )
+
+    def test_title_metadata_is_escaped_and_independent_of_cancellation_text(self):
+        meeting = build.Meeting(
+            path=Path("meeting.md"),
+            series="other",
+            title='Working group & "Review"',
+            date=date(2027, 1, 1),
+            start=build.parse_hhmm("09:00", "start"),
+            end=build.parse_hhmm("10:00", "end"),
+            timezone="America/Denver",
+            status="cancelled",
+            notes="No meeting this week",
+        )
+        for render in (build.render_upcoming_card, build.render_past_card):
+            with self.subTest(renderer=render.__name__):
+                output = render(meeting)
+                self.assertIn(
+                    'data-meeting-title="Working group &amp; &quot;Review&quot;"',
+                    output,
+                )
+                self.assertIn("No meeting this week", output)
 
 
 class MeetingLayoutTests(unittest.TestCase):
@@ -210,7 +248,7 @@ class MeetingLayoutTests(unittest.TestCase):
         date_label = output.index('datetime="2027-01-01"')
         times = output.index('class="kfmca-times"')
         details = output.index('class="kfmca-card-content"')
-        title = output.index("Working group")
+        title = output.index("Working group", details)
         self.assertLess(schedule, date_label)
         self.assertLess(date_label, times)
         self.assertLess(times, details)
@@ -233,7 +271,7 @@ class MeetingLayoutTests(unittest.TestCase):
         date_label = output.index('datetime="2026-12-01"')
         times = output.index('class="kfmca-times"')
         details = output.index('class="kfmca-card-body"')
-        title = output.index("Working group")
+        title = output.index("Working group", details)
         self.assertLess(schedule, date_label)
         self.assertLess(date_label, times)
         self.assertLess(times, details)

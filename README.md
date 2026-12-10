@@ -39,7 +39,7 @@ See [`meetings/TEMPLATE.md`](meetings/TEMPLATE.md). Required:
 
 | Field | Values |
 | --- | --- |
-| `series` | `kfmca`, `setup`, `management`, `kswg`, `implementers`, `didwebs`, `advisory`, `other` |
+| `series` | `kfmca`, `setup`, `management`, `kswg`, `implementers`, `didwebs`, `advisory`, `general-announcement`, `other` |
 | `title` | Display title |
 | `date` | `"YYYY-MM-DD"` (always double-quoted) |
 | `start` / `end` | `"HH:MM"` wall clock in `timezone` (always double-quoted) |
@@ -49,6 +49,10 @@ See [`meetings/TEMPLATE.md`](meetings/TEMPLATE.md). Required:
 `start`/`end` are local to `timezone`. The build converts them to Mountain, Eastern, and Europe/Amsterdam for display. KFMCA and setup meetings usually use `"America/Denver"` because that is how the foundation publishes the public schedule; other series (e.g. KSWG) set their own zone explicitly.
 
 Optional: `slug`, `topic`, `topic_url`, `speakers`, `organisation`, `recording_url`, `image`, `notes`, `join_url`, `join_label`, `meeting_id`.
+
+Use `series: general-announcement` for general notices. These cards have their own color and are grouped under **General announcement** in the title filter, while their displayed title, cancellation wording, and notes are preserved.
+
+The January-June 2027 KSWG entries recur every four weeks from December 8, 2026, at 15:00-16:00 America/New_York. The published title remains **KERI Suite (KSWG) Monthly NAEU**; these dates are not a second-Tuesday monthly recurrence.
 
 Use `join_url` for any meeting service. Upcoming buttons display `Join` for the default `Join meeting` label and `Register` for `Register to access the meeting link`; the original phrase is retained in the button's `title` attribute. Other custom `join_label` values display unchanged.
 
@@ -82,6 +86,8 @@ https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/sch
 https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule-previous.html
 ```
 
-Use `#keri-foundation-meetings` for upcoming meetings and `#keri-foundation-meetings-previous` for previous meetings. Styles are embedded in both fragments.
+Use `#keri-foundation-meetings` for upcoming meetings and `#keri-foundation-meetings-previous` for previous meetings. The website's `custom/js/modules/meetings-schedule.js` loads the fragments and adds a separate meeting-title dropdown to each list, defaulting to **All meetings**. Selecting a title hides other cards and empty agenda years; a live count reports the number shown. Cancelled meetings retain their original title for filtering.
+
+Styles live in the website repository at `custom/css/_meetings-schedule.css`, imported by `custom/css/index.css`; fragments no longer embed CSS. Deploy the website CSS before publishing rebuilt fragments. Cards include escaped `data-meeting-title` metadata for the filter.
 
 The schedule uses a responsive CSS grid within an 80rem-wide section. Each meeting card is capped at 30rem; columns adapt to the available space and collapse to one on narrow screens. Dates and times remain grouped within each card.

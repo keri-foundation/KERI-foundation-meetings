@@ -53,6 +53,21 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### Agenda 2027
 
+#### Tuesday, Jan 5, 2027
+
+- **KERI Suite (KSWG) Monthly NAEU** (`kswg`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 1 PM |
+| Eastern Time | 3 PM |
+| Central Europe (CET) | 21:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+- Meeting ID: 99405083548
+- Notes: Every four weeks
+
 #### Tuesday, Jan 12, 2027
 
 - **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
@@ -92,6 +107,21 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 30 minutes |
 
 
+#### Tuesday, Feb 2, 2027
+
+- **KERI Suite (KSWG) Monthly NAEU** (`kswg`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 1 PM |
+| Eastern Time | 3 PM |
+| Central Europe (CET) | 21:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+- Meeting ID: 99405083548
+- Notes: Every four weeks
+
 #### Tuesday, Feb 9, 2027
 
 - **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
@@ -130,6 +160,21 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 17:30 |
 | Duration | 30 minutes |
 
+
+#### Tuesday, Mar 2, 2027
+
+- **KERI Suite (KSWG) Monthly NAEU** (`kswg`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 1 PM |
+| Eastern Time | 3 PM |
+| Central Europe (CET) | 21:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+- Meeting ID: 99405083548
+- Notes: Every four weeks
 
 #### Tuesday, Mar 9, 2027
 
@@ -171,6 +216,21 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 30 minutes |
 
 
+#### Tuesday, Mar 30, 2027
+
+- **KERI Suite (KSWG) Monthly NAEU** (`kswg`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 1 PM |
+| Eastern Time | 3 PM |
+| Central Europe (CEST) | 21:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+- Meeting ID: 99405083548
+- Notes: Every four weeks
+
 #### Tuesday, Apr 6, 2027
 
 - **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
@@ -211,6 +271,21 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 30 minutes |
 
 
+#### Tuesday, Apr 27, 2027
+
+- **KERI Suite (KSWG) Monthly NAEU** (`kswg`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 1 PM |
+| Eastern Time | 3 PM |
+| Central Europe (CEST) | 21:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+- Meeting ID: 99405083548
+- Notes: Every four weeks
+
 #### Tuesday, May 4, 2027
 
 - **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
@@ -250,6 +325,21 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 30 minutes |
 
 
+#### Tuesday, May 25, 2027
+
+- **KERI Suite (KSWG) Monthly NAEU** (`kswg`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 1 PM |
+| Eastern Time | 3 PM |
+| Central Europe (CEST) | 21:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+- Meeting ID: 99405083548
+- Notes: Every four weeks
+
 #### Tuesday, Jun 1, 2027
 
 - **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
@@ -288,6 +378,21 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CEST) | 17:30 |
 | Duration | 30 minutes |
 
+
+#### Tuesday, Jun 22, 2027
+
+- **KERI Suite (KSWG) Monthly NAEU** (`kswg`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 1 PM |
+| Eastern Time | 3 PM |
+| Central Europe (CEST) | 21:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+- Meeting ID: 99405083548
+- Notes: Every four weeks
 
 ## Previous meetings
 
