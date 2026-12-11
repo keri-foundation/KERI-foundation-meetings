@@ -94,7 +94,7 @@ Styles live in the website repository at `custom/css/_meetings-schedule.css`, im
 
 The schedule uses a responsive CSS grid within an 80rem-wide section. Each meeting card is capped at 30rem; columns adapt to the available space and collapse to one on narrow screens. Dates and times remain grouped within each card.
 
-Above the agenda, `.kfmca-intro` centers the introduction, Read more disclosure, and join links. Calendar subscriptions sit in a separate, centered `.kfmca-subscriptions` panel with all-meetings links and a collapsible series list. Deploy the matching website CSS alongside these markup changes.
+Above the agenda, `.kfmca-intro` centers the block containing the introduction, Read more disclosure, and join links while keeping the text left-aligned. Calendar subscriptions sit in a separate, centered `.kfmca-subscriptions` panel with all-meetings links and a collapsible series list. Deploy the matching website CSS alongside these markup changes.
 
 ## Calendar subscription feed
 
