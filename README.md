@@ -83,8 +83,8 @@ Pull requests only `--check-names` (no auto-rename commit).
 The website loads the fragments independently from the default branch:
 
 ```text
-https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule.html
-https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule-previous.html
+https://raw.githubusercontent.com/keri-foundation/KERI-foundation-meetings/main/schedule.html
+https://raw.githubusercontent.com/keri-foundation/KERI-foundation-meetings/main/schedule-previous.html
 ```
 
 Use `#keri-foundation-meetings` for upcoming meetings and `#keri-foundation-meetings-previous` for previous meetings. The website's `custom/js/modules/meetings-schedule.js` loads the fragments and adds a separate meeting-title dropdown to each list, defaulting to **All meetings**. Selecting a title hides other cards and empty agenda years; a live count reports the number shown. Cancelled meetings retain their original title for filtering.
@@ -98,7 +98,7 @@ The schedule uses a responsive CSS grid within an 80rem-wide section. Each meeti
 The build also writes `schedule.ics`, an iCalendar (RFC 5545) feed containing every meeting from every series, past and upcoming. Anyone can subscribe to it in Google Calendar, Apple Calendar, Outlook, Thunderbird, and other calendar apps. Its permalink is `subscribe_url` in `page.yaml`:
 
 ```text
-https://raw.githubusercontent.com/kordwarshuis/KERI-foundation-meetings/main/schedule.ics
+https://raw.githubusercontent.com/keri-foundation/KERI-foundation-meetings/main/schedule.ics
 ```
 
 When `subscribe_url` is set, `schedule.html` shows subscribe links for Google Calendar, Apple Calendar/Outlook (`webcal://`), and the plain feed URL for other apps.
