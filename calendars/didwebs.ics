@@ -26,4 +26,94 @@ LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
  password=04468be4-e866-4b5a-9069-b0ddcc6e4967
 STATUS:CONFIRMED
 END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-19-didwebs@keri.foundation
+DTSTAMP:20270119T160000Z
+DTSTART:20270119T160000Z
+DTEND:20270119T170000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-16-didwebs@keri.foundation
+DTSTAMP:20270216T160000Z
+DTSTART:20270216T160000Z
+DTEND:20270216T170000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-16-didwebs@keri.foundation
+DTSTAMP:20270316T150000Z
+DTSTART:20270316T150000Z
+DTEND:20270316T160000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-13-didwebs@keri.foundation
+DTSTAMP:20270413T150000Z
+DTSTART:20270413T150000Z
+DTEND:20270413T160000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-11-didwebs@keri.foundation
+DTSTAMP:20270511T150000Z
+DTSTART:20270511T150000Z
+DTEND:20270511T160000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-08-didwebs@keri.foundation
+DTSTAMP:20270608T150000Z
+DTSTART:20270608T150000Z
+DTEND:20270608T160000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR

@@ -56,6 +56,8 @@ Use `series: general-announcement` for general notices. These cards have their o
 
 The January-June 2027 KSWG entries recur every four weeks from December 8, 2026, at 15:00-16:00 America/New_York. The published title remains **KERI Suite (KSWG) Monthly NAEU**; these dates are not a second-Tuesday monthly recurrence.
 
+Through June 2027, Implementers calls run every two weeks from January 12 at 09:00-10:00 America/Denver. KFMCA (from January 12) and Setup (from January 26) alternate after those calls at 10:00, each on a four-week cycle. Internal management follows Setup at 10:30; its meeting link is private. The did:webs and dossier meeting runs every four weeks from January 19 at 09:00-10:00 America/Denver.
+
 Use `join_url` for any meeting service. Upcoming buttons display `Join` for the default `Join meeting` label and `Register` for `Register to access the meeting link`; the original phrase is retained in the button's `title` attribute. Other custom `join_label` values display unchanged.
 
 Past KFMCA cards use `speakers`, `organisation`, `topic`, `recording_url`, and `image`.

@@ -228,10 +228,22 @@ LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-12-kfmca@keri.foundation
+UID:2027-01-12-implementers@keri.foundation
 DTSTAMP:20270112T160000Z
 DTSTART:20270112T160000Z
 DTEND:20270112T170000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-12-kfmca@keri.foundation
+DTSTAMP:20270112T170000Z
+DTSTART:20270112T170000Z
+DTEND:20270112T180000Z
 SUMMARY:KERI Foundation Market & Community Advisory Meeting
 CATEGORIES:kfmca
 DESCRIPTION:Topic: URNs based on KERI – Carly Huitema\nMore info: https:/
@@ -245,10 +257,37 @@ LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-26-setup@keri.foundation
+UID:2027-01-19-didwebs@keri.foundation
+DTSTAMP:20270119T160000Z
+DTSTART:20270119T160000Z
+DTEND:20270119T170000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-26-implementers@keri.foundation
 DTSTAMP:20270126T160000Z
 DTSTART:20270126T160000Z
-DTEND:20270126T163000Z
+DTEND:20270126T170000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-26-setup@keri.foundation
+DTSTAMP:20270126T170000Z
+DTSTART:20270126T170000Z
+DTEND:20270126T173000Z
 SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
 CATEGORIES:setup
 DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
@@ -259,9 +298,9 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-26-management@keri.foundation
-DTSTAMP:20270126T163000Z
-DTSTART:20270126T163000Z
-DTEND:20270126T170000Z
+DTSTAMP:20270126T173000Z
+DTSTART:20270126T173000Z
+DTEND:20270126T180000Z
 SUMMARY:Internal management meeting
 CATEGORIES:management
 STATUS:CONFIRMED
@@ -283,10 +322,22 @@ LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-09-kfmca@keri.foundation
+UID:2027-02-09-implementers@keri.foundation
 DTSTAMP:20270209T160000Z
 DTSTART:20270209T160000Z
 DTEND:20270209T170000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-09-kfmca@keri.foundation
+DTSTAMP:20270209T170000Z
+DTSTART:20270209T170000Z
+DTEND:20270209T180000Z
 SUMMARY:KERI Foundation Market & Community Advisory Meeting
 CATEGORIES:kfmca
 DESCRIPTION:Topic: KERISuite Knowledge Base – Mark Scott\nMore info: http
@@ -300,10 +351,37 @@ LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-23-setup@keri.foundation
+UID:2027-02-16-didwebs@keri.foundation
+DTSTAMP:20270216T160000Z
+DTSTART:20270216T160000Z
+DTEND:20270216T170000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-23-implementers@keri.foundation
 DTSTAMP:20270223T160000Z
 DTSTART:20270223T160000Z
-DTEND:20270223T163000Z
+DTEND:20270223T170000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-23-setup@keri.foundation
+DTSTAMP:20270223T170000Z
+DTSTART:20270223T170000Z
+DTEND:20270223T173000Z
 SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
 CATEGORIES:setup
 DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
@@ -314,9 +392,9 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-23-management@keri.foundation
-DTSTAMP:20270223T163000Z
-DTSTART:20270223T163000Z
-DTEND:20270223T170000Z
+DTSTAMP:20270223T173000Z
+DTSTART:20270223T173000Z
+DTEND:20270223T180000Z
 SUMMARY:Internal management meeting
 CATEGORIES:management
 STATUS:CONFIRMED
@@ -338,10 +416,22 @@ LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-09-kfmca@keri.foundation
+UID:2027-03-09-implementers@keri.foundation
 DTSTAMP:20270309T160000Z
 DTSTART:20270309T160000Z
 DTEND:20270309T170000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-09-kfmca@keri.foundation
+DTSTAMP:20270309T170000Z
+DTSTART:20270309T170000Z
+DTEND:20270309T180000Z
 SUMMARY:KERI Foundation Market & Community Advisory Meeting
 CATEGORIES:kfmca
 DESCRIPTION:Topic: TBD\nMore info: https://github.com/keri-foundation/marke
@@ -354,10 +444,37 @@ LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-23-setup@keri.foundation
+UID:2027-03-16-didwebs@keri.foundation
+DTSTAMP:20270316T150000Z
+DTSTART:20270316T150000Z
+DTEND:20270316T160000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-23-implementers@keri.foundation
 DTSTAMP:20270323T150000Z
 DTSTART:20270323T150000Z
-DTEND:20270323T153000Z
+DTEND:20270323T160000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-23-setup@keri.foundation
+DTSTAMP:20270323T160000Z
+DTSTART:20270323T160000Z
+DTEND:20270323T163000Z
 SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
 CATEGORIES:setup
 DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
@@ -368,9 +485,9 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-23-management@keri.foundation
-DTSTAMP:20270323T153000Z
-DTSTART:20270323T153000Z
-DTEND:20270323T160000Z
+DTSTAMP:20270323T163000Z
+DTSTART:20270323T163000Z
+DTEND:20270323T170000Z
 SUMMARY:Internal management meeting
 CATEGORIES:management
 STATUS:CONFIRMED
@@ -392,10 +509,22 @@ LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-06-kfmca@keri.foundation
+UID:2027-04-06-implementers@keri.foundation
 DTSTAMP:20270406T150000Z
 DTSTART:20270406T150000Z
 DTEND:20270406T160000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-06-kfmca@keri.foundation
+DTSTAMP:20270406T160000Z
+DTSTART:20270406T160000Z
+DTEND:20270406T170000Z
 SUMMARY:KERI Foundation Market & Community Advisory Meeting
 CATEGORIES:kfmca
 DESCRIPTION:Topic: TBD\nJoin meeting: https://us02web.zoom.us/j/88433014611
@@ -408,10 +537,37 @@ LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-20-setup@keri.foundation
+UID:2027-04-13-didwebs@keri.foundation
+DTSTAMP:20270413T150000Z
+DTSTART:20270413T150000Z
+DTEND:20270413T160000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-20-implementers@keri.foundation
 DTSTAMP:20270420T150000Z
 DTSTART:20270420T150000Z
-DTEND:20270420T153000Z
+DTEND:20270420T160000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-20-setup@keri.foundation
+DTSTAMP:20270420T160000Z
+DTSTART:20270420T160000Z
+DTEND:20270420T163000Z
 SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
 CATEGORIES:setup
 DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
@@ -422,9 +578,9 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-20-management@keri.foundation
-DTSTAMP:20270420T153000Z
-DTSTART:20270420T153000Z
-DTEND:20270420T160000Z
+DTSTAMP:20270420T163000Z
+DTSTART:20270420T163000Z
+DTEND:20270420T170000Z
 SUMMARY:Internal management meeting
 CATEGORIES:management
 STATUS:CONFIRMED
@@ -446,10 +602,22 @@ LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-04-kfmca@keri.foundation
+UID:2027-05-04-implementers@keri.foundation
 DTSTAMP:20270504T150000Z
 DTSTART:20270504T150000Z
 DTEND:20270504T160000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-04-kfmca@keri.foundation
+DTSTAMP:20270504T160000Z
+DTSTART:20270504T160000Z
+DTEND:20270504T170000Z
 SUMMARY:KERI Foundation Market & Community Advisory Meeting
 CATEGORIES:kfmca
 DESCRIPTION:Topic: TBD\nJoin meeting: https://us02web.zoom.us/j/88433014611
@@ -461,10 +629,37 @@ LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-18-setup@keri.foundation
+UID:2027-05-11-didwebs@keri.foundation
+DTSTAMP:20270511T150000Z
+DTSTART:20270511T150000Z
+DTEND:20270511T160000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-18-implementers@keri.foundation
 DTSTAMP:20270518T150000Z
 DTSTART:20270518T150000Z
-DTEND:20270518T153000Z
+DTEND:20270518T160000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-18-setup@keri.foundation
+DTSTAMP:20270518T160000Z
+DTSTART:20270518T160000Z
+DTEND:20270518T163000Z
 SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
 CATEGORIES:setup
 DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
@@ -475,9 +670,9 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-18-management@keri.foundation
-DTSTAMP:20270518T153000Z
-DTSTART:20270518T153000Z
-DTEND:20270518T160000Z
+DTSTAMP:20270518T163000Z
+DTSTART:20270518T163000Z
+DTEND:20270518T170000Z
 SUMMARY:Internal management meeting
 CATEGORIES:management
 STATUS:CONFIRMED
@@ -499,10 +694,22 @@ LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-06-01-kfmca@keri.foundation
+UID:2027-06-01-implementers@keri.foundation
 DTSTAMP:20270601T150000Z
 DTSTART:20270601T150000Z
 DTEND:20270601T160000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-01-kfmca@keri.foundation
+DTSTAMP:20270601T160000Z
+DTSTART:20270601T160000Z
+DTEND:20270601T170000Z
 SUMMARY:KERI Foundation Market & Community Advisory Meeting
 CATEGORIES:kfmca
 DESCRIPTION:Topic: TBD\nJoin meeting: https://us02web.zoom.us/j/88433014611
@@ -514,10 +721,37 @@ LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-06-15-setup@keri.foundation
+UID:2027-06-08-didwebs@keri.foundation
+DTSTAMP:20270608T150000Z
+DTSTART:20270608T150000Z
+DTEND:20270608T160000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-15-implementers@keri.foundation
 DTSTAMP:20270615T150000Z
 DTSTART:20270615T150000Z
-DTEND:20270615T153000Z
+DTEND:20270615T160000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-15-setup@keri.foundation
+DTSTAMP:20270615T160000Z
+DTSTART:20270615T160000Z
+DTEND:20270615T163000Z
 SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
 CATEGORIES:setup
 DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
@@ -528,9 +762,9 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-15-management@keri.foundation
-DTSTAMP:20270615T153000Z
-DTSTART:20270615T153000Z
-DTEND:20270615T160000Z
+DTSTAMP:20270615T163000Z
+DTSTART:20270615T163000Z
+DTEND:20270615T170000Z
 SUMMARY:Internal management meeting
 CATEGORIES:management
 STATUS:CONFIRMED
@@ -549,6 +783,33 @@ URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
  ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
 LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
  password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-29-implementers@keri.foundation
+DTSTAMP:20270629T150000Z
+DTSTART:20270629T150000Z
+DTEND:20270629T160000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-29-kfmca@keri.foundation
+DTSTAMP:20270629T160000Z
+DTSTART:20270629T160000Z
+DTEND:20270629T170000Z
+SUMMARY:KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:kfmca
+DESCRIPTION:Topic: TBD\nJoin meeting: https://us02web.zoom.us/j/88433014611
+ ?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
+URL:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgw
+ n.1
+LOCATION:https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTK
+ vVfgwn.1
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

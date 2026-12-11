@@ -70,7 +70,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, Jan 12, 2027
 
-- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+- **Implementers call** (`implementers`)
 
 | Time zone | Time |
 | --- | --- |
@@ -79,8 +79,47 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
+- Join: https://us06web.zoom.us/j/84721071832
+
+#### Tuesday, Jan 12, 2027
+
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CET) | 18:00 |
+| Duration | 1 hour |
+
 - Topic: [URNs based on KERI – Carly Huitema](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Jan-12-2027)
 - Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
+
+#### Tuesday, Jan 19, 2027
+
+- **did:webs and dossier meeting** (`didwebs`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+
+#### Tuesday, Jan 26, 2027
+
+- **Implementers call** (`implementers`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://us06web.zoom.us/j/84721071832
 
 #### Tuesday, Jan 26, 2027
 
@@ -88,9 +127,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CET) | 17:00 |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CET) | 18:00 |
 | Duration | 30 minutes |
 
 - Join: https://keri.foundation/membership/
@@ -101,9 +140,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9:30 AM |
-| Eastern Time | 11:30 AM |
-| Central Europe (CET) | 17:30 |
+| Mountain Time | 10:30 AM |
+| Eastern Time | 12:30 PM |
+| Central Europe (CET) | 18:30 |
 | Duration | 30 minutes |
 
 
@@ -124,7 +163,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, Feb 9, 2027
 
-- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+- **Implementers call** (`implementers`)
 
 | Time zone | Time |
 | --- | --- |
@@ -133,8 +172,47 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
+- Join: https://us06web.zoom.us/j/84721071832
+
+#### Tuesday, Feb 9, 2027
+
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CET) | 18:00 |
+| Duration | 1 hour |
+
 - Topic: [KERISuite Knowledge Base – Mark Scott](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-Feb-9-2027)
 - Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
+
+#### Tuesday, Feb 16, 2027
+
+- **did:webs and dossier meeting** (`didwebs`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+
+#### Tuesday, Feb 23, 2027
+
+- **Implementers call** (`implementers`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://us06web.zoom.us/j/84721071832
 
 #### Tuesday, Feb 23, 2027
 
@@ -142,9 +220,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CET) | 17:00 |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CET) | 18:00 |
 | Duration | 30 minutes |
 
 - Join: https://keri.foundation/membership/
@@ -155,9 +233,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9:30 AM |
-| Eastern Time | 11:30 AM |
-| Central Europe (CET) | 17:30 |
+| Mountain Time | 10:30 AM |
+| Eastern Time | 12:30 PM |
+| Central Europe (CET) | 18:30 |
 | Duration | 30 minutes |
 
 
@@ -178,7 +256,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, Mar 9, 2027
 
-- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+- **Implementers call** (`implementers`)
 
 | Time zone | Time |
 | --- | --- |
@@ -187,8 +265,47 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
+- Join: https://us06web.zoom.us/j/84721071832
+
+#### Tuesday, Mar 9, 2027
+
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CET) | 18:00 |
+| Duration | 1 hour |
+
 - Topic: [TBD](https://github.com/keri-foundation/market-community/wiki/KFMCA-Meeting-March-9-2027)
 - Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
+
+#### Tuesday, Mar 16, 2027
+
+- **did:webs and dossier meeting** (`didwebs`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 16:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+
+#### Tuesday, Mar 23, 2027
+
+- **Implementers call** (`implementers`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 16:00 |
+| Duration | 1 hour |
+
+- Join: https://us06web.zoom.us/j/84721071832
 
 #### Tuesday, Mar 23, 2027
 
@@ -196,9 +313,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CET) | 16:00 |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CET) | 17:00 |
 | Duration | 30 minutes |
 
 - Join: https://keri.foundation/membership/
@@ -210,9 +327,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9:30 AM |
-| Eastern Time | 11:30 AM |
-| Central Europe (CET) | 16:30 |
+| Mountain Time | 10:30 AM |
+| Eastern Time | 12:30 PM |
+| Central Europe (CET) | 17:30 |
 | Duration | 30 minutes |
 
 
@@ -233,7 +350,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, Apr 6, 2027
 
-- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+- **Implementers call** (`implementers`)
 
 | Time zone | Time |
 | --- | --- |
@@ -242,9 +359,48 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CEST) | 17:00 |
 | Duration | 1 hour |
 
+- Join: https://us06web.zoom.us/j/84721071832
+
+#### Tuesday, Apr 6, 2027
+
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CEST) | 18:00 |
+| Duration | 1 hour |
+
 - Topic: TBD
 - Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
 - Notes: Back to normal, European continent now also in Summertime
+
+#### Tuesday, Apr 13, 2027
+
+- **did:webs and dossier meeting** (`didwebs`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+
+#### Tuesday, Apr 20, 2027
+
+- **Implementers call** (`implementers`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://us06web.zoom.us/j/84721071832
 
 #### Tuesday, Apr 20, 2027
 
@@ -252,9 +408,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CEST) | 17:00 |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CEST) | 18:00 |
 | Duration | 30 minutes |
 
 - Join: https://keri.foundation/membership/
@@ -265,9 +421,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9:30 AM |
-| Eastern Time | 11:30 AM |
-| Central Europe (CEST) | 17:30 |
+| Mountain Time | 10:30 AM |
+| Eastern Time | 12:30 PM |
+| Central Europe (CEST) | 18:30 |
 | Duration | 30 minutes |
 
 
@@ -288,7 +444,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, May 4, 2027
 
-- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+- **Implementers call** (`implementers`)
 
 | Time zone | Time |
 | --- | --- |
@@ -297,8 +453,47 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CEST) | 17:00 |
 | Duration | 1 hour |
 
+- Join: https://us06web.zoom.us/j/84721071832
+
+#### Tuesday, May 4, 2027
+
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CEST) | 18:00 |
+| Duration | 1 hour |
+
 - Topic: TBD
 - Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
+
+#### Tuesday, May 11, 2027
+
+- **did:webs and dossier meeting** (`didwebs`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+
+#### Tuesday, May 18, 2027
+
+- **Implementers call** (`implementers`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://us06web.zoom.us/j/84721071832
 
 #### Tuesday, May 18, 2027
 
@@ -306,9 +501,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CEST) | 17:00 |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CEST) | 18:00 |
 | Duration | 30 minutes |
 
 - Join: https://keri.foundation/membership/
@@ -319,9 +514,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9:30 AM |
-| Eastern Time | 11:30 AM |
-| Central Europe (CEST) | 17:30 |
+| Mountain Time | 10:30 AM |
+| Eastern Time | 12:30 PM |
+| Central Europe (CEST) | 18:30 |
 | Duration | 30 minutes |
 
 
@@ -342,7 +537,7 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 #### Tuesday, Jun 1, 2027
 
-- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+- **Implementers call** (`implementers`)
 
 | Time zone | Time |
 | --- | --- |
@@ -351,8 +546,47 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CEST) | 17:00 |
 | Duration | 1 hour |
 
+- Join: https://us06web.zoom.us/j/84721071832
+
+#### Tuesday, Jun 1, 2027
+
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CEST) | 18:00 |
+| Duration | 1 hour |
+
 - Topic: TBD
 - Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
+
+#### Tuesday, Jun 8, 2027
+
+- **did:webs and dossier meeting** (`didwebs`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+
+#### Tuesday, Jun 15, 2027
+
+- **Implementers call** (`implementers`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://us06web.zoom.us/j/84721071832
 
 #### Tuesday, Jun 15, 2027
 
@@ -360,9 +594,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CEST) | 17:00 |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CEST) | 18:00 |
 | Duration | 30 minutes |
 
 - Join: https://keri.foundation/membership/
@@ -373,9 +607,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 9:30 AM |
-| Eastern Time | 11:30 AM |
-| Central Europe (CEST) | 17:30 |
+| Mountain Time | 10:30 AM |
+| Eastern Time | 12:30 PM |
+| Central Europe (CEST) | 18:30 |
 | Duration | 30 minutes |
 
 
@@ -393,6 +627,33 @@ In this one-hour meeting, we will discuss various business verticals and applica
 - Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
 - Meeting ID: 99405083548
 - Notes: Every four weeks
+
+#### Tuesday, Jun 29, 2027
+
+- **Implementers call** (`implementers`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
+| Duration | 1 hour |
+
+- Join: https://us06web.zoom.us/j/84721071832
+
+#### Tuesday, Jun 29, 2027
+
+- **KERI Foundation Market & Community Advisory Meeting** (`kfmca`)
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 10 AM |
+| Eastern Time | 12 PM |
+| Central Europe (CEST) | 18:00 |
+| Duration | 1 hour |
+
+- Topic: TBD
+- Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
 
 ## Previous meetings
 
