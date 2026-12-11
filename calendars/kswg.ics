@@ -1,0 +1,142 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KERI Foundation//Meetings schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:KERI Foundation: KERI Suite (KSWG) Monthly NAEU
+X-WR-CALNAME:KERI Foundation: KERI Suite (KSWG) Monthly NAEU
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+DESCRIPTION:KERI Suite (KSWG) Monthly NAEU from the KERI Foundation meeting
+  schedule.
+X-WR-CALDESC:KERI Suite (KSWG) Monthly NAEU from the KERI Foundation meetin
+ g schedule.
+BEGIN:VEVENT
+UID:2026-12-08-kswg@keri.foundation
+DTSTAMP:20261208T200000Z
+DTSTART:20261208T200000Z
+DTEND:20261208T210000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nMonthly meeting on second Tuesday every 1 month(s)
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-05-kswg@keri.foundation
+DTSTAMP:20270105T200000Z
+DTSTART:20270105T200000Z
+DTEND:20270105T210000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-02-kswg@keri.foundation
+DTSTAMP:20270202T200000Z
+DTSTART:20270202T200000Z
+DTEND:20270202T210000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-02-kswg@keri.foundation
+DTSTAMP:20270302T200000Z
+DTSTART:20270302T200000Z
+DTEND:20270302T210000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-30-kswg@keri.foundation
+DTSTAMP:20270330T190000Z
+DTSTART:20270330T190000Z
+DTEND:20270330T200000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-27-kswg@keri.foundation
+DTSTAMP:20270427T190000Z
+DTSTART:20270427T190000Z
+DTEND:20270427T200000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-25-kswg@keri.foundation
+DTSTAMP:20270525T190000Z
+DTSTART:20270525T190000Z
+DTEND:20270525T200000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-22-kswg@keri.foundation
+DTSTAMP:20270622T190000Z
+DTSTART:20270622T190000Z
+DTEND:20270622T200000Z
+SUMMARY:KERI Suite (KSWG) Monthly NAEU
+CATEGORIES:kswg
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d\nMeeting ID
+ : 99405083548\nEvery four weeks
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?passw
+ ord=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?
+ password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

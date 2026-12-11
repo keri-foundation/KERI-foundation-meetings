@@ -34,6 +34,7 @@ OUT_MD = ROOT / "SCHEDULE.md"
 OUT_HTML = ROOT / "schedule.html"
 OUT_PREVIOUS_HTML = ROOT / "schedule-previous.html"
 OUT_ICS = ROOT / "schedule.ics"
+CALENDARS_DIR = ROOT / "calendars"
 ICS_UID_DOMAIN = "keri.foundation"
 
 FILENAME_RE = re.compile(
@@ -51,6 +52,12 @@ SERIES_CLASS = {
     "didwebs": "kfmca-card--didwebs",
     "advisory": "kfmca-card--advisory",
     "general-announcement": "kfmca-card--general-announcement",
+}
+
+# Feed names for series whose meeting titles don't describe the series.
+# Other series use their most common meeting title.
+SERIES_FEED_LABEL = {
+    "general-announcement": "General announcements",
 }
 
 REQUIRED_FIELDS = ("series", "title", "date", "start", "end", "timezone", "status")
@@ -638,7 +645,7 @@ def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
             )
             parts.append("    </p>")
         if subscribe_url:
-            parts.append(render_subscribe_html(subscribe_url))
+            parts.append(render_subscribe_html(subscribe_url, meetings))
         parts.append("  </div>")
         parts.append("")
 
@@ -665,23 +672,61 @@ def webcal_url(url: str) -> str:
     return re.sub(r"^https?://", "webcal://", url)
 
 
-def render_subscribe_html(subscribe_url: str) -> str:
-    webcal = webcal_url(subscribe_url)
+def series_feed_url(subscribe_url: str, series: str) -> str:
+    """Per-series feeds live in calendars/ next to the all-meetings feed."""
+    return f"{subscribe_url.rsplit('/', 1)[0]}/{CALENDARS_DIR.name}/{series}.ics"
+
+
+def series_label(series: str, meetings: list[Meeting]) -> str:
+    if series in SERIES_FEED_LABEL:
+        return SERIES_FEED_LABEL[series]
+    titles = [m.title for m in meetings if m.series == series]
+    return max(set(titles), key=lambda t: (titles.count(t), t))
+
+
+def feed_series(meetings: list[Meeting]) -> list[str]:
+    """Series that have meetings, in SERIES_CLASS order, then alphabetically."""
+    present = {m.series for m in meetings}
+    order = list(SERIES_CLASS)
+    return sorted(present, key=lambda s: (order.index(s) if s in order else len(order), s))
+
+
+def subscribe_links_html(feed_url: str, labels: tuple[str, str, str]) -> str:
+    webcal = webcal_url(feed_url)
     google = "https://calendar.google.com/calendar/render?cid=" + quote(webcal, safe="")
-    links = [
-        ("Google Calendar", google),
-        ("Apple Calendar / Outlook", webcal),
-        ("feed URL (.ics) for other apps", subscribe_url),
-    ]
-    rendered = ", ".join(
+    return ", ".join(
         f'<a href="{esc(href)}" target="_blank" rel="noreferrer noopener">{esc(label)}</a>'
-        for label, href in links
+        for label, href in zip(labels, (google, webcal, feed_url))
     )
-    return "\n".join([
+
+
+def render_subscribe_html(subscribe_url: str, meetings: list[Meeting]) -> str:
+    links = subscribe_links_html(
+        subscribe_url,
+        ("Google Calendar", "Apple Calendar / Outlook", "feed URL (.ics) for other apps"),
+    )
+    parts = [
         '    <p class="kfmca-subscribe">',
-        f"      <strong>Subscribe to all meetings:</strong> {rendered}",
+        f"      <strong>Subscribe to all meetings:</strong> {links}",
         "    </p>",
-    ])
+    ]
+    series_list = feed_series(meetings)
+    if series_list:
+        parts += [
+            '    <details class="kfmca-subscribe-series">',
+            "      <summary>Or subscribe to one meeting series only</summary>",
+            "      <ul>",
+        ]
+        for series in series_list:
+            links = subscribe_links_html(
+                series_feed_url(subscribe_url, series),
+                ("Google", "Apple / Outlook", ".ics URL"),
+            )
+            parts.append(
+                f"        <li><strong>{esc(series_label(series, meetings))}</strong>: {links}</li>"
+            )
+        parts += ["      </ul>", "    </details>"]
+    return "\n".join(parts)
 
 
 def ics_escape(text: str) -> str:
@@ -747,6 +792,35 @@ def ics_description(m: Meeting) -> str:
     if m.notes:
         lines.append(m.notes)
     return "\n".join(lines)
+
+
+def build_series_ics(page: dict, meetings: list[Meeting]) -> dict[str, str]:
+    """Return {series: feed text} with one feed per series that has meetings."""
+    feeds: dict[str, str] = {}
+    for series in feed_series(meetings):
+        label = series_label(series, meetings)
+        name = label if label.startswith("KERI Foundation") else f"KERI Foundation: {label}"
+        feed_page = {
+            "feed_name": name,
+            "feed_description": f"{label} from the KERI Foundation meeting schedule.",
+        }
+        feeds[series] = build_schedule_ics(
+            feed_page, [m for m in meetings if m.series == series]
+        )
+    return feeds
+
+
+def write_series_ics(page: dict, meetings: list[Meeting]) -> list[Path]:
+    CALENDARS_DIR.mkdir(exist_ok=True)
+    written: list[Path] = []
+    for series, text in build_series_ics(page, meetings).items():
+        path = CALENDARS_DIR / f"{series}.ics"
+        path.write_text(text, encoding="utf-8", newline="")
+        written.append(path)
+    # Generated directory: drop feeds for series that no longer have meetings.
+    for stale in set(CALENDARS_DIR.glob("*.ics")) - set(written):
+        stale.unlink()
+    return written
 
 
 def build_schedule_ics(page: dict, meetings: list[Meeting]) -> str:
@@ -867,9 +941,11 @@ def main() -> None:
     OUT_PREVIOUS_HTML.write_text(build_previous_html(meetings), encoding="utf-8")
     # newline="" keeps the CRLF line endings that RFC 5545 requires.
     OUT_ICS.write_text(build_schedule_ics(page, meetings), encoding="utf-8", newline="")
+    series_feeds = write_series_ics(page, meetings)
     print(
         f"Wrote {OUT_MD.relative_to(ROOT)}, {OUT_HTML.relative_to(ROOT)}, "
-        f"{OUT_PREVIOUS_HTML.relative_to(ROOT)}, and {OUT_ICS.relative_to(ROOT)} "
+        f"{OUT_PREVIOUS_HTML.relative_to(ROOT)}, {OUT_ICS.relative_to(ROOT)}, and "
+        f"{len(series_feeds)} series feeds in {CALENDARS_DIR.relative_to(ROOT)}/ "
         f"({len(meetings)} meetings)"
     )
 

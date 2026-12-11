@@ -342,6 +342,41 @@ class MeetingLinkTests(unittest.TestCase):
         self.assertIn('href="https://example.com/feed/schedule.ics"', output)
         self.assertNotIn("kfmca-subscribe", build.build_schedule_html({}, []))
 
+    def test_each_series_gets_its_own_feed_and_subscribe_links(self):
+        def meeting(series, title, day):
+            return build.Meeting(
+                path=Path(f"{series}-{day}.md"), series=series, title=title,
+                date=date(2027, 1, day), start=time(9), end=time(10),
+                timezone="America/Denver", status="upcoming", slug=series,
+            )
+
+        meetings = [
+            meeting("kswg", "KSWG", 5),
+            meeting("kfmca", "KFMCA", 12),
+            meeting("kfmca", "KFMCA renamed once", 19),
+            meeting("kfmca", "KFMCA", 26),
+            meeting("general-announcement", "KFMCA", 27),
+        ]
+        feeds = build.build_series_ics({}, meetings)
+
+        self.assertEqual(list(feeds), ["kfmca", "kswg", "general-announcement"])
+        self.assertEqual(feeds["kfmca"].count("BEGIN:VEVENT"), 3)
+        self.assertIn("X-WR-CALNAME:KERI Foundation: KFMCA\r\n", feeds["kfmca"])
+        self.assertIn(
+            "X-WR-CALNAME:KERI Foundation KSWG\r\n",
+            build.build_series_ics({}, [meeting("kswg", "KERI Foundation KSWG", 5)])["kswg"],
+        )
+        self.assertNotIn("2027-01-27", feeds["kfmca"])
+        self.assertIn("UID:2027-01-27-general-announcement@keri.foundation", feeds["general-announcement"])
+        self.assertIn("KERI Foundation: General announcements", feeds["general-announcement"])
+
+        html = build.build_schedule_html(
+            {"subscribe_url": "https://example.com/feed/schedule.ics"}, meetings
+        )
+        self.assertIn('href="webcal://example.com/feed/calendars/kswg.ics"', html)
+        self.assertIn('href="https://example.com/feed/calendars/general-announcement.ics"', html)
+        self.assertLess(html.index("<strong>KFMCA</strong>"), html.index("<strong>KSWG</strong>"))
+
     def test_ics_feed_converts_times_to_utc_and_marks_cancellations(self):
         def meeting(slug, meeting_date, start, end, tz, status, **extra):
             return build.Meeting(

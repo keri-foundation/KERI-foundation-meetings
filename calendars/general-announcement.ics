@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KERI Foundation//Meetings schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:KERI Foundation: General announcements
+X-WR-CALNAME:KERI Foundation: General announcements
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+DESCRIPTION:General announcements from the KERI Foundation meeting schedule
+ .
+X-WR-CALDESC:General announcements from the KERI Foundation meeting schedul
+ e.
+BEGIN:VEVENT
+UID:2026-12-22-general-announcement@keri.foundation
+DTSTAMP:20261222T160000Z
+DTSTART:20261222T160000Z
+DTEND:20261222T170000Z
+SUMMARY:Cancelled: KERI Foundation Market & Community Advisory Meeting
+CATEGORIES:general-announcement
+DESCRIPTION:because of Christmas time
+STATUS:CANCELLED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

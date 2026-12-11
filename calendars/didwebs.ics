@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KERI Foundation//Meetings schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:KERI Foundation: did:webs and dossier meeting
+X-WR-CALNAME:KERI Foundation: did:webs and dossier meeting
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+DESCRIPTION:did:webs and dossier meeting from the KERI Foundation meeting s
+ chedule.
+X-WR-CALDESC:did:webs and dossier meeting from the KERI Foundation meeting 
+ schedule.
+BEGIN:VEVENT
+UID:2026-12-22-didwebs@keri.foundation
+DTSTAMP:20261222T160000Z
+DTSTART:20261222T160000Z
+DTEND:20261222T170000Z
+SUMMARY:did:webs and dossier meeting
+CATEGORIES:didwebs
+DESCRIPTION:Join meeting: https://zoom-lfx.platform.linuxfoundation.org/mee
+ ting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+URL:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?passw
+ ord=04468be4-e866-4b5a-9069-b0ddcc6e4967
+LOCATION:https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?
+ password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

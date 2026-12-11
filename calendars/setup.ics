@@ -1,0 +1,101 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KERI Foundation//Meetings schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:KERI Foundation Setup & Conferences Internal Meeting
+X-WR-CALNAME:KERI Foundation Setup & Conferences Internal Meeting
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+DESCRIPTION:KERI Foundation Setup & Conferences Internal Meeting from the K
+ ERI Foundation meeting schedule.
+X-WR-CALDESC:KERI Foundation Setup & Conferences Internal Meeting from the 
+ KERI Foundation meeting schedule.
+BEGIN:VEVENT
+UID:2026-12-08-setup@keri.foundation
+DTSTAMP:20261208T160000Z
+DTSTART:20261208T160000Z
+DTEND:20261208T163000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-26-setup@keri.foundation
+DTSTAMP:20270126T160000Z
+DTSTART:20270126T160000Z
+DTEND:20270126T163000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-23-setup@keri.foundation
+DTSTAMP:20270223T160000Z
+DTSTART:20270223T160000Z
+DTEND:20270223T163000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-23-setup@keri.foundation
+DTSTAMP:20270323T150000Z
+DTSTART:20270323T150000Z
+DTEND:20270323T153000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/\nBeware: Summertime in the US\, not yet in Europe
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-20-setup@keri.foundation
+DTSTAMP:20270420T150000Z
+DTSTART:20270420T150000Z
+DTEND:20270420T153000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-18-setup@keri.foundation
+DTSTAMP:20270518T150000Z
+DTSTART:20270518T150000Z
+DTEND:20270518T153000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-15-setup@keri.foundation
+DTSTAMP:20270615T150000Z
+DTSTART:20270615T150000Z
+DTEND:20270615T153000Z
+SUMMARY:KERI Foundation Setup & Conferences Internal Meeting
+CATEGORIES:setup
+DESCRIPTION:Register to access the meeting link: https://keri.foundation/me
+ mbership/
+URL:https://keri.foundation/membership/
+LOCATION:https://keri.foundation/membership/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

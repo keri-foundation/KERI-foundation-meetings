@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KERI Foundation//Meetings schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:KERI Foundation: Implementers call
+X-WR-CALNAME:KERI Foundation: Implementers call
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+DESCRIPTION:Implementers call from the KERI Foundation meeting schedule.
+X-WR-CALDESC:Implementers call from the KERI Foundation meeting schedule.
+BEGIN:VEVENT
+UID:2026-12-15-implementers@keri.foundation
+DTSTAMP:20261215T160000Z
+DTSTART:20261215T160000Z
+DTEND:20261215T170000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-29-implementers@keri.foundation
+DTSTAMP:20261229T160000Z
+DTSTART:20261229T160000Z
+DTEND:20261229T170000Z
+SUMMARY:Implementers call
+CATEGORIES:implementers
+DESCRIPTION:Join meeting: https://us06web.zoom.us/j/84721071832
+URL:https://us06web.zoom.us/j/84721071832
+LOCATION:https://us06web.zoom.us/j/84721071832
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

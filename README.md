@@ -13,6 +13,7 @@ SCHEDULE.md               # generated aggregate (do not edit by hand)
 schedule.html             # generated upcoming meetings HTML fragment
 schedule-previous.html    # generated previous meetings HTML fragment
 schedule.ics              # generated iCalendar subscription feed (all meetings)
+calendars/<series>.ics    # generated iCalendar feed per meeting series
 ```
 
 ## Front matter is the source of truth
@@ -72,7 +73,7 @@ python scripts/build.py --check-names --skip-build
 
 ## GitHub Action
 
-On push to `main`/`master`, manual dispatch on the default branch, and nightly at 08:00 UTC, the workflow runs `--fix-names`, rebuilds the schedule, and commits renamed meeting files plus `SCHEDULE.md`, both HTML fragments, and `schedule.ics` when needed.
+On push to `main`/`master`, manual dispatch on the default branch, and nightly at 08:00 UTC, the workflow runs `--fix-names`, rebuilds the schedule, and commits renamed meeting files plus `SCHEDULE.md`, both HTML fragments, `schedule.ics`, and `calendars/` when needed.
 
 The build moves meetings dated before today to Previous meetings, including cancelled meetings and notes. "Today" uses `default_timezone` from `page.yaml` (currently America/Denver); a meeting remains upcoming throughout its calendar date. Meeting source files are not changed when they move. Archived entries retain their displayed times, topic, notes, join link, and meeting ID, alongside any recording and speaker details.
 
@@ -102,6 +103,21 @@ https://raw.githubusercontent.com/keri-foundation/KERI-foundation-meetings/main/
 ```
 
 When `subscribe_url` is set, `schedule.html` shows subscribe links for Google Calendar, Apple Calendar/Outlook (`webcal://`), and the plain feed URL for other apps.
+
+### Per-series feeds
+
+For people who attend only some meetings, the build also writes one feed per series to `calendars/<series>.ics`, e.g.:
+
+```text
+https://raw.githubusercontent.com/keri-foundation/KERI-foundation-meetings/main/calendars/kfmca.ics
+https://raw.githubusercontent.com/keri-foundation/KERI-foundation-meetings/main/calendars/kswg.ics
+```
+
+The URLs are derived from `subscribe_url` (same directory, plus `calendars/`). `schedule.html` lists every series in a collapsible **Or subscribe to one meeting series only** section, each with Google, Apple/Outlook, and `.ics` links. A series feed is named after the series' most common meeting title; `general-announcement` is named **General announcements** (see `SERIES_FEED_LABEL` in `scripts/build.py`). General announcements appear in their own feed and the all-meetings feed, not in other series feeds. Events keep the same `UID` in every feed.
+
+The `calendars/` directory is fully generated: a series' feed is removed when it no longer has any meeting files. Changing a meeting's `series` moves it to another feed.
+
+### Feed notes
 
 - Subscribers keep polling the original URL, so do not move or rename the feed once announced.
 - Each event's `UID` is `<date>-<slug>@keri.foundation`. Changing a meeting's times updates the existing event. Changing its date or slug replaces it with a new event. Two meetings on the same date need distinct slugs; the build fails otherwise.
