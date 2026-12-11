@@ -90,6 +90,8 @@ https://raw.githubusercontent.com/keri-foundation/KERI-foundation-meetings/main/
 
 Use `#keri-foundation-meetings` for upcoming meetings and `#keri-foundation-meetings-previous` for previous meetings. The website's `custom/js/modules/meetings-schedule.js` loads the fragments and adds a separate meeting-title dropdown to each list, defaulting to **All meetings**. Selecting a title hides other cards and empty agenda years; a live count reports the number shown. Cancelled meetings retain their original title for filtering.
 
+On the WordPress page URL, use `?view=calendar` or `?view=cards` to share a specific view. Changing views updates that URL without reloading; Cards remains the default.
+
 Styles live in the website repository at `custom/css/_meetings-schedule.css`, imported by `custom/css/index.css`; fragments no longer embed CSS. Deploy the website CSS before publishing rebuilt fragments. Cards include escaped `data-meeting-title` metadata for the filter.
 
 The schedule uses a responsive CSS grid within an 80rem-wide section. Each meeting card is capped at 30rem; columns adapt to the available space and collapse to one on narrow screens. Dates and times remain grouped within each card.
