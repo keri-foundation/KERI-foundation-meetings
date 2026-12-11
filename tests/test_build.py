@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from datetime import date, time
+from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
 
@@ -341,6 +342,49 @@ class MeetingLinkTests(unittest.TestCase):
         )
         self.assertIn('href="https://example.com/feed/schedule.ics"', output)
         self.assertNotIn("kfmca-subscribe", build.build_schedule_html({}, []))
+
+    def test_subscription_panel_is_separate_from_intro_and_join_links(self):
+        class Containers(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.stack = []
+                self.parents = {}
+
+            def handle_starttag(self, tag, attrs):
+                attributes = dict(attrs)
+                if tag in ("div", "section"):
+                    name = attributes.get("class", "")
+                    self.parents[name] = tuple(self.stack)
+                    self.stack.append(name)
+
+            def handle_endtag(self, tag):
+                if tag in ("div", "section"):
+                    self.stack.pop()
+
+        for join_links in ({}, {
+            "calendar_url": "https://example.com/calendar",
+            "meeting_url": "https://example.com/join",
+        }):
+            with self.subTest(join_links=join_links):
+                output = build.build_schedule_html({
+                    "intro": ["Join our meetings"],
+                    "read_more": ["More about our meetings"],
+                    "subscribe_url": "https://example.com/schedule.ics",
+                    **join_links,
+                }, [])
+                parser = Containers()
+                parser.feed(output)
+                self.assertEqual(parser.parents["kfmca-intro"], ("kfmca",))
+                self.assertEqual(parser.parents["kfmca-subscriptions"], ("kfmca",))
+                if join_links:
+                    self.assertEqual(
+                        parser.parents["kfmca-ctas"], ("kfmca", "kfmca-intro")
+                    )
+                else:
+                    self.assertNotIn("kfmca-ctas", parser.parents)
+                self.assertIn('aria-labelledby="meeting-subscriptions"', output)
+                self.assertIn('id="meeting-subscriptions"', output)
+                self.assertLess(output.index("kfmca-subscriptions"), output.index("upcoming-meetings"))
 
     def test_each_series_gets_its_own_feed_and_subscribe_links(self):
         def meeting(series, title, day):

@@ -609,7 +609,7 @@ def render_past_card(m: Meeting) -> str:
 def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
     upcoming = [m for m in meetings if not m.is_previous]
 
-    parts = ['<div class="kfmca">']
+    parts = ['<div class="kfmca">', '  <div class="kfmca-intro">']
     for para in page.get("intro") or []:
         parts.append(f"  <p>{esc(para)}</p>")
         parts.append("")
@@ -626,7 +626,7 @@ def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
     calendar_url = page.get("calendar_url") or ""
     meeting_url = page.get("meeting_url") or ""
     subscribe_url = page.get("subscribe_url") or ""
-    if calendar_url or meeting_url or subscribe_url:
+    if calendar_url or meeting_url:
         parts.append('  <div class="kfmca-ctas">')
         if calendar_url:
             parts.append("    <p>")
@@ -644,9 +644,15 @@ def build_schedule_html(page: dict, meetings: list[Meeting]) -> str:
                 "meeting link</a>.</strong>"
             )
             parts.append("    </p>")
-        if subscribe_url:
-            parts.append(render_subscribe_html(subscribe_url, meetings))
         parts.append("  </div>")
+        parts.append("")
+
+    parts.append("  </div>")
+    if subscribe_url:
+        parts.append('  <section class="kfmca-subscriptions" aria-labelledby="meeting-subscriptions">')
+        parts.append('    <h2 id="meeting-subscriptions">Add meetings to your calendar</h2>')
+        parts.append(render_subscribe_html(subscribe_url, meetings))
+        parts.append("  </section>")
         parts.append("")
 
     parts.append('  <section aria-labelledby="upcoming-meetings">')
@@ -694,7 +700,7 @@ def feed_series(meetings: list[Meeting]) -> list[str]:
 def subscribe_links_html(feed_url: str, labels: tuple[str, str, str]) -> str:
     webcal = webcal_url(feed_url)
     google = "https://calendar.google.com/calendar/render?cid=" + quote(webcal, safe="")
-    return ", ".join(
+    return " ".join(
         f'<a href="{esc(href)}" target="_blank" rel="noreferrer noopener">{esc(label)}</a>'
         for label, href in zip(labels, (google, webcal, feed_url))
     )
@@ -706,8 +712,9 @@ def render_subscribe_html(subscribe_url: str, meetings: list[Meeting]) -> str:
         ("Google Calendar", "Apple Calendar / Outlook", "feed URL (.ics) for other apps"),
     )
     parts = [
-        '    <p class="kfmca-subscribe">',
-        f"      <strong>Subscribe to all meetings:</strong> {links}",
+        "    <h3>Subscribe to all meetings</h3>",
+        '    <p class="kfmca-subscribe-links">',
+        f"      {links}",
         "    </p>",
     ]
     series_list = feed_series(meetings)
@@ -723,7 +730,7 @@ def render_subscribe_html(subscribe_url: str, meetings: list[Meeting]) -> str:
                 ("Google", "Apple / Outlook", ".ics URL"),
             )
             parts.append(
-                f"        <li><strong>{esc(series_label(series, meetings))}</strong>: {links}</li>"
+                f"        <li><strong>{esc(series_label(series, meetings))}</strong> {links}</li>"
             )
         parts += ["      </ul>", "    </details>"]
     return "\n".join(parts)

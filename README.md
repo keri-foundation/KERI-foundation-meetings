@@ -94,6 +94,8 @@ Styles live in the website repository at `custom/css/_meetings-schedule.css`, im
 
 The schedule uses a responsive CSS grid within an 80rem-wide section. Each meeting card is capped at 30rem; columns adapt to the available space and collapse to one on narrow screens. Dates and times remain grouped within each card.
 
+Above the agenda, `.kfmca-intro` centers the introduction, Read more disclosure, and join links. Calendar subscriptions sit in a separate, centered `.kfmca-subscriptions` panel with all-meetings links and a collapsible series list. Deploy the matching website CSS alongside these markup changes.
+
 ## Calendar subscription feed
 
 The build also writes `schedule.ics`, an iCalendar (RFC 5545) feed containing every meeting from every series, past and upcoming. Anyone can subscribe to it in Google Calendar, Apple Calendar, Outlook, Thunderbird, and other calendar apps. Its permalink is `subscribe_url` in `page.yaml`:
