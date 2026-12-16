@@ -8,19 +8,6 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### Agenda 2026
 
-#### Tuesday, Dec 15, 2026
-
-- **Implementers call** (`implementers`)
-
-| Time zone | Time |
-| --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CET) | 17:00 |
-| Duration | 1 hour |
-
-- Join: https://us06web.zoom.us/j/84721071832
-
 #### Tuesday, Dec 22, 2026
 
 - **did:webs and dossier meeting** (`didwebs`)
@@ -656,6 +643,19 @@ In this one-hour meeting, we will discuss various business verticals and applica
 - Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
 
 ## Previous meetings
+
+### December 15th, 2026
+
+- **Meeting:** Implementers call
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
+- **Join:** https://us06web.zoom.us/j/84721071832
 
 ### December 8th, 2026
 
