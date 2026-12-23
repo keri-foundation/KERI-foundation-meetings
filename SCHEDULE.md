@@ -8,23 +8,6 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ### Agenda 2026
 
-#### Tuesday, Dec 22, 2026
-
-- **did:webs and dossier meeting** (`didwebs`)
-
-| Time zone | Time |
-| --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CET) | 17:00 |
-| Duration | 1 hour |
-
-- Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
-
-#### Tuesday, Dec 22, 2026
-
-- **Cancelled:** KERI Foundation Market & Community Advisory Meeting — because of Christmas time
-
 #### Tuesday, Dec 29, 2026
 
 - **Implementers call** (`implementers`)
@@ -46,9 +29,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 1 PM |
-| Eastern Time | 3 PM |
-| Central Europe (CET) | 21:00 |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
 - Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
@@ -139,9 +122,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 1 PM |
-| Eastern Time | 3 PM |
-| Central Europe (CET) | 21:00 |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
 - Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
@@ -232,9 +215,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 1 PM |
-| Eastern Time | 3 PM |
-| Central Europe (CET) | 21:00 |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
 | Duration | 1 hour |
 
 - Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
@@ -326,9 +309,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 1 PM |
-| Eastern Time | 3 PM |
-| Central Europe (CEST) | 21:00 |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
 | Duration | 1 hour |
 
 - Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
@@ -420,9 +403,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 1 PM |
-| Eastern Time | 3 PM |
-| Central Europe (CEST) | 21:00 |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
 | Duration | 1 hour |
 
 - Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
@@ -513,9 +496,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 1 PM |
-| Eastern Time | 3 PM |
-| Central Europe (CEST) | 21:00 |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
 | Duration | 1 hour |
 
 - Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
@@ -606,9 +589,9 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 | Time zone | Time |
 | --- | --- |
-| Mountain Time | 1 PM |
-| Eastern Time | 3 PM |
-| Central Europe (CEST) | 21:00 |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CEST) | 17:00 |
 | Duration | 1 hour |
 
 - Join: https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
@@ -644,6 +627,32 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ## Previous meetings
 
+### December 22nd, 2026
+
+- **Cancelled:** KERI Foundation Market & Community Advisory Meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
+- **Notes:** because of Christmas time
+
+### December 22nd, 2026
+
+- **Meeting:** did:webs and dossier meeting
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
+- **Join:** https://zoom-lfx.platform.linuxfoundation.org/meeting/92088406384?password=04468be4-e866-4b5a-9069-b0ddcc6e4967
+
 ### December 15th, 2026
 
 - **Meeting:** Implementers call
@@ -656,21 +665,6 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Duration | 1 hour |
 
 - **Join:** https://us06web.zoom.us/j/84721071832
-
-### December 8th, 2026
-
-- **Meeting:** KERI Suite (KSWG) Monthly NAEU
-
-| Time zone | Time |
-| --- | --- |
-| Mountain Time | 1 PM |
-| Eastern Time | 3 PM |
-| Central Europe (CET) | 21:00 |
-| Duration | 1 hour |
-
-- **Join:** https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
-- **Meeting ID:** 99405083548
-- **Notes:** Monthly meeting on second Tuesday every 1 month(s)
 
 ### December 8th, 2026
 
@@ -695,6 +689,21 @@ In this one-hour meeting, we will discuss various business verticals and applica
 | Central Europe (CET) | 17:00 |
 | Duration | 30 minutes |
 
+
+### December 8th, 2026
+
+- **Meeting:** KERI Suite (KSWG) Monthly NAEU
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
+- **Join:** https://zoom-lfx.platform.linuxfoundation.org/meeting/99405083548?password=ea4fceef-8f06-4545-8bf3-3cd2517b2d2d
+- **Meeting ID:** 99405083548
+- **Notes:** Monthly meeting on second Tuesday every 1 month(s)
 
 ### November 24th, 2026
 
