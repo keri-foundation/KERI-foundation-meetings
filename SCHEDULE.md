@@ -6,21 +6,6 @@ In this one-hour meeting, we will discuss various business verticals and applica
 
 ## Upcoming meetings
 
-### Agenda 2026
-
-#### Tuesday, Dec 29, 2026
-
-- **Implementers call** (`implementers`)
-
-| Time zone | Time |
-| --- | --- |
-| Mountain Time | 9 AM |
-| Eastern Time | 11 AM |
-| Central Europe (CET) | 17:00 |
-| Duration | 1 hour |
-
-- Join: https://us06web.zoom.us/j/84721071832
-
 ### Agenda 2027
 
 #### Tuesday, Jan 5, 2027
@@ -626,6 +611,19 @@ In this one-hour meeting, we will discuss various business verticals and applica
 - Join: https://us02web.zoom.us/j/88433014611?pwd=JrizXZPlD0xapvvC4A17JfTKvVfgwn.1
 
 ## Previous meetings
+
+### December 29th, 2026
+
+- **Meeting:** Implementers call
+
+| Time zone | Time |
+| --- | --- |
+| Mountain Time | 9 AM |
+| Eastern Time | 11 AM |
+| Central Europe (CET) | 17:00 |
+| Duration | 1 hour |
+
+- **Join:** https://us06web.zoom.us/j/84721071832
 
 ### December 22nd, 2026
 
